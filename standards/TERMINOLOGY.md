@@ -76,7 +76,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | byte-pair-encoding | byte pair encoding | 바이트 쌍 인코딩 | BPE (byte pair encoding) | | 08-02 | |
 | morpheme | morpheme | 형태소 | | | 08-03 | |
 | large-language-model | large language model | 대규모 언어 모델 | LLM (large language model) | 거대 언어 모델 | 10-07 | |
-| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 12-04 | |
+| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 00-04 | |
 | low-rank-adaptation | low-rank adaptation | 저랭크 적응 | LoRA (low-rank adaptation) | | 12-06 | |
 | retrieval-augmented-generation | retrieval-augmented generation | 검색 증강 생성 | RAG (retrieval-augmented generation) | | 15-03 | |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
