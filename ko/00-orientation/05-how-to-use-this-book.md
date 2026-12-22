@@ -44,6 +44,7 @@
 | 학습 목표 | 먼저 읽습니다. 장을 마친 뒤 할 수 있어야 하는 일입니다 |
 | 선수 지식 | 갖추었는지 확인합니다 |
 | 실행 환경과 계산 자원 | 컴퓨터에 무엇이 필요한지, 내려받는 것이 있는지 봅니다 |
+| 시작하기 전에 | 첫 예시를 보기 전에 필요한 설치와 준비를 합니다 |
 | 동기와 직관, 핵심 용어, 개념과 정의 | 생각을 잡은 다음 정확한 표현을 익힙니다 |
 | 수학적 기초, 단계별 설명, 구현 | 손으로 계산을 따라간 다음 코드로 확인합니다 |
 | 자주 하는 실수, 요약 | 문제가 생겼을 때와 복습할 때 씁니다 |
@@ -96,7 +97,7 @@ CPU는 중앙 처리 장치(central processing unit)로, 모든 컴퓨터에 있
 | 확립된 지식 | Established | 확립된 지식을 강조 | 참고 문헌 |
 | 단순화 | Simplification | 학습을 위해 일부러 한 근사 | 생략한 내용과 전체 설명이 있는 곳 |
 | 가정 | Assumption | 예시나 유도가 기대는 전제 | 성립하는 범위 |
-| 관찰 | Observation | 저자가 실행하거나 측정한 것 | 실행이나 측정의 조건 |
+| 관찰 | Observation | 저자가 실행하거나 측정한 것 | 그것을 보여 주는 장 안의 코드. 실행 시간과 메모리는 컴퓨터, 버전, 날짜 |
 | 미검증 주장 | Unverified claim | 언급할 만하지만 검증하지 않은 것 | 누구의 주장인지. 다른 내용의 근거로 쓰지 않음 |
 | 열린 문제 | Open question | 학계에서 결론이 나지 않은 것 | 날짜와 대표적인 입장들 |
 
@@ -104,11 +105,11 @@ CPU는 중앙 처리 장치(central processing unit)로, 모든 컴퓨터에 있
 
 > **단순화 (Simplification):** 학습률을 고정합니다. 학습 중에 학습률을 바꾸는 방법은 06-05 옵티마이저 장에서 다룹니다.
 
-라벨은 중요도의 등급이 아닙니다. "단순화"는 "중요하지 않다"거나 "틀렸다"는 뜻이 아닙니다. "지금은 이 정도로 충분하며, 빠진 것은 이것"이라는 뜻입니다. **정의**로 시작하는 블록은 용어의 뜻을 알려 줍니다. **참고**로 시작하는 블록은 독자를 위한 안내입니다. 둘 다 근거 라벨이 아닙니다. 한국어 본문은 라벨의 영어 이름을 괄호 안에 함께 적으므로, 두 언어에서 같은 이름으로 검색할 수 있습니다.
+라벨은 중요도의 등급이 아닙니다. "단순화"는 "중요하지 않다"거나 "틀렸다"는 뜻이 아닙니다. "지금은 이 정도로 충분하며, 빠진 것은 이것"이라는 뜻입니다. **정의**로 시작하는 블록은 용어의 뜻을 알려 줍니다. **참고**나 **주의**로 시작하는 블록은 큰 파일을 내려받기 전처럼 독자에게 알리는 안내입니다. 어느 쪽도 근거 라벨이 아닙니다. 한국어 본문은 라벨의 영어 이름을 괄호 안에 함께 적으므로, 두 언어에서 같은 이름으로 검색할 수 있습니다.
 
 ### 참고 문헌
 
-(Brown et al., 2020) 같은 인용은 장 끝의 목록을 가리킵니다. 항목마다 "Supports"는 그 출처가 뒷받침하는 내용과 출처에서 찾아볼 위치를 적습니다. 출처를 열어 직접 확인할 수 있습니다.
+(Roediger & Karpicke, 2006) 같은 인용은 장 끝의 목록을 가리킵니다. 항목마다 "Supports"는 그 출처가 뒷받침하는 내용과 출처에서 찾아볼 위치를 적습니다. 출처를 열어 직접 확인할 수 있습니다.
 
 ### 연습 문제
 
@@ -146,7 +147,9 @@ CPU는 중앙 처리 장치(central processing unit)로, 모든 컴퓨터에 있
 | T2 | T1과 PyTorch(기본은 CPU에서 실행) |
 | T3 | T2와 지정한 로컬 도구 |
 
-00부에는 Python만 있으면 됩니다. 설치하려면 [00-02의 준비 과정](02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)을 따르십시오. 그 과정에서는 Python 3.14.11을 설치합니다. NumPy나 PyTorch를 쓰는 장에는 Python 3.12부터 3.14까지가 필요합니다.
+특정 라이브러리를 다루는 장은 자신의 등급에 그 라이브러리를 더할 수 있으며, 그 사실을 밝힙니다.
+
+00부에는 Python만 있으면 됩니다. 설치하려면 [00-02의 준비 과정](02-how-machines-learn.md#터미널을-열고-python-확인하기)을 따르십시오. NumPy나 PyTorch를 쓰는 장에는 Python 3.12부터 3.14까지가 필요합니다.
 
 노트북에서 언어 모델을 실행하는 것처럼 큰 주제는 더 많은 자원이 필요할 수 있습니다. 각 장에 대해서는 그 장의 "실행 환경과 계산 자원"을 기준으로 삼으십시오.
 
@@ -228,7 +231,7 @@ CPU는 중앙 처리 장치(central processing unit)로, 모든 컴퓨터에 있
 
 ## 참고 문헌
 
-- Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science, 17*(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x · [copy on the Learning Lab site, Purdue University](https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf)
+- Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science, 17*(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x · [퍼듀 대학교 Learning Lab 사본](https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf)
   - Supports: 글을 떠올려 보는 시험과 다시 읽기의 비교, 5분 뒤와 더 긴 시간 뒤(Abstract, General Discussion, p. 253).
 
 ## 관련 장

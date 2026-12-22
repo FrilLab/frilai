@@ -44,6 +44,7 @@ A chapter usually follows this order. Some sections appear only when a chapter n
 | Learning objectives | Read first. They say what you should be able to do afterwards |
 | Prerequisites | Check that you have them |
 | Compute and environment | See what your computer needs and whether anything is downloaded |
+| Before you start | Install or set up what the chapter needs before its first example |
 | Motivation and intuition, Key terms, Concepts and definitions | Get the idea, then the precise wording |
 | Mathematical foundations, Step by step, Implementation | Follow a calculation by hand, then in code |
 | Common mistakes, Summary | Use when something goes wrong, and to review |
@@ -96,7 +97,7 @@ Text **without** a label is established textbook knowledge, supported by the cha
 | Established | 확립된 지식 | Settled knowledge, emphasized | A reference |
 | Simplification | 단순화 | A deliberate teaching approximation | What is left out and where the full version is |
 | Assumption | 가정 | A premise that an example or derivation depends on | How far it holds |
-| Observation | 관찰 | Something the authors ran or measured | The conditions of the run or measurement |
+| Observation | 관찰 | Something the authors ran or measured | The code in the chapter that shows it, or, for timings and memory, the machine, versions and date |
 | Unverified claim | 미검증 주장 | Worth mentioning, but not verified | Who says it; nothing else is built on it |
 | Open question | 열린 문제 | Not settled in the field | A date and representative positions |
 
@@ -104,11 +105,11 @@ A label looks like this:
 
 > **Simplification:** We keep the learning rate fixed. Methods that change it during training are left to chapter 06-05 (Optimizers).
 
-A label is not a grade of importance. "Simplification" does not mean "unimportant" or "wrong". It means "true enough for now, and here is what is missing". Blocks that start with **Definition** give the meaning of a term. Blocks that start with **Note** are reader notices; neither is an evidence label. The Korean text shows the English name of a label in parentheses, so you can search for it in both languages.
+A label is not a grade of importance. "Simplification" does not mean "unimportant" or "wrong". It means "true enough for now, and here is what is missing". Blocks that start with **Definition** give the meaning of a term. Blocks that start with **Note** or **Warning** are reader notices, such as before a large download. Neither kind is an evidence label. The Korean text shows the English name of a label in parentheses, so you can search for it in both languages.
 
 ### References
 
-A citation such as (Brown et al., 2020) points to the list at the end of the chapter. Under each entry, "Supports" says which statement the source backs and where in the source to look. You can open the source and check for yourself.
+A citation such as (Roediger & Karpicke, 2006) points to the list at the end of the chapter. Under each entry, "Supports" says which statement the source backs and where in the source to look. You can open the source and check for yourself.
 
 ### Exercises
 
@@ -146,7 +147,9 @@ Software grows with the book. Chapters name their tier.
 | T2 | T1 and PyTorch, running on the CPU by default |
 | T3 | T2 and a specific local tool |
 
-For part 00 you need only Python. To install it, follow the [00-02 setup steps](02-how-machines-learn.md#set-up-open-a-terminal-and-check-python), which install Python 3.14.11. Chapters that use NumPy or PyTorch need Python 3.12 to 3.14.
+A chapter about a particular library may add it on top of its tier, and says so.
+
+For part 00 you need only Python. To install it, follow the [00-02 setup steps](02-how-machines-learn.md#open-a-terminal-and-check-python). Chapters that use NumPy or PyTorch need Python 3.12 to 3.14.
 
 Larger topics, such as running a language model on a laptop, may need more. Treat a chapter's own "Compute and environment" section as the answer for that chapter.
 

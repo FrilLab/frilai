@@ -24,7 +24,9 @@ After this chapter you will be able to:
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 25 minutes of reading and exercises (an estimate) | None beyond the Python interpreter |
 
-If you still need Python, follow the [00-02 setup steps](02-how-machines-learn.md#set-up-open-a-terminal-and-check-python), which install Python 3.14.11. Make a folder for this chapter with `mkdir frilai-00-04`, then `cd frilai-00-04`.
+## Before you start
+
+If you still need Python, follow the [00-02 setup steps](02-how-machines-learn.md#open-a-terminal-and-check-python). Make a folder for this chapter with `mkdir frilai-00-04`, then `cd frilai-00-04`.
 
 ## Motivation and intuition
 
@@ -206,7 +208,7 @@ from scratch | c = 8.0 | held-out MSE = 2.5
 fine-tuning | c = 6.5 | held-out MSE = 0.25
 ```
 
-`candidates = []` makes an empty list and `append` adds a value to its end. `candidates[0]` is the first value in a list.
+`candidates = []` makes an empty list and `append` adds a value to its end. `candidates[0]` is the first value in a list. `range(21)` counts from 0 to 20, and `for name, c in [...]` unpacks each two-item pair into `name` and `c`.
 
 Now the space that parameters take. Save this as `parameter_size.py`.
 
@@ -316,7 +318,7 @@ Example answer. Remove personal details from the messages, or write made-up ones
 
 ## References
 
-- Brown, T. B., Mann, B., Ryder, N., Subbiah, M., et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33*. https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+- Brown, T. B., Mann, B., Ryder, N., Subbiah, M., et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33*. https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261105081918/https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html))
   - Supports: 175 billion parameters and testing without gradient updates or fine-tuning, with tasks and examples given as text (Abstract); training on V100 GPUs in part of a high-bandwidth cluster (Sec. 2.3); compute of pre-training (Sec. 7.3).
 - Howard, J., & Ruder, S. (2018). Universal language model fine-tuning for text classification. *Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 328–339. https://doi.org/10.18653/v1/P18-1031 · https://aclanthology.org/P18-1031.pdf
   - Supports: pretraining, fine-tuning on the target task and classifier fine-tuning as stages (Sec. 3 and Figure 1); the reported comparison with 100 labeled examples (Abstract).

@@ -24,7 +24,9 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 25분(추정) | Python 인터프리터 외에는 없음 |
 
-Python이 아직 없으면 [00-02의 준비 과정](02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)을 따르십시오. 그 과정에서는 Python 3.14.11을 설치합니다. `mkdir frilai-00-04`와 `cd frilai-00-04`를 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
+## 시작하기 전에
+
+Python이 아직 없으면 [00-02의 준비 과정](02-how-machines-learn.md#터미널을-열고-python-확인하기)을 따르십시오. `mkdir frilai-00-04`와 `cd frilai-00-04`를 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
 
 ## 동기와 직관
 
@@ -66,7 +68,7 @@ Python이 아직 없으면 [00-02의 준비 과정](02-how-machines-learn.md#준
 
 사전 학습 모델을 **그대로** 쓴다는 것은 추론만 한다는 뜻입니다. 예를 들어 GPT-3 언어 모델의 저자들은 매개변수를 바꾸지 않고 여러 과제에서 모델을 시험했습니다. 과제 설명과, 때로는 몇 개의 예시를 입력 글에 넣었습니다(Brown et al., 2020).
 
-> **단순화 (Simplification):** 이 책의 입문 단계에서 **미세 조정(fine-tuning)**은 사전 학습 모델의 매개변수에서 출발해, 여러분의 과제에 맞는 데이터로 학습을 이어 가는 것을 말합니다. 어느 매개변수를 바꾸도록 허용하는지, 원래 있던 능력을 잃지 않으려면 어떻게 하는지, 여러 관련 방법은 생략합니다. 전체 설명은 12-04 미세 조정과 12-06 파라미터 효율적 미세 조정 장에서 다룹니다.
+> **단순화 (Simplification):** 이 책의 입문 단계에서 **미세 조정**(fine-tuning)은 사전 학습 모델의 매개변수에서 출발해, 여러분의 과제에 맞는 데이터로 학습을 이어 가는 것을 말합니다. 어느 매개변수를 바꾸도록 허용하는지, 원래 있던 능력을 잃지 않으려면 어떻게 하는지, 여러 관련 방법은 생략합니다. 전체 설명은 12-04 미세 조정과 12-06 파라미터 효율적 미세 조정 장에서 다룹니다.
 
 이런 모양을 가진 연구 사례가 있습니다. Howard and Ruder (2018)는 크고 일반적인 글 모음으로 언어 모델을 사전 학습시키고, 목표 과제의 글로 미세 조정한 다음, 그 위에 만든 분류기를 미세 조정합니다.
 
@@ -206,7 +208,7 @@ from scratch | c = 8.0 | held-out MSE = 2.5
 fine-tuning | c = 6.5 | held-out MSE = 0.25
 ```
 
-`candidates = []`는 빈 리스트를 만들고, `append`는 리스트 끝에 값을 하나 더합니다. `candidates[0]`은 리스트의 첫 번째 값입니다.
+`candidates = []`는 빈 리스트를 만들고, `append`는 리스트 끝에 값을 하나 더합니다. `candidates[0]`은 리스트의 첫 번째 값입니다. `range(21)`은 0부터 20까지 숫자를 차례로 만들고, `for name, c in [...]`은 두 값의 쌍을 `name`과 `c`로 나누어 받습니다.
 
 이제 매개변수가 차지하는 공간을 계산합니다. 아래 내용을 `parameter_size.py`로 저장합니다.
 
@@ -316,7 +318,7 @@ GPT-3 | 700000000000 bytes | 667572.0 MB
 
 ## 참고 문헌
 
-- Brown, T. B., Mann, B., Ryder, N., Subbiah, M., et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33*. https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+- Brown, T. B., Mann, B., Ryder, N., Subbiah, M., et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33*. https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261105081918/https://proceedings.neurips.cc/paper_files/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html))
   - Supports: 매개변수 1,750억 개, 그리고 기울기 갱신이나 미세 조정 없이 과제와 예시를 글로 주어 시험했다는 점(Abstract). 고대역폭 클러스터 일부의 V100 GPU에서 학습했다는 점(Sec. 2.3). 사전 학습의 계산량(Sec. 7.3).
 - Howard, J., & Ruder, S. (2018). Universal language model fine-tuning for text classification. *Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)*, 328–339. https://doi.org/10.18653/v1/P18-1031 · https://aclanthology.org/P18-1031.pdf
   - Supports: 사전 학습, 목표 과제 미세 조정, 분류기 미세 조정의 단계(Sec. 3, Figure 1). 레이블 예시 100개에 대해 보고한 비교(Abstract).
