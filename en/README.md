@@ -56,6 +56,8 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [03-06 Multivariable calculus](03-mathematics/06-multivariable-calculus.md): Work with Jacobians, Hessians and Taylor approximations, and check them numerically.
 - [03-07 Probability](03-mathematics/07-probability.md): Compute with events and random variables, and use Bayes' rule with base rates.
 - [03-08 Statistics](03-mathematics/08-statistics.md): Estimate from samples, read confidence intervals and p-values correctly, and use the bootstrap.
+- [03-10 Numerical stability](03-mathematics/10-numerical-stability.md): Avoid overflow with log-sum-exp and stable softmax, see conditioning, and choose a finite-difference step.
+- [03-11 Optimization](03-mathematics/11-optimization.md): Compare gradient descent, momentum and SGD, and read convergence claims with their assumptions.
 
 ### Part 04: Data and Datasets
 

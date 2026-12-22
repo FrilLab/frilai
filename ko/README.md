@@ -56,6 +56,8 @@
 - [03-06 다변수 미적분](03-mathematics/06-multivariable-calculus.md): 야코비 행렬, 헤세 행렬, 테일러 근사를 다루고 수치로 확인합니다.
 - [03-07 확률](03-mathematics/07-probability.md): 사건과 확률 변수를 계산하고, 기저율과 함께 베이즈 정리를 씁니다.
 - [03-08 통계](03-mathematics/08-statistics.md): 표본에서 추정하고, 신뢰 구간과 p값을 바르게 읽고, 부트스트랩을 씁니다.
+- [03-10 수치 안정성](03-mathematics/10-numerical-stability.md): log-sum-exp와 안정한 소프트맥스로 오버플로를 피하고, 조건을 이해하고, 유한 차분의 간격을 고릅니다.
+- [03-11 최적화](03-mathematics/11-optimization.md): 경사 하강법, 모멘텀, SGD를 비교하고 수렴 주장을 가정과 함께 읽습니다.
 
 ### 04부: 데이터와 데이터셋
 

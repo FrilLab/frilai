@@ -435,6 +435,6 @@ print(round(summation(logs), 3))
 - [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)
 - [03-02 벡터와 행렬](02-vectors-and-matrices.md)
 - [03-07 확률](07-probability.md)
-- 03-10 수치 안정성
+- [03-10 수치 안정성](10-numerical-stability.md)
 
 [← 00-01 인공지능이란 무엇인가](../00-orientation/01-what-is-ai.md) · [03부](README.md) · [03-02 벡터와 행렬 →](02-vectors-and-matrices.md)

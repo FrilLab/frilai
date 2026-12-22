@@ -191,7 +191,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
-| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
 | stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
@@ -204,6 +203,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
+| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
 | linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
 | matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
@@ -222,6 +222,19 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
 | partial-derivative | partial derivative | 편도함수 | | 편미분 (partial differentiation) | 03-05 | |
 | chain-rule | chain rule | 연쇄 법칙 | | | 03-05 | |
+| underflow | underflow | 언더플로 | | | 03-10 | Floating-point sense. Overflow of integers is integer-overflow. |
+| softmax | softmax | 소프트맥스 | | | 03-10 | |
+| log-sum-exp | log-sum-exp | log-sum-exp | | | 03-10 | |
+| condition-number | condition number | 조건수 | | | 03-10 | ill-conditioned 나쁜 조건. |
+| numerical-stability | numerical stability | 수치 안정성 | | | 03-10 | |
+| truncation-error | truncation error | 절단 오차 | | | 03-10 | |
+| rounding-error | rounding error | 반올림 오차 | | 마무리 오차 | 03-10 | |
+| convex-function | convex function | 볼록 함수 | | | 03-11 | convexity 볼록성. |
+| smoothness | smoothness | 매끄러움 | | 평활성 | 03-11 | L-smooth: Lipschitz gradient. |
+| strong-convexity | strong convexity | 강볼록성 | | 강한 볼록성 | 03-11 | |
+| convergence | convergence | 수렴 | | | 03-11 | diverge 발산. |
+| minibatch | minibatch | 미니배치 | | | 03-11 | |
+| momentum | momentum | 모멘텀 | | 관성 | 03-11 | |
 | jacobian | Jacobian | 야코비 행렬 | | 자코비안 | 03-06 | Matrix of first partial derivatives. |
 | hessian | Hessian | 헤세 행렬 | | 헤시안 | 03-06 | Matrix of second partial derivatives. |
 | taylor-approximation | Taylor approximation | 테일러 근사 | | | 03-06 | |

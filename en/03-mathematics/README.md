@@ -17,5 +17,5 @@ This part builds the mathematics that the rest of the book uses, starting from h
 | 03-07 | [Probability](07-probability.md) |
 | 03-08 | [Statistics](08-statistics.md) |
 | 03-09 | Information theory |
-| 03-10 | Numerical stability |
-| 03-11 | Optimization |
+| 03-10 | [Numerical stability](10-numerical-stability.md) |
+| 03-11 | [Optimization](11-optimization.md) |

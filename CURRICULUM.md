@@ -166,8 +166,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 02-02, 03-01 | draft | 2026-12-22 | — |
 | 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | draft | 2026-12-22 | — |
 | 03-09 | information-theory | Information theory | 정보 이론 | Entropy, cross-entropy, KL divergence, mutual information. | 03-07 | planned | — | — |
-| 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | planned | — | — |
-| 03-11 | optimization | Optimization | 최적화 | Convexity, gradient descent, SGD, momentum, convergence assumptions. | 03-05 | planned | — | — |
+| 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | draft | 2026-12-22 | — |
+| 03-11 | optimization | Optimization | 최적화 | Convexity, gradient descent, SGD, momentum, convergence assumptions. | 03-05 | draft | 2026-12-22 | — |
 
 ### 04 Data and Datasets · 데이터와 데이터셋 (`04-data`)
 
