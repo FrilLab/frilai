@@ -21,7 +21,7 @@ CI runs the code and the mechanical checks ([Code in chapters and CI](REPRODUCIB
 | Gate | Passes when |
 |---|---|
 | 1 Learning and math | Objectives match exercises and solutions; prerequisites are reachable; symbols, shapes, units, assumptions and edge cases are explicit; the reviewer follows one worked calculation from equation to output |
-| 2 Code and reproducibility | CI is green on the reviewed commit; the reviewer judges that the code teaches what the text says, that every `ci:` marker is justified (especially `skip` and `tolerance`), and that claims about time and memory are plausible. Until the CI workflow is merged, the reviewer runs the blocks and reports commit, OS and versions in the pull request |
+| 2 Code and reproducibility | CI is green on the reviewed commit; the reviewer judges that the code teaches what the text says, that every `ci:` marker is justified (especially `skip` and `tolerance`), and that claims about time and memory are plausible |
 | 3 Bilingual equivalence | Same chapter ID and mirrored path; a bilingual reviewer checks objectives, claims, caveats, examples, exercises, solutions, terminology and code behavior |
 | 4 Evidence, rights and rendering | Claims are supported; AI assistance is disclosed; asset provenance is recorded; rendering and navigation work on GitHub and follow the GitHub Pages rules |
 
