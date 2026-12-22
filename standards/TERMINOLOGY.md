@@ -65,6 +65,10 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
 | function | function | 함수 | | | 00-02 | Programming sense. |
+| training-from-scratch | training from scratch | 처음부터 학습 | | | 00-04 | |
+| pretraining | pretraining | 사전 학습 | | | 00-04 | A model that results is a pretrained model (사전 학습 모델). |
+| prerequisite | prerequisite | 선수 지식 | | | 00-05 | |
+| evidence-label | evidence label | 근거 라벨 | | | 00-05 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | convolutional-neural-network | convolutional neural network | 합성곱 신경망 | CNN (convolutional neural network) | 컨볼루션 신경망 | 07-02 | |
 | attention | attention | 어텐션 | | 주의 집중 (not used) | 09-01 | |
