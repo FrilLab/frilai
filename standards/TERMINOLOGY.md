@@ -70,6 +70,32 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
+| central-processing-unit | central processing unit | 중앙 처리 장치 | CPU (central processing unit) | | 01-01 | |
+| register | register | 레지스터 | | | 01-01 | |
+| cache | cache | 캐시 | | | 01-01 | |
+| main-memory | main memory | 메인 메모리 | RAM (random access memory) | 주기억장치 | 01-01 | |
+| storage | storage | 저장 장치 | | | 01-01 | |
+| memory-hierarchy | memory hierarchy | 메모리 계층 | | | 01-01 | |
+| instruction | instruction | 명령어 | | | 01-01 | |
+| operating-system | operating system | 운영체제 | OS (operating system) | | 01-01 | |
+| process | process | 프로세스 | | | 01-01 | |
+| core | core | 코어 | | | 01-01 | |
+| bit | bit | 비트 | | | 01-02 | |
+| byte | byte | 바이트 | | | 01-02 | |
+| twos-complement | two's complement | 2의 보수 | | | 01-02 | |
+| integer-overflow | overflow | 오버플로 | | | 01-02 | |
+| floating-point | floating point | 부동소수점 | | | 01-02 | |
+| half-precision | half precision | 반정밀도 | fp16 (16-bit floating point) | | 01-02 | |
+| bfloat16 | bfloat16 | bfloat16 | bf16 (bfloat16) | | 01-02 | |
+| quantization | quantization | 양자화 | | | 01-02 | |
+| parallelism | parallelism | 병렬 처리 | | | 01-03 | |
+| multicore | multicore | 멀티코어 | | | 01-03 | |
+| thread | thread | 스레드 | | | 01-03 | |
+| single-instruction-multiple-data | single instruction, multiple data | 단일 명령 다중 데이터 | SIMD (single instruction, multiple data) | | 01-03 | |
+| neural-processing-unit | neural processing unit | 신경망 처리 장치 | NPU (neural processing unit) | | 01-03 | |
+| accelerator | accelerator | 가속기 | | | 01-03 | |
+| speedup | speedup | 속도 향상비 | | | 01-03 | |
+| amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
 
 ### Part 02: Programming Fundamentals

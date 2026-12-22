@@ -1,0 +1,88 @@
+:root {
+  --vp-font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+}
+
+/* Korean breaks between words, not between syllables. */
+.vp-doc,
+.VPSidebar,
+.VPHome {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+
+.vp-doc blockquote > p {
+  line-height: 1.75;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc details {
+  margin: 16px 0;
+  padding: 0 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.vp-doc summary {
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Wide math and diagrams scroll inside their own box on a phone. */
+.vp-doc mjx-container[display='true'] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.vp-doc mjx-container:not([display='true']) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+
+.vp-doc mjx-container > svg {
+  display: inline-block;
+  margin: 0;
+}
+
+.mermaid-diagram,
+.mermaid-source {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.mermaid-diagram svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.license {
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  word-break: keep-all;
+}
+
+.VPHome .license {
+  text-align: center;
+}
+
+.license a {
+  text-decoration: underline;
+}
+
+/* The landing page belongs to neither language, so it has nothing to search. */
+.Layout:has(.VPHome) .VPNavBarSearch {
+  display: none;
+}
