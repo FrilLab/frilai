@@ -136,7 +136,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | array | array | 배열 | ndarray (N-dimensional array) |  | 02-05 | NumPy sense. |
 | shape | shape | 모양 |  | 형상 | 02-05 |  |
 | axis | axis | 축 |  |  | 02-05 |  |
-| data-type | data type | 데이터 자료형 | dtype (data type) | dtype | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
+| data-type | data type | 데이터 자료형 | dtype (data type) | 데이터 타입 | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
 | view | view | 뷰 |  |  | 02-05 | Array sharing data. |
 | reduction | reduction | 축약 |  | 리덕션 | 02-05 |  |
 | broadcasting | broadcasting | 브로드캐스팅 |  |  | 02-05 |  |

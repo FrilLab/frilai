@@ -135,7 +135,7 @@ For example, 3n + 5 is at most 4n once n is at least 5, so 3n + 5 is $O(n)$. In 
 
 Here $\log n$ means the base-2 logarithm: about how many times n can be halved before reaching 1. The base only changes a constant factor, so big-O notation does not need it.
 
-> **Simplification:** Big-O is an upper limit, ignores constant factors and says nothing about small inputs. An $O(n^2)$ method can be the faster one for ten items.
+> **Simplification:** Big-O is an upper limit, ignores constant factors and says nothing about small inputs. An $O(n^2)$ method can be the faster one for ten items. Chapter 02-08 covers measuring real running time.
 
 ## Step by step
 
@@ -466,8 +466,8 @@ None
 
 ## References
 
-- Morin, P. (n.d.). *Open data structures (in pseudocode)* (Edition 0.1Gβ). Retrieved December 22, 2026, from https://opendatastructures.org/ods-python.pdf
-  - Supports: counting operations and big-O notation (Sec. 1.3.3); hashing with chaining (Sec. 5.1); merge sort is O(n log n) (Theorem 11.1) and the lower bound for comparison sorting (Theorem 11.5).
+- Morin, P. (n.d.). *Open data structures (in pseudocode)* (Edition 0.1Gβ). Retrieved December 22, 2026, from https://opendatastructures.org/ods-python.pdf (archived: https://web.archive.org/web/20261103043236/https://opendatastructures.org/ods-python.pdf)
+  - Supports: counting operations and big-O notation (Sec. 1.3.3); time complexity (Sec. 1.5); hashing with chaining (Sec. 5.1); merge sort is O(n log n) (Theorem 11.1) and the lower bound for comparison sorting (Theorem 11.5).
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: bisect — array bisection algorithm*. https://docs.python.org/3.14/library/bisect.html
   - Supports: binary search on sorted lists (page introduction).
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: sys — system-specific parameters and functions*. https://docs.python.org/3.14/library/sys.html

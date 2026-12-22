@@ -104,7 +104,7 @@ forever(10)
 
 ### 해시 테이블
 
-딕셔너리는 어떻게 모든 항목을 확인하지 않고 키를 찾을까요?
+딕셔너리는 어떻게 모든 항목을 확인하지 않고 키를 찾습니까?
 
 > **정의 (Definition): 해시 함수와 해시 테이블**
 > 해시 함수(hash function)는 키를 정수로 바꿉니다. 해시 테이블(hash table)은 그 수로 정해진 개수의 자리(버킷, bucket) 중 하나를 골라 키를 저장합니다(Morin, n.d.).
@@ -135,7 +135,7 @@ $$
 
 여기서 $\log n$은 밑이 2인 로그입니다. n을 반으로 몇 번쯤 나누면 1이 되는지를 뜻합니다. 밑을 바꾸면 상수 배만 달라지므로 빅오 표기법에는 밑을 쓰지 않아도 됩니다.
 
-> **단순화 (Simplification):** 빅오는 상한이며, 상수 계수를 무시하고, 작은 입력에 대해서는 아무것도 말해 주지 않습니다. 항목이 열 개라면 $O(n^2)$ 방법이 더 빠를 수도 있습니다.
+> **단순화 (Simplification):** 빅오는 상한이며, 상수 계수를 무시하고, 작은 입력에 대해서는 아무것도 말해 주지 않습니다. 항목이 열 개라면 $O(n^2)$ 방법이 더 빠를 수도 있습니다. 실제 실행 시간을 재는 방법은 02-08장에서 다룹니다.
 
 ## 단계별 설명
 
@@ -466,8 +466,8 @@ None
 
 ## 참고 문헌
 
-- Morin, P. (n.d.). *Open data structures (in pseudocode)* (Edition 0.1Gβ). Retrieved December 22, 2026, from https://opendatastructures.org/ods-python.pdf
-  - Supports: 연산 횟수 세기와 빅오 표기법(1.3.3절), 체이닝을 사용하는 해싱(5.1절), 병합 정렬이 O(n log n)이라는 점(Theorem 11.1)과 비교 정렬의 하한(Theorem 11.5).
+- Morin, P. (n.d.). *Open data structures (in pseudocode)* (Edition 0.1Gβ). Retrieved December 22, 2026, from https://opendatastructures.org/ods-python.pdf (archived: https://web.archive.org/web/20261103043236/https://opendatastructures.org/ods-python.pdf)
+  - Supports: 연산 횟수 세기와 빅오 표기법(1.3.3절), 시간 복잡도(1.5절), 체이닝을 사용하는 해싱(5.1절), 병합 정렬이 O(n log n)이라는 점(Theorem 11.1)과 비교 정렬의 하한(Theorem 11.5).
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: bisect — array bisection algorithm*. https://docs.python.org/3.14/library/bisect.html
   - Supports: 정렬된 리스트에서의 이진 탐색(문서 도입부).
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: sys — system-specific parameters and functions*. https://docs.python.org/3.14/library/sys.html

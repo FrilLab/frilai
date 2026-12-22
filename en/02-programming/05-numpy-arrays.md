@@ -32,7 +32,7 @@ NumPy is the first package in this book that does not come with Python. Install 
 
 > **Warning:** The next step downloads software from the Python Package Index (PyPI). One file of 5.3 to 15.0 MB is downloaded, depending on your computer (1 MB is 1,048,576 bytes), and the installed size is larger. NumPy is distributed under the BSD 3-Clause (Berkeley Software Distribution) license, and its files include parts under other open licenses (Python Package Index, n.d.).
 
-**1.** Make a folder, create an environment and activate it, as in 02-03. On macOS and Linux:
+**1.** First check your Python version with `python3 --version` (on Windows, `py -3 --version`). The hashes below cover Python 3.12 to 3.14 only. If yours is outside that range, install one of those versions and use `python3.14` (on Windows, `py -3.14`) in place of `python3` (`py -3`) when you create the environment. Then make a folder, create an environment and activate it, as in 02-03. On macOS and Linux:
 
 ```bash
 mkdir frilai-02-05
@@ -46,7 +46,7 @@ On Windows (PowerShell):
 ```powershell
 mkdir frilai-02-05
 cd frilai-02-05
-py -m venv .venv
+py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
@@ -228,7 +228,7 @@ print(x[1])
 > **Definition: view**
 > A view is an array that shows the data of another array without copying it (NumPy Developers, n.d.-c).
 
-Indexing with numbers and slices gives a view. Indexing with a mask or a list of indexes gives a copy (NumPy Developers, n.d.-c). This differs from lists, where a slice is a new list. Use `.copy()` when you need separate data.
+Selecting a sub-array with numbers and slices gives a view; selecting a single item, such as `x[1, 2]`, gives a single value. Indexing with a mask or a list of indexes gives a copy (NumPy Developers, n.d.-c). This differs from lists, where a slice is a new list. Use `.copy()` when you need separate data.
 
 ### Elementwise arithmetic
 
@@ -354,7 +354,7 @@ $$
 z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
 $$
 
-Here $\mu_j$ is the mean of column $j$ and $\sigma_j$ its standard deviation. Each standardized column has mean 0 and standard deviation 1.
+Here $\mu_j$ is the mean of column $j$ and $\sigma_j$ its standard deviation. Each standardized column has mean 0 and standard deviation 1 (when $\sigma_j > 0$).
 
 ## Step by step
 
@@ -504,7 +504,7 @@ The arithmetic has not disappeared. NumPy still visits every item, but inside co
 1. ★ What are the shape and `size` of `np.zeros((4, 5))`? What is the shape of its `sum(axis=0)`?
 2. ★★ For `x = np.arange(12).reshape(3, 4)`, write expressions for the last column, and for the even numbers in `x`.
 3. ★★ Without running it, give the result shapes of: (5, 3) with (3,); (5, 3) with (5,); (2, 1, 4) with (3, 1).
-4. ★★ [[Divide each row of `np.array(1.0, 3.0], [2.0, 2.0]])` by the sum of that row.)`의 각 행을 그 행의 합으로 나누십시오.]]
+4. ★★ Divide each row of `np.array([[1.0, 3.0], [2.0, 2.0]])` by the sum of that row.
 5. ★★★ Given the points 0, 3 and 7 on a line, build the table of distances between every pair, with no loop. `np.abs` gives absolute values.
 
 ## Solutions
@@ -602,7 +602,7 @@ print(np.abs(points.reshape(3, 1) - points))
   - Supports: the broadcasting rules (section "General broadcasting rules").
 - Python Package Index. (n.d.). *numpy 2.5.5*. Retrieved December 22, 2026, from https://pypi.org/project/numpy/2.5.5/
   - Supports: the required Python version, the license, and the files with their sizes and SHA-256 hashes.
-- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/
+- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/ (archived: https://web.archive.org/web/20261220112356/https://pip.pypa.io/en/stable/topics/secure-installs/)
   - Supports: hash-checking mode and refusing source distributions.
 
 ## Related chapters
