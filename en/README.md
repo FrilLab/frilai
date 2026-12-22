@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 00-01 | [What is artificial intelligence?](00-orientation/01-what-is-ai.md) | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | draft |
 | 00-02 | [How does a machine learn?](00-orientation/02-how-machines-learn.md) | Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data. | draft |
-| 00-03 | A first learning algorithm | Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs. | planned |
+| 00-03 | [A first learning algorithm](00-orientation/03-first-learning-algorithm.md) | Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs. | draft |
 
 The pilot uses only the Python standard library. After you install the interpreter, nothing else is downloaded: no packages and no data.
 

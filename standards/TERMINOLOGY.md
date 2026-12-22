@@ -45,6 +45,11 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | gradient-descent | gradient descent | 경사 하강법 | GD (gradient descent) | | 00-03 | |
 | stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | learning-rate | learning rate | 학습률 | | 러닝 레이트 | 00-03 | |
+| parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
+| weight | weight | 가중치 | | | 00-03 | |
+| bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
+| update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
+| finite-difference | finite difference | 유한 차분 | | | 00-03 | |
 | overfitting | overfitting | 과적합 | | 오버피팅 | 05-05 | |
 | generalization | generalization | 일반화 | | | 00-02 | |
 | example | example | 예시 | | 샘플, 예제 (예제 also means an exercise) | 00-02 | |
