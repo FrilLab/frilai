@@ -23,9 +23,11 @@ After this chapter you will be able to:
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.12 to 3.14; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
 
-Use the Python 3.14.11 setup from the on-ramp in [00-02](../00-orientation/02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder with `mkdir frilai-02-02` and then `cd frilai-02-02`, and run each file with `python3 <file name>` (on Windows, `py <file name>`).
+## Before you start
+
+Use the Python setup from [00-02](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). Make a folder with `mkdir frilai-02-02` and then `cd frilai-02-02`, and run each file with `python3 <file name>` (on Windows, `py <file name>`).
 
 ## Motivation and intuition
 
@@ -80,6 +82,8 @@ print(colors)
 print(colors[1:3])  # a slice: from index 1 up to, not including, 3
 print(colors[:2])  # from the start
 print(colors[2:])  # to the end
+print(colors[::2])  # every second item
+print(colors[::-1])  # a step of -1 walks backwards
 
 last = colors.pop()  # remove the last item and return it
 print(last, colors)
@@ -102,12 +106,16 @@ blue
 ['yellow', 'blue']
 ['red', 'yellow']
 ['blue', 'black']
+['red', 'blue']
+['black', 'blue', 'yellow', 'red']
 black ['red', 'yellow', 'blue']
 True
 [1, 2, 3]
 [3, 1, 2]
 [1, 2, 3]
 ```
+
+A slice is written `[start:stop:step]`. `start` is included, `stop` is not, and `step` says how far to move each time (Python Software Foundation, n.d.-d). Any of the three may be left out. So `colors[::2]` takes every second item, and `colors[::-1]` walks from the end to the start, which gives a reversed copy.
 
 A slice makes a new list. An index that does not exist, such as `colors[10]`, stops the program with an `IndexError`.
 
@@ -136,6 +144,7 @@ for word, label in examples:  # unpack in a loop
 
 
 def smallest_and_largest(values):
+    # min and max find the smallest and largest
     return min(values), max(values)  # returns a tuple
 
 
@@ -600,7 +609,7 @@ print(add_fixed("pear"))
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: list methods (Sec. 5.1), tuples and unpacking (Sec. 5.3), sets (Sec. 5.4), dictionaries and allowed keys (Sec. 5.5), `items` and `enumerate` (Sec. 5.6), comparing sequences item by item (Sec. 5.8).
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
-  - Supports: dictionaries preserve insertion order (section "Mapping Types — dict").
+  - Supports: slices with a step (section "Common Sequence Operations"); dictionaries preserve insertion order (section "Mapping Types — dict").
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Expressions*. https://docs.python.org/3.14/reference/expressions.html
   - Supports: comprehensions for lists, sets and dictionaries (section "Displays for lists, sets and dictionaries").
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: copy — shallow and deep copy operations*. https://docs.python.org/3.14/library/copy.html

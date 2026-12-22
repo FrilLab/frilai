@@ -25,9 +25,11 @@ You have already run programs in Part 00. This chapter slows down and explains t
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.12 to 3.14; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
 
-If you do not have Python yet, install Python 3.14.11 by following the on-ramp in [00-02](../00-orientation/02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder for this chapter with `mkdir frilai-02-01` and then `cd frilai-02-01`. Save each program below as a file in that folder and run it with `python3 <file name>` (on Windows, `py <file name>`).
+## Before you start
+
+Use the Python setup from [00-02](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). Make a folder for this chapter with `mkdir frilai-02-01` and then `cd frilai-02-01`. Save each program below as a file in that folder and run it with `python3 <file name>` (on Windows, `py <file name>`).
 
 ## Motivation and intuition
 
@@ -121,7 +123,7 @@ print(0.1 + 0.2)
 0.30000000000000004
 ```
 
-The last line is not a bug in your program. A computer stores a `float` in binary, and most decimal fractions such as 0.1 can only be stored approximately (Python Software Foundation, n.d.-d). So do not test two floats with `==` after arithmetic. Test that they are close, as 00-03 did with a tolerance. Chapter 01-02 explains how numbers are stored.
+The last line is not a bug in your program. A computer stores a `float` in binary, and most decimal fractions such as 0.1 can only be stored approximately (Python Software Foundation, n.d.-d). So do not test two floats with `==` after arithmetic. Test that they are close, as [00-03](../00-orientation/03-first-learning-algorithm.md) did with a tolerance. Chapter 01-02 explains how numbers are stored.
 
 ### Variables and assignment
 
@@ -244,7 +246,7 @@ A `for` loop takes the items of a sequence one by one. `range(n)` produces the w
 for i in range(3):  # 0, 1, 2
     print("i is", i)
 
-print(list(range(2, 11, 3)))  # start, end (left out), step
+print(list(range(2, 11, 3)))  # start, end (left out), step; list() turns the range into a list to print
 
 value = 100
 steps = 0
@@ -357,7 +359,7 @@ The table and the output agree. When they do not, the first row where they diffe
 
 Now combine everything. Suppose a program gives each message a score from 0 to 1, and a person has marked which messages are spam. We call a message spam when its score reaches a **threshold**, and we want the threshold that agrees most often with the person. The scores and labels are made up for teaching.
 
-This is the idea of 00-02 again: try several candidates and keep the one that does best on the training data. Save this as `threshold.py`.
+This is the idea of [00-02](../00-orientation/02-how-machines-learn.md) again: try several candidates and keep the one that does best on the training data. Save this as `threshold.py`.
 
 ```python
 # Each pair is (score, label). Label True means "spam"
@@ -400,7 +402,7 @@ chosen threshold 0.35
 
 Read it from the bottom up. The loop tries each threshold. `count_correct` counts agreements for one threshold. `predict` makes one decision. Each function does one job and has a name that says which.
 
-Six of six on the training data says nothing certain about new messages. As in 00-02, you would need held-out examples to check that.
+Six of six on the training data says nothing certain about new messages. As in [00-02](../00-orientation/02-how-machines-learn.md), you would need held-out examples to check that.
 
 ## Common mistakes
 
