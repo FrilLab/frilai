@@ -44,6 +44,8 @@
 - [03-03 행렬 분해](03-mathematics/03-matrix-decompositions.md): 작은 행렬에서 랭크, 사영, 최소제곱법, 고유벡터, 특잇값 분해를 다룹니다.
 - [03-04 텐서](03-mathematics/04-tensors.md): 축이 몇 개든 다룰 수 있는 배열, 축약, einsum 표기를 익힙니다.
 - [03-05 도함수와 기울기](03-mathematics/05-derivatives-and-gradients.md): 연쇄 법칙으로 미분하고, 기울기를 만들어 수치로 확인합니다.
+- [03-10 수치 안정성](03-mathematics/10-numerical-stability.md): log-sum-exp와 안정한 소프트맥스로 오버플로를 피하고, 조건을 이해하고, 유한 차분의 간격을 고릅니다.
+- [03-11 최적화](03-mathematics/11-optimization.md): 경사 하강법, 모멘텀, SGD를 비교하고 수렴 주장을 가정과 함께 읽습니다.
 
 ### 04부: 데이터와 데이터셋
 

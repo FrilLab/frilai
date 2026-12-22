@@ -424,6 +424,6 @@ The true product is $10^{-1000}$, which is positive but too small for Python's o
 - [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
 - [03-02 Vectors and matrices](02-vectors-and-matrices.md)
 - 03-07 Probability
-- 03-10 Numerical stability
+- [03-10 Numerical stability](10-numerical-stability.md)
 
 [← 00-01 What is artificial intelligence?](../00-orientation/01-what-is-ai.md) · [Part 03](README.md) · [03-02 Vectors and matrices →](02-vectors-and-matrices.md)

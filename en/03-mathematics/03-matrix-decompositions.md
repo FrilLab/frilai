@@ -479,7 +479,7 @@ print(matmul(P, P))
 
 - [03-02 Vectors and matrices](02-vectors-and-matrices.md)
 - [03-04 Tensors](04-tensors.md)
-- 03-10 Numerical stability
+- [03-10 Numerical stability](10-numerical-stability.md)
 - 05-02 Linear regression
 
 [← 03-02 Vectors and matrices](02-vectors-and-matrices.md) · [Part 03](README.md) · [03-04 Tensors →](04-tensors.md)

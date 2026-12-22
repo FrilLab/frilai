@@ -44,6 +44,8 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [03-03 Matrix decompositions](03-mathematics/03-matrix-decompositions.md): Use rank, projections, least squares, eigenvectors and the singular value decomposition on small matrices.
 - [03-04 Tensors](03-mathematics/04-tensors.md): Work with arrays of any number of axes, contractions and einsum notation.
 - [03-05 Derivatives and gradients](03-mathematics/05-derivatives-and-gradients.md): Differentiate with the chain rule, build a gradient and check it numerically.
+- [03-10 Numerical stability](03-mathematics/10-numerical-stability.md): Avoid overflow with log-sum-exp and stable softmax, see conditioning, and choose a finite-difference step.
+- [03-11 Optimization](03-mathematics/11-optimization.md): Compare gradient descent, momentum and SGD, and read convergence claims with their assumptions.
 
 ### Part 04: Data and Datasets
 

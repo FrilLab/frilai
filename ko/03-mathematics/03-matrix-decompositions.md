@@ -479,7 +479,7 @@ print(matmul(P, P))
 
 - [03-02 벡터와 행렬](02-vectors-and-matrices.md)
 - [03-04 텐서](04-tensors.md)
-- 03-10 수치 안정성
+- [03-10 수치 안정성](10-numerical-stability.md)
 - 05-02 선형 회귀
 
 [← 03-02 벡터와 행렬](02-vectors-and-matrices.md) · [03부](README.md) · [03-04 텐서 →](04-tensors.md)
