@@ -125,16 +125,16 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what today's AI systems can and cannot do. *(pilot 1)* | none | draft | 2026-12-22 | 2026-12-22 |
 | 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Starts with an on-ramp before the first runnable example: installing the Python interpreter, using the terminal, running a script, a loop, a function. Then a stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, a baseline declared in advance and evaluated on the same held-out inputs, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | draft | 2026-12-22 | 2026-12-22 |
 | 00-03 | first-learning-algorithm | A first learning algorithm | 첫 번째 학습 알고리즘 | Fit `y = wx + b` by gradient descent in stdlib Python, guided line by line; the update rule is a labeled Simplification, checked with a finite-difference slope (full derivation: 05-02); ends with a held-out comparison, on the same inputs, against the 00-02 baseline declared in advance. *(pilot 3)* | 00-02 | draft | 2026-12-22 | 2026-12-22 |
-| 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | planned | — | — |
-| 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | planned | — | — |
+| 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | draft | 2026-12-22 | — |
+| 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | draft | 2026-12-22 | — |
 
 ### 01 Computing and Hardware · 컴퓨터와 하드웨어 (`01-computing`)
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 01-01 | how-computers-work | How computers work | 컴퓨터의 작동 원리 | CPU, memory hierarchy, storage, OS, processes. | 00-01 | planned | — | — |
-| 01-02 | number-representation | Number representation | 수의 표현 | Binary, integers, IEEE 754 floating point, a preview of fp16/bf16/int8. | 01-01 | planned | — | — |
-| 01-03 | parallelism-and-accelerators | Parallelism and accelerators | 병렬 처리와 가속기 | SIMD, multicore, GPU and NPU concepts; when they help and when they don't. | 01-01 | planned | — | — |
+| 01-01 | how-computers-work | How computers work | 컴퓨터의 작동 원리 | CPU, memory hierarchy, storage, OS, processes. | 00-01, 00-02 | draft | — | — |
+| 01-02 | number-representation | Number representation | 수의 표현 | Binary, integers, IEEE 754 floating point, a preview of fp16/bf16/int8. | 01-01 | draft | — | — |
+| 01-03 | parallelism-and-accelerators | Parallelism and accelerators | 병렬 처리와 가속기 | SIMD, multicore, GPU and NPU concepts; when they help and when they don't. | 01-01 | draft | — | — |
 | 01-04 | memory-and-bandwidth | Memory and bandwidth | 메모리와 대역폭 | Why AI workloads are often memory-bound; arithmetic-intensity estimates. | 01-03 | planned | — | — |
 | 01-05 | command-line-and-filesystems | Command line and file systems | 명령줄과 파일 시스템 | Shell basics on macOS, Linux and Windows; paths, environment variables. | 00-01 | planned | — | — |
 | 01-06 | version-control | Version control | 버전 관리 | Git basics and a reproducible project layout. | 01-05 | planned | — | — |

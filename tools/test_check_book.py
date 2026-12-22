@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import io
+import os
 import sys
 import tempfile
 import textwrap
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
@@ -486,6 +488,170 @@ class TestCheck1Code(BookFixtureMixin, unittest.TestCase):
             )
             self.assertEqual(self.run_check(root, "code"), [])
 
+    def test_fence_language_variants_pass_and_fail(self) -> None:
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            # Passing: exact lowercase `python`, plus non-Python fences (and ```py inside a markdown example fence)
+            self.write(
+                root,
+                "en/00-test/01-fence.md",
+                """
+                # Valid fences
+
+                ```python
+                print("ok")
+                ```
+
+                **Expected output**
+
+                ```text
+                ok
+                ```
+
+                ```bash
+                echo "not python"
+                ```
+
+                ````markdown
+                ```py
+                print("example inside outer markdown fence")
+                ```
+                ````
+                """,
+            )
+            self.assertEqual(self.run_check(root, "code"), [])
+
+            # Failing: py, python3, and non-lowercase variants of python / py / python3
+            self.write(
+                root,
+                "en/00-test/01-fence.md",
+                """
+                # Bad fence languages
+
+                ```py
+                print(1)
+                ```
+
+                ```python3
+                print(2)
+                ```
+
+                ```Python
+                print(3)
+                ```
+
+                ```PY
+                print(4)
+                ```
+
+                ```PYTHON3
+                print(5)
+                ```
+
+                ```PYTHON
+                print(6)
+                ```
+                """,
+            )
+            diags = self.run_check(root, "code")
+            self.assertEqual(len(diags), 6)
+            for d, variant in zip(diags, ["py", "python3", "Python", "PY", "PYTHON3", "PYTHON"]):
+                self.assertEqual(d.check, "code")
+                self.assertIn(repr(variant), d.message)
+                self.assertIn("use 'python'", d.message)
+
+    def test_pythonioencoding_not_pythonutf8_pass_and_fail(self) -> None:
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            # Passing: PYTHONIOENCODING=utf-8 is set, PYTHONUTF8 is not injected (even if set in parent env),
+            # Korean stdout prints cleanly, and explicit encoding="utf-8" file I/O works.
+            self.write(
+                root,
+                "en/00-test/01-enc.md",
+                """
+                # Encoding environment
+
+                ```python
+                import os
+                from pathlib import Path
+
+                p = Path("sample.txt")
+                p.write_text("한글 테스트", encoding="utf-8")
+                print(os.environ.get("PYTHONUTF8"), os.environ.get("PYTHONIOENCODING"), p.read_text(encoding="utf-8"))
+                ```
+
+                **Expected output**
+
+                ```text
+                None utf-8 한글 테스트
+                ```
+                """,
+            )
+            with mock.patch.dict(os.environ, {"PYTHONUTF8": "1"}):
+                self.assertEqual(self.run_check(root, "code"), [])
+
+            # Failing: block assuming PYTHONUTF8=1 is set must fail
+            self.write(
+                root,
+                "en/00-test/01-enc.md",
+                """
+                # Expects PYTHONUTF8=1
+
+                <!-- ci: no-output -->
+                ```python
+                import os
+
+                assert os.environ.get("PYTHONUTF8") == "1"
+                ```
+                """,
+            )
+            with mock.patch.dict(os.environ, {"PYTHONUTF8": "1"}):
+                diags = self.run_check(root, "code")
+            self.assertEqual(len(diags), 1)
+            self.assertEqual(diags[0].check, "code")
+            self.assertIn("AssertionError", diags[0].message)
+
+    def test_default_timeout_300_and_timeout_enforcement(self) -> None:
+        # Passing: default timeout is 300s (5 minutes) and a fast block passes
+        self.assertEqual(check_book.DEFAULT_TIMEOUT, 300.0)
+        self.assertEqual(check_book.build_parser().parse_args([]).timeout, 300.0)
+
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            self.write(
+                root,
+                "en/00-test/01-fast.md",
+                """
+                # Fast block
+
+                <!-- ci: no-output -->
+                ```python
+                x = sum(range(100))
+                ```
+                """,
+            )
+            self.assertEqual(check_book.run_checks(root, ["code"]), [])
+
+            # Failing: slow block exceeds configured timeout
+            self.write(
+                root,
+                "en/00-test/01-fast.md",
+                """
+                # Slow block
+
+                <!-- ci: no-output -->
+                ```python
+                import time
+
+                time.sleep(2.0)
+                ```
+                """,
+            )
+            diags = self.run_check(root, "code", timeout=0.2)
+            self.assertEqual(len(diags), 1)
+            self.assertEqual(diags[0].check, "code")
+            self.assertIn("Execution timed out after 0.2s", diags[0].message)
+
 
 class TestCheck2Parity(BookFixtureMixin, unittest.TestCase):
     def test_parity_pass_comments_only_and_localized(self) -> None:
@@ -645,7 +811,185 @@ class TestCheck2Parity(BookFixtureMixin, unittest.TestCase):
             )
             diags = self.run_check(root, "parity")
             self.assertEqual(len(diags), 1)
-            self.assertIn("Mismatched 'localized'", diags[0].message)
+            self.assertIn("Mismatched ci markers", diags[0].message)
+            self.assertIn("localized", diags[0].message)
+
+    def test_parity_ci_markers_pass_and_fail(self) -> None:
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            # Passing: matching normalized marker sets (order-independent, localized skip reasons, equivalent float tolerance)
+            self.write(
+                root,
+                "en/00-test/01-markers.md",
+                """
+                # Markers pass
+
+                <!-- ci: no-output -->
+                ```python
+                base = 10
+                ```
+
+                <!-- ci: continues; no-output -->
+                ```python
+                assert base == 10
+                ```
+
+                <!-- ci: tolerance=1e-4 -->
+                ```python
+                print(0.1234)
+                ```
+
+                **Expected output**
+
+                ```text
+                0.1234
+                ```
+
+                <!-- ci: skip: machine-dependent timing -->
+                ```python
+                print("timing")
+                ```
+                """,
+            )
+            self.write(
+                root,
+                "ko/00-test/01-markers.md",
+                """
+                # 마커 일치
+
+                <!-- ci: no-output -->
+                ```python
+                base = 10
+                ```
+
+                <!-- ci: no-output; continues -->
+                ```python
+                assert base == 10
+                ```
+
+                <!-- ci: tolerance=0.0001 -->
+                ```python
+                print(0.1234)
+                ```
+
+                **예상 출력**
+
+                ```text
+                0.1234
+                ```
+
+                <!-- ci: skip: 실행 환경마다 다른 시간 -->
+                ```python
+                print("timing")
+                ```
+                """,
+            )
+            self.assertEqual(self.run_check(root, "parity"), [])
+
+            # Failing case 1: continues in en vs skip in ko
+            self.write(
+                root,
+                "en/00-test/01-markers.md",
+                """
+                # Mismatched continues vs skip
+
+                <!-- ci: no-output -->
+                ```python
+                base = 10
+                ```
+
+                <!-- ci: continues -->
+                ```python
+                print(base)
+                ```
+
+                **Expected output**
+
+                ```text
+                10
+                ```
+                """,
+            )
+            self.write(
+                root,
+                "ko/00-test/01-markers.md",
+                """
+                # 불일치
+
+                <!-- ci: no-output -->
+                ```python
+                base = 10
+                ```
+
+                <!-- ci: skip: reason -->
+                ```python
+                print(base)
+                ```
+
+                **예상 출력**
+
+                ```text
+                10
+                ```
+                """,
+            )
+            diags = self.run_check(root, "parity")
+            self.assertEqual(len(diags), 1)
+            self.assertEqual(diags[0].check, "parity")
+            self.assertIn("Mismatched ci markers", diags[0].message)
+            self.assertIn("continues", diags[0].message)
+            self.assertIn("skip", diags[0].message)
+
+            # Failing case 2: tolerance mismatch & localized + extra marker mismatch
+            self.write(
+                root,
+                "en/00-test/01-markers.md",
+                """
+                # Tolerance and extra marker mismatch
+
+                <!-- ci: tolerance=1e-4 -->
+                ```python
+                print(0.5)
+                ```
+
+                **Expected output**
+
+                ```text
+                0.5
+                ```
+
+                <!-- ci: localized; no-output -->
+                ```python
+                text = "hello"
+                ```
+                """,
+            )
+            self.write(
+                root,
+                "ko/00-test/01-markers.md",
+                """
+                # 허용 오차 및 마커 불일치
+
+                <!-- ci: tolerance=1e-2 -->
+                ```python
+                print(0.5)
+                ```
+
+                **예상 출력**
+
+                ```text
+                0.5
+                ```
+
+                <!-- ci: localized -->
+                ```python
+                text = "안녕"
+                ```
+                """,
+            )
+            diags = self.run_check(root, "parity")
+            self.assertEqual(len(diags), 2)
+            self.assertTrue(all("Mismatched ci markers" in d.message for d in diags))
 
 
 class TestCheck3Links(BookFixtureMixin, unittest.TestCase):
@@ -1029,6 +1373,47 @@ class TestCheck7InlineMath(BookFixtureMixin, unittest.TestCase):
             self.assertEqual(len(diags), 4)
             self.assertEqual([d.line for d in diags], [3, 4, 5, 6])
 
+    def test_inline_math_curly_and_cjk_quotes_pass_and_fail(self) -> None:
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            # Passing: spaces separate curly/CJK quotes from inline math, or inside inline code / code fence
+            self.write(
+                root,
+                "ko/00-test/01-quotes.md",
+                """
+                # Quotes separated from math pass
+
+                Spaced curly double: \u201c $w$ \u201d
+                Spaced curly single: \u2018 $x$ \u2019
+                Spaced CJK corner: \u300c $y$ \u300d
+                Inside inline code: `\u201c$w$\u201d`, `\u300c$y$\u300d`
+
+                ```markdown
+                \u201c$w$\u201d \u2018$x$\u2019 \u300c$y$\u300d
+                ```
+                """,
+            )
+            self.assertEqual(self.run_check(root, "inline-math"), [])
+
+            # Failing: all 6 curly & CJK quote marks directly touching $...$
+            self.write(
+                root,
+                "ko/00-test/01-quotes.md",
+                """
+                # Curly and CJK quotes fail
+
+                Left curly double: \u201c$a$
+                Right curly double: $b$\u201d
+                Left curly single: \u2018$c$
+                Right curly single: $d$\u2019
+                Left CJK corner: \u300c$e$
+                Right CJK corner: $f$\u300d
+                """,
+            )
+            diags = self.run_check(root, "inline-math")
+            self.assertEqual(len(diags), 6)
+            self.assertEqual([d.line for d in diags], [3, 4, 5, 6, 7, 8])
+
 
 class TestCliHelpers(BookFixtureMixin, unittest.TestCase):
     def test_list_imports_maps_and_skips_stdlib_and_skipped_blocks(self) -> None:
@@ -1059,6 +1444,114 @@ class TestCliHelpers(BookFixtureMixin, unittest.TestCase):
                 rc = check_book.main(["--root", str(root), "--list-imports"])
             self.assertEqual(rc, 0)
             self.assertEqual(buf.getvalue().splitlines(), ["numpy", "scikit-learn", "torch"])
+
+    def test_list_imports_numpy_variants_and_file_filtering(self) -> None:
+        with self.make_repo() as tmp:
+            root = Path(tmp)
+            # Non-chapter files must be ignored
+            self.write(
+                root,
+                "en/01-math/README.md",
+                """
+                # README
+
+                ```python
+                import ignored_readme_pkg
+                ```
+                """,
+            )
+            ch_t0 = self.write(
+                root,
+                "en/00-foundations/01-stdlib.md",
+                """
+                # T0 stdlib only
+
+                ```python
+                from __future__ import annotations
+                import math
+                import unicodedata
+                from concurrent.futures import ProcessPoolExecutor
+
+                print(math.isqrt(9))
+                ```
+
+                **Expected output**
+
+                ```text
+                3
+                ```
+
+                ```text
+                import not_a_python_fence_pkg
+                ```
+                """,
+            )
+            ch_np = self.write(
+                root,
+                "en/01-math/01-numpy.md",
+                """
+                # T1 NumPy forms
+
+                <!-- ci: no-output -->
+                ```python
+                import numpy
+                import numpy as np
+                import numpy.linalg as la
+                from numpy import array
+                from numpy.random import default_rng
+
+                def make():
+                    from numpy import zeros
+                    return zeros(2)
+                ```
+
+                <!-- ci: skip: skipped block must not trigger pip install -->
+                ```python
+                import skipped_only_pkg
+                ```
+                """,
+            )
+            ch_ml = self.write(
+                root,
+                "ko/05-ml/01-ml.md",
+                """
+                # T2 + scikit-learn
+
+                <!-- ci: no-output -->
+                ```python
+                from sklearn.linear_model import LogisticRegression
+                from torch import nn
+                ```
+                """,
+            )
+
+            # Full repo scan detects numpy, scikit-learn, torch and ignores stdlib/skipped/text/README
+            buf_all = io.StringIO()
+            with redirect_stdout(buf_all):
+                rc_all = check_book.main(["--root", str(root), "--list-imports"])
+            self.assertEqual(rc_all, 0)
+            self.assertEqual(buf_all.getvalue().splitlines(), ["numpy", "scikit-learn", "torch"])
+
+            # Filtered to T0 chapter only -> empty output (no pip install needed)
+            buf_t0 = io.StringIO()
+            with redirect_stdout(buf_t0):
+                rc_t0 = check_book.main(["--root", str(root), "--list-imports", str(ch_t0)])
+            self.assertEqual(rc_t0, 0)
+            self.assertEqual(buf_t0.getvalue().splitlines(), [])
+
+            # Filtered to NumPy chapter only -> only numpy
+            buf_np = io.StringIO()
+            with redirect_stdout(buf_np):
+                rc_np = check_book.main(["--root", str(root), "--list-imports", str(ch_np)])
+            self.assertEqual(rc_np, 0)
+            self.assertEqual(buf_np.getvalue().splitlines(), ["numpy"])
+
+            # Filtered to ML chapter only -> scikit-learn and torch
+            buf_ml = io.StringIO()
+            with redirect_stdout(buf_ml):
+                rc_ml = check_book.main(["--root", str(root), "--list-imports", str(ch_ml)])
+            self.assertEqual(rc_ml, 0)
+            self.assertEqual(buf_ml.getvalue().splitlines(), ["scikit-learn", "torch"])
 
     def test_smoke_test_pass_and_fail(self) -> None:
         with self.make_repo() as tmp:
