@@ -22,12 +22,12 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 [Part index](01-computing/README.md)
 
-- [01-01 How computers work](01-computing/01-how-computers-work.md)
-- [01-02 Number representation](01-computing/02-number-representation.md)
-- [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md)
-- [01-04 Memory and bandwidth](01-computing/04-memory-and-bandwidth.md)
-- [01-05 Command line and file systems](01-computing/05-command-line-and-filesystems.md)
-- [01-06 Version control](01-computing/06-version-control.md)
+- [01-01 How computers work](01-computing/01-how-computers-work.md): See how the CPU, memory, storage and the operating system run a program.
+- [01-02 Number representation](01-computing/02-number-representation.md): See how integers and floating-point numbers are stored as bits, and preview fp16, bf16 and int8.
+- [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md): Learn when SIMD, several cores, GPUs and NPUs help, and when they do not.
+- [01-04 Memory and bandwidth](01-computing/04-memory-and-bandwidth.md): Estimate whether memory or arithmetic limits a calculation.
+- [01-05 Command line and file systems](01-computing/05-command-line-and-filesystems.md): Work with files, paths and environment variables in a shell on macOS, Linux and Windows.
+- [01-06 Version control](01-computing/06-version-control.md): Install Git, record changes and lay out a project that others can run.
 
 ### Part 02: Programming Fundamentals
 

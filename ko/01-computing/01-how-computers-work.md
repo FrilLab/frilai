@@ -17,8 +17,7 @@
 ## 선수 지식
 
 - [00-01 인공지능이란 무엇인가](../00-orientation/01-what-is-ai.md)
-
-프로그램을 실행하려면 터미널과 Python이 필요합니다. 설정 방법은 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)에 있습니다.
+- [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)(Python 스크립트 실행, 반복문, 함수)
 
 ## 실행 환경과 계산 자원
 
@@ -26,7 +25,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분, 각 프로그램은 1초 안에 실행됨 | Python만. 패키지와 데이터는 없음 |
 
-Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오. 이 절차는 Python 3.14.11을 설치하며 체크섬 확인 단계가 있습니다.
+Python 3.10 이상을 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오.
 
 ## 동기와 직관
 
@@ -51,6 +50,7 @@ AI 모델을 학습하고 실행하는 일은 아주 많은 데이터에 아주 
 - 저장 장치(storage)
 - 메모리 계층(memory hierarchy)
 - 명령어(instruction)
+- 코어(core)
 - 운영체제(operating system, OS)
 - 프로세스(process)
 
@@ -100,7 +100,7 @@ CPU는 같은 단계를 계속 반복합니다(Matthews et al., 2020).
 
 클록(clock)이 이 단계들의 박자를 맞춥니다. 클록 속도 3기가헤르츠(gigahertz, GHz)는 1초에 클록 주기가 30억 번이라는 뜻입니다.
 
-> **단순화 (Simplification):** 여기서는 한 명령어가 끝난 뒤에 다음 명령어가 시작한다고 봅니다. 실제 CPU는 여러 명령어의 단계를 겹쳐 처리하고(파이프라이닝) 여러 개를 동시에 실행하기도 합니다. 이것은 속도를 바꾸지만, 프로그램이 내야 하는 결과는 바꾸지 않습니다.
+> **단순화 (Simplification):** 여기서는 한 명령어가 끝난 뒤에 다음 명령어가 시작한다고 봅니다. 실제 CPU는 여러 명령어의 단계를 겹쳐 처리하고(파이프라이닝) 여러 개를 동시에 실행하기도 합니다. 이것은 속도를 바꾸지만, 프로그램이 내야 하는 결과는 바꾸지 않습니다. 파이프라이닝의 동작 방식은 이 책의 범위를 벗어납니다.
 
 ### 메모리 계층
 
@@ -150,7 +150,7 @@ CPU는 같은 단계를 계속 반복합니다(Matthews et al., 2020).
 
 ## 수학적 기초
 
-캐시는 CPU가 필요한 것을 거기서 자주 찾을 때에만 쓸모가 있습니다. 찾으면 **적중(hit)**, 찾지 못하면 **실패**(miss)라고 합니다. 전체 접근 중 적중한 비율을 $h$ , 캐시 지연 시간을 $t_c$ , 메모리 지연 시간을 $t_m$ 이라고 하면 평균 접근 시간은 다음과 같습니다.
+캐시는 CPU가 필요한 것을 거기서 자주 찾을 때에만 쓸모가 있습니다. 찾으면 **적중**(hit), 찾지 못하면 **실패**(miss)라고 합니다. 전체 접근 중 적중한 비율을 $h$, 캐시 지연 시간을 $t_c$, 메모리 지연 시간을 $t_m$ 이라고 하면 평균 접근 시간은 다음과 같습니다.
 
 $$
 t_{\text{avg}} = h t_c + (1 - h) t_m
@@ -204,6 +204,8 @@ $t_c = 5$ ns, $t_m = 100$ ns 일 때는 다음과 같습니다.
 | 3 | HALT | 42 | 42 |
 
 ## 기본 원리부터 구현하기
+
+> **참고:** 프로그램에는 00-02에서 다루지 않는 Python 문법이 있습니다. 02부(프로그래밍 기초, 02-01 파이썬 기초부터)를 아직 공부하지 않았다면 프로그램을 실행해 출력을 예상 출력과 비교하는 것으로 충분합니다. `import`, `with`, `subprocess`, `pathlib` 등을 지금 익힐 필요는 없습니다.
 
 ### 장난감 CPU
 
@@ -369,16 +371,16 @@ SSD만 내용을 보관합니다. 프로그램은 저장 장치에 보관된 명
 
 ## 참고 문헌
 
-- Arpaci-Dusseau, R. H., and Arpaci-Dusseau, A. C. (n.d.). *Operating systems: Three easy pieces*, version 1.10. https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf · https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
+- Arpaci-Dusseau, R. H., and Arpaci-Dusseau, A. C. (n.d.). *Operating systems: Three easy pieces*, version 1.10. https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf · https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261202095958/https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf) · [archived copy](https://web.archive.org/web/20261207143644/https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf)
   - Supports: DRAM의 휘발성(2장 2.4절), 실행 중인 프로그램으로서의 프로세스, 시분할, 프로세스 상태(4장 도입부, 4.1절, 4.4절).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
-  - Supports: 폰 노이만 구조와 명령어 주기(5.2절), 메모리 계층과 저장 장치 및 지연 시간과 크기 수치(11.1절과 11.2절, 표 1과 2), 지역성(11.3절), 운영체제(13장 도입부)와 프로세스(13.2절).
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
+  - Supports: 폰 노이만 구조와 명령어 주기(5.2절), 메모리 계층과 저장 장치 및 지연 시간과 크기 수치(11.1절, 11.2절 표 1과 2), 지역성(11.3절), 운영체제(13장 도입부)와 프로세스(13.2절).
 
 ## 관련 장
 
 - [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)
 - [01-02 수의 표현](02-number-representation.md)
 - [01-03 병렬 처리와 가속기](03-parallelism-and-accelerators.md)
-- 01-04 메모리와 대역폭
+- [01-04 메모리와 대역폭](04-memory-and-bandwidth.md)
 
 ← 00-05 이 책을 사용하는 방법 · [01부](README.md) · [01-02 수의 표현 →](02-number-representation.md)

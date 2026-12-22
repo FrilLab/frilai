@@ -24,7 +24,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 35분, 각 프로그램은 1초 안에 실행됨 | Python만. 패키지와 데이터는 없음 |
 
-Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오. 이 절차는 Python 3.14.11을 설치하며 체크섬 확인 단계가 있습니다.
+Python 3.10 이상을 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오.
 
 ## 동기와 직관
 
@@ -72,7 +72,7 @@ Python의 `int`는 필요한 만큼 커지며 정밀도에 제한이 없습니�
 정수만으로는 부족합니다. 0.001이나 3.5 같은 값과 아주 큰 값도 필요합니다. **부동소수점**은 과학적 표기법 $6.5 = 1.625 \times 2^2$ 과 비슷하되, 각 부분의 비트 수가 정해져 있습니다.
 
 > **정의 (Definition): 이진 부동소수점 수**
-> **부호(sign)** 비트, 크기의 규모를 정하는 **지수(exponent)**, 숫자를 정하는 **유효숫자(significand)**, 곧 소수 부분으로 이루어집니다(Matthews et al., 2020).
+> **부호**(sign) 비트, 크기의 규모를 정하는 **지수**(exponent), 숫자를 정하는 **유효숫자**(significand), 곧 소수 부분으로 이루어집니다(Matthews et al., 2020).
 
 널리 쓰는 표준은 전기전자공학자협회(Institute of Electrical and Electronics Engineers, IEEE)의 **IEEE 754**입니다. binary32("단정밀도") 형식은 부호 1비트, 지수 8비트, 저장되는 소수 부분 23비트로 이루어지고, binary64("배정밀도")는 더 큽니다(Goldberg, 1991). Python의 `float`는 거의 모든 플랫폼에서 binary64입니다(Python Software Foundation, n.d.-b).
 
@@ -98,7 +98,7 @@ Python의 `int`는 필요한 만큼 커지며 정밀도에 제한이 없습니�
 - **int8**은 −128부터 127까지의 8비트 정수입니다. 실수를 대신하려면 추가 정보가 필요합니다.
 
 > **정의 (Definition): 양자화**
-> 양자화는 실수 값을 비트 수가 적은 정수로 저장하고, 다시 되돌리는 규칙을 함께 두는 방법입니다. 흔한 규칙은 $r = S(q - Z)$ 입니다. 여기서 $r$ 값은 실수, $q$ 값은 정수, 양수인 $S$ 값은 **스케일(scale)**, $Z$ 값은 0에 해당하는 정수인 **영점**(zero point)입니다(Jacob et al., 2018).
+> 양자화는 실수 값을 비트 수가 적은 정수로 저장하고, 다시 되돌리는 규칙을 함께 두는 방법입니다. 흔한 규칙은 $r = S(q - Z)$ 입니다. 여기서 $r$ 값은 실수, $q$ 값은 정수, 양수인 $S$ 값은 **스케일**(scale), $Z$ 값은 0에 해당하는 정수인 **영점**(zero point)입니다(Jacob et al., 2018).
 
 > **단순화 (Simplification):** 여기서는 미리 살펴보기만 합니다. 학습에 어떤 형식을 쓸지, 정확도를 어떻게 지킬지는 12-07과 14-03에서 다룹니다.
 
@@ -116,7 +116,7 @@ $$
 -b_{n-1} 2^{n-1} + \sum_{i=0}^{n-2} b_i 2^i
 $$
 
-부호 비트가 $s$ , 저장된 지수가 $e$ , 소수 부분이 $f$ 인 보통(정규) binary32 수의 값은 다음과 같습니다.
+부호 비트가 $s$, 저장된 지수가 $e$, 소수 부분이 $f$ 인 보통(정규) binary32 수의 값은 다음과 같습니다.
 
 $$
 (-1)^s \times (1 + f) \times 2^{e - 127}
@@ -124,7 +124,7 @@ $$
 
 말로 풀면, 부호 곱하기 암묵적인 1로 시작하는 유효숫자 곱하기 2의 거듭제곱입니다. 저장하는 지수를 음수가 아닌 수로 만들려고 127을 뺍니다(Goldberg, 1991; Matthews et al., 2020). 0, 아주 작은 수, 무한대, NaN은 따로 정한 지수 값을 쓰며 이 식을 따르지 않습니다.
 
-$r_{\min}$ 부터 $r_{\max}$ 까지의 값을 int8로 양자화할 때, 두 수를 고르는 한 가지 방법은 다음과 같습니다.
+0을 포함하고 폭이 있는 범위, 곧 $r_{\min} \le 0 \le r_{\max}$ 이고 $r_{\min} < r_{\max}$ 인 범위의 값을 int8로 양자화할 때, 두 수를 고르는 흔한 방법 하나는 다음과 같습니다.
 
 $$
 S = \frac{r_{\max} - r_{\min}}{255}, \qquad Z = \operatorname{round}\left(-128 - \frac{r_{\min}}{S}\right)
@@ -134,7 +134,7 @@ $$
 q = \operatorname{round}\left(\frac{r}{S}\right) + Z
 $$
 
-말로 풀면, 범위를 255개의 같은 간격으로 나누고 각 값이 가장 가까운 간격을 찾습니다. −128부터 127을 벗어난 결과는 이 범위로 잘라 냅니다.
+말로 풀면, 범위를 255개의 같은 간격으로 나누고 각 값이 가장 가까운 간격을 찾습니다. 범위가 0을 포함하므로 영점 $Z$ 값은 −128부터 127 안에 있습니다. 데이터에 0이 들어 있지 않으면 먼저 범위를 0까지 넓힙니다. −128부터 127을 벗어난 양자화 결과는 이 범위로 잘라 냅니다.
 
 ## 단계별 설명
 
@@ -159,6 +159,8 @@ $$
 fp16의 소수 부분은 10비트입니다. 2048과 4096 사이에서 이웃한 fp16 값의 간격은 2이므로 2049는 저장할 수 없습니다. 2049는 2048과 2050의 정확히 가운데에 있어 2048로 반올림됩니다("짝수로 반올림" 규칙). 부동소수점 수는 클수록 간격이 넓어집니다.
 
 ## 기본 원리부터 구현하기
+
+> **참고:** 프로그램에는 00-02에서 다루지 않는 Python 문법이 있습니다. 02부(프로그래밍 기초, 02-01 파이썬 기초부터)를 아직 공부하지 않았다면 프로그램을 실행해 출력을 예상 출력과 비교하는 것으로 충분합니다. `struct`, 비트 이동, `try`/`except`, 리스트 컴프리헨션 등을 지금 익힐 필요는 없습니다.
 
 ### 정수
 
@@ -201,7 +203,7 @@ unsigned 214 signed -42
 18446744073709551617
 ```
 
-`%`는 나머지를 구하고 `**`는 거듭제곱입니다. 여섯 번째 줄은 부호 있는 8비트에서 127에 1을 더하면 −128이 됨을 보여 줍니다.
+`%`는 나머지를 구하고 `**`는 거듭제곱입니다. 출력의 여섯 번째 줄은 부호 있는 8비트에서 127에 1을 더하면 −128이 됨을 보여 줍니다.
 
 ### 부동소수점과 더 작은 형식
 
@@ -230,6 +232,7 @@ def as_fp16(x):
 
 def as_bf16(x):
     # binary32의 위쪽 16비트를 남기며, 가장 가까운 값으로(가운데면 짝수로) 반올림합니다
+    # x 값은 유한하다고 가정합니다
     pattern = int.from_bytes(struct.pack(">f", x), "big")
     kept, dropped = pattern >> 16, pattern & 0xFFFF
     if dropped > 0x8000 or (dropped == 0x8000 and kept % 2 == 1):
@@ -248,8 +251,11 @@ print("70000.0 bf16", as_bf16(70000.0))
 
 # int8: 작은 정수와 스케일 하나, 영점 하나를 저장합니다
 values = [-1.0, 0.0, 0.5, 2.0]
-scale = (max(values) - min(values)) / 255
-zero_point = round(-128 - min(values) / scale)
+# 범위는 0을 포함해야 하므로 필요하면 넓힙니다(0이 아닌 값이 있다고 가정합니다)
+r_min = min(0.0, min(values))
+r_max = max(0.0, max(values))
+scale = (r_max - r_min) / 255
+zero_point = round(-128 - r_min / scale)
 quantized = [max(-128, min(127, round(v / scale) + zero_point)) for v in values]
 restored = [scale * (q - zero_point) for q in quantized]
 print("scale", round(scale, 6), "zero point", zero_point)
@@ -347,15 +353,15 @@ $S = 10/255 \approx 0.039216$ 이고 $Z = -128$ 입니다. $3.3 / S = 84.15$ 를
   - Supports: 아핀 양자화 방식 $r = S(q - Z)$ (2.1절, 식 1).
 - Kalamkar, D., Mudigere, D., Mellempudi, N., et al. (2019). *A study of BFLOAT16 for deep learning training* (preprint). arXiv:1905.12322v3. https://arxiv.org/abs/1905.12322v3
   - Supports: FP32, FP16, BFLOAT16의 비트 구성과 가장 큰 값(3절, 표 1).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
   - Supports: 이진수(4.1절), 2의 보수(4.3.2절), 정수 오버플로(4.5절), IEEE 754 32비트 구성(4.8.2절).
 - Micikevicius, P., Narang, S., Alben, J., et al. (2018). Mixed precision training. *International Conference on Learning Representations*. arXiv:1710.03740v3. https://arxiv.org/abs/1710.03740v3
   - Supports: FP16의 좁은 범위, 너무 작은 값이 0이 되는 문제, 해결책인 손실 스케일링(3.1–3.3절).
-- Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html
+- Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260913010504/https://docs.python.org/3.14/library/stdtypes.html)
   - Supports: 정수의 정밀도에는 제한이 없음("Numeric Types" 절).
-- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Floating-point arithmetic: Issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html
+- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Floating-point arithmetic: Issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261021035156/https://docs.python.org/3.14/tutorial/floatingpoint.html)
   - Supports: 0.1은 이진수로 정확하지 않음, Python float는 거의 모든 플랫폼에서 IEEE 754 binary64, `math.isclose`(15장 도입부).
-- Python Software Foundation. (n.d.-c). *Python 3.14 documentation: struct*. https://docs.python.org/3.14/library/struct.html
+- Python Software Foundation. (n.d.-c). *Python 3.14 documentation: struct*. https://docs.python.org/3.14/library/struct.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261119202558/https://docs.python.org/3.14/library/struct.html)
   - Supports: 형식 코드 `e`와 `f`는 IEEE 754 binary16과 binary32를 사용함, binary16 구성("Format Characters" 절의 주석).
 
 ## 관련 장

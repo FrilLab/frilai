@@ -17,8 +17,7 @@ After this chapter you will be able to:
 ## Prerequisites
 
 - [00-01 What is artificial intelligence?](../00-orientation/01-what-is-ai.md)
-
-To run the programs you also need a terminal and Python. [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md) shows how to set them up.
+- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md) (running a Python script, loops and functions)
 
 ## Compute and environment
 
@@ -26,7 +25,7 @@ To run the programs you also need a terminal and Python. [00-02 How does a machi
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python; a central processing unit (CPU) only | About 30 minutes of reading; each program runs in under a second | Python only. No packages and no data |
 
-Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
+Use Python 3.10 or later. If you need to install it, follow [the 00-02 setup steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -51,6 +50,7 @@ The picture is not exact, but it shows the central trade-off: places that are cl
 - storage
 - memory hierarchy
 - instruction
+- core
 - operating system (OS)
 - process
 
@@ -100,7 +100,7 @@ The CPU repeats the same steps again and again (Matthews et al., 2020):
 
 A clock paces these steps. A clock speed of 3 gigahertz (GHz) means 3 billion clock cycles per second.
 
-> **Simplification:** We treat one instruction as finishing before the next one starts. Real CPUs overlap the steps of many instructions (pipelining) and may run several at once. That changes the speed, not the result that a program should give.
+> **Simplification:** We treat one instruction as finishing before the next one starts. Real CPUs overlap the steps of many instructions (pipelining) and may run several at once. That changes the speed, not the result that a program should give. How pipelining works is outside the scope of this book.
 
 ### The memory hierarchy
 
@@ -204,6 +204,8 @@ Our toy computer has one register and a memory of numbered places. The program a
 | 3 | HALT | 42 | 42 |
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `import`, `with`, `subprocess` or `pathlib` yet.
 
 ### A toy CPU
 
@@ -369,16 +371,16 @@ Then use `("LOAD", 6)` at address 0, `("SUB", 5)` at address 1 and keep `("STORE
 
 ## References
 
-- Arpaci-Dusseau, R. H., and Arpaci-Dusseau, A. C. (n.d.). *Operating systems: Three easy pieces*, version 1.10. https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf · https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
+- Arpaci-Dusseau, R. H., and Arpaci-Dusseau, A. C. (n.d.). *Operating systems: Three easy pieces*, version 1.10. https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf · https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261202095958/https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf) · [archived copy](https://web.archive.org/web/20261207143644/https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf)
   - Supports: volatility of DRAM (Ch. 2, Sec. 2.4); the process as a running program, time sharing and process states (Ch. 4, introduction and Secs. 4.1 and 4.4).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
-  - Supports: the von Neumann architecture and the instruction cycle (Sec. 5.2); the memory hierarchy and storage devices, with latency and size figures (Secs. 11.1 and 11.2, Tables 1 and 2); locality (Sec. 11.3); the operating system (Ch. 13, introduction) and processes (Sec. 13.2).
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
+  - Supports: the von Neumann architecture and the instruction cycle (Sec. 5.2); the memory hierarchy and storage devices, with latency and size figures (Sec. 11.1; Sec. 11.2, Tables 1 and 2); locality (Sec. 11.3); the operating system (Ch. 13, introduction) and processes (Sec. 13.2).
 
 ## Related chapters
 
 - [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
 - [01-02 Number representation](02-number-representation.md)
 - [01-03 Parallelism and accelerators](03-parallelism-and-accelerators.md)
-- 01-04 Memory and bandwidth
+- [01-04 Memory and bandwidth](04-memory-and-bandwidth.md)
 
 ← 00-05 How to use this book · [Part 01](README.md) · [01-02 Number representation →](02-number-representation.md)

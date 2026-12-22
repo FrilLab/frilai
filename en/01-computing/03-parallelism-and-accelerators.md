@@ -26,7 +26,7 @@ The note about floating-point sums uses [01-02 Number representation](02-number-
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python; a central processing unit (CPU) only. No graphics card is needed | About 30 minutes of reading; each program runs in under a second | Python only. No packages and no data |
 
-Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
+Use Python 3.10 or later. If you need to install it, follow [the 00-02 setup steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -66,7 +66,7 @@ A **thread** is one sequence of instructions inside a process (see [01-01](01-ho
 > **Definition: accelerator**
 > Hardware that is specialized to do some kinds of work faster or with less energy than a general-purpose CPU (Matthews et al., 2020).
 
-Chips designed for neural network arithmetic are often called **neural processing units (NPUs)**. Google's Tensor Processing Unit (TPU) is a published example of such a chip: it is built around a large unit that multiplies matrices of 8-bit numbers (Jouppi et al., 2017).
+Chips designed for neural network arithmetic are often called **neural processing units (NPUs)**. The Tensor Processing Unit (TPU) that Google described in 2017, in use since 2015 for inference, is a published example of such a chip: it is built around a large unit that multiplies matrices of 8-bit numbers (Jouppi et al., 2017).
 
 | Approach | Idea | Good at |
 |---|---|---|
@@ -118,7 +118,7 @@ $$
 
 In words: the part that cannot be divided stays the same size, and only the rest shrinks. As $n$ grows very large, the speedup approaches $1 / (1 - p)$ and goes no higher.
 
-> **Simplification:** Amdahl's law assumes a fixed problem size and no extra cost for coordination or data movement. Real programs have both costs, so this is an optimistic bound for that fixed problem. A larger problem can have a different $p$.
+> **Simplification:** Amdahl's law assumes a fixed problem size and no extra cost for coordination or data movement. Real programs have both costs, so this is an optimistic bound for that fixed problem. A larger problem can have a different $p$. Detailed models of coordination cost are outside the scope of this book.
 
 A simple model for an accelerator that runs the work $f$ times faster, after spending $T_{\text{transfer}}$ moving data:
 
@@ -134,7 +134,7 @@ $$
 
 (for $f > 1$). In words: the work must be large enough to pay back the cost of moving the data.
 
-> **Simplification:** Real transfer time depends on the amount of data, and data can sometimes stay on the accelerator between steps. The model also ignores the time to start a task.
+> **Simplification:** Real transfer time depends on the amount of data, and data can sometimes stay on the accelerator between steps. The model also ignores the time to start a task. The cost of moving data is taken up again in 01-04 Memory and bandwidth.
 
 ## Step by step
 
@@ -167,6 +167,8 @@ Compare two loops:
 - "Keep a running balance, where each new balance is the old one plus the next payment." Each step needs the one before. Written this way, it cannot be split. (Some such problems can be reorganized with a different method.)
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `ProcessPoolExecutor`, list slicing or `if __name__ == "__main__":` yet.
 
 ### Splitting a sum across processes
 
@@ -313,7 +315,7 @@ $0.02 + 0.015/10 = 0.0215$ s, which is slower than 0.015 s. It pays off only if 
 <details markdown="1">
 <summary>Solution 4</summary>
 
-Change the list of pieces, for example to `pieces = [(i * 125, (i + 1) * 125) for i in range(8)]`. `max_workers` can stay 4: the four processes take the eight pieces in turn. The list of partial sums now has eight entries, and the combined result is still 332833500.
+Change the `pieces` line to eight pairs: `pieces = [(0, 125), (125, 250), (250, 375), (375, 500), (500, 625), (625, 750), (750, 875), (875, 1000)]`. A shorter way to write the same list is `[(i * 125, (i + 1) * 125) for i in range(8)]`. `max_workers` can stay 4: the four processes take the eight pieces in turn. The list of partial sums now has eight entries, and the combined result is still 332833500.
 
 </details>
 
@@ -321,9 +323,9 @@ Change the list of pieces, for example to `pieces = [(i * 125, (i + 1) * 125) fo
 
 - Jouppi, N. P., Young, C., Patil, N., et al. (2017). In-datacenter performance analysis of a tensor processing unit. *Proceedings of the 44th Annual International Symposium on Computer Architecture*, 1–12. https://doi.org/10.1145/3079856.3080246 · https://arxiv.org/abs/1704.04760v1
   - Supports: the TPU is a custom chip for neural network inference built around a large 8-bit matrix multiply unit (Abstract and Sec. 2).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
-  - Supports: multicore processors (Ch. 14, introduction); speedup, efficiency and Amdahl's law (Sec. 14.4); SIMD and multicore in Flynn's taxonomy (Ch. 15, introduction); accelerators, SIMT and the limits of GPU computing from data transfer and synchronization (Sec. 15.1).
-- Python Software Foundation. (n.d.). *Python 3.14 documentation: multiprocessing*. https://docs.python.org/3.14/library/multiprocessing.html
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
+  - Supports: multicore processors (Ch. 14, introduction); speedup, efficiency and Amdahl's law (Sec. 14.4.1); SIMD and multicore in Flynn's taxonomy (Ch. 15, introduction); accelerators, SIMT and the limits of GPU computing from data transfer and synchronization (Sec. 15.1).
+- Python Software Foundation. (n.d.). *Python 3.14 documentation: multiprocessing*. https://docs.python.org/3.14/library/multiprocessing.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261125070339/https://docs.python.org/3.14/library/multiprocessing.html)
   - Supports: processes side-step the global interpreter lock (Introduction); the need for the `if __name__ == "__main__"` guard (section "Programming guidelines").
 
 ## Related chapters
