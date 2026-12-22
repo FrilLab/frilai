@@ -172,8 +172,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 04-01 | data-collection | Data collection | 데이터 수집 | Sources, sampling, consent, licensing at collection time. | 02-02 | planned | — | — |
-| 04-02 | data-cleaning | Data cleaning | 데이터 정제 | Deterministic checks and cleaning: types, ranges, Unicode normalization, finding missing values and outliers, grouping duplicates. Nothing is fitted here. | 02-07, 04-01 | planned | — | — |
+| 04-01 | data-collection | Data collection | 데이터 수집 | Sources, sampling, consent, licensing at collection time. | 02-02 | draft | 2026-12-22 | — |
+| 04-02 | data-cleaning | Data cleaning | 데이터 정제 | Deterministic checks and cleaning: types, ranges, Unicode normalization, finding missing values and outliers, grouping duplicates. Nothing is fitted here. | 02-07, 04-01 | draft | 2026-12-22 | — |
 | 04-03 | splits-and-leakage | Splits and leakage | 데이터 분할과 누수 | Train/validation/test, cross-validation, group and temporal splits (duplicate groups stay together), leakage patterns; split before any fitted cleaning or preprocessing. | 02-05, 04-01, 04-02 | planned | — | — |
 | 04-04 | feature-engineering | Feature engineering | 특성 공학 | Fitted steps after the split: imputation, outlier thresholds, encoding, scaling, constructed features; fitted on training data only. | 04-02, 04-03 | planned | — | — |
 | 04-05 | bias-and-representativeness | Bias and representativeness | 편향과 대표성 | Sampling, label and measurement bias; data slices. | 04-01 | planned | — | — |
