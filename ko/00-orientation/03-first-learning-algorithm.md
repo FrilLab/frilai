@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/00-orientation/03-first-learning-algorithm.md)
 
-[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · 00-04 AI의 지형 →
+[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
 
 ## 학습 목표
 
@@ -448,4 +448,4 @@ held-out MSE of baseline 1.25
 - [00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md)
 - 05-02 선형 회귀(갱신 규칙의 전체 유도)
 
-[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · 00-04 AI의 지형 →
+[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
