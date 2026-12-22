@@ -38,11 +38,11 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | generalization | generalization | 일반화 | | | 00-02 | |
 | example | example | 예시 | | 샘플, 예제 (예제 also means an exercise) | 00-02 | |
 | label | label | 레이블 | | 라벨, 정답 | 00-02 | Also "response" in statistics. 라벨 is used for evidence labels. |
-| model | model | 모델 | | | 00-02 | |
+| model | model | 모델 | | | 00-01 | |
 | prediction | prediction | 예측 | | | 00-02 | |
 | constant-predictor | constant predictor | 상수 예측기 | | | 00-02 | |
 | training-data | training data | 학습 데이터 | | 훈련 데이터 | 00-02 | |
-| held-out-data | held-out data | 평가용 데이터 | | 홀드아웃 데이터 | 00-02 | Examples not used to choose the model. |
+| held-out-data | held-out data | 평가용 데이터 | | 홀드아웃 데이터 | 00-02 | Examples not used to choose the model. Distinct from 검증 데이터 (validation data: used to compare settings or models while developing) and 테스트 데이터 (test data: set aside for the final evaluation). |
 | mean-squared-error | mean squared error | 평균 제곱 오차 | MSE (mean squared error) | | 00-02 | |
 | baseline | baseline | 기준 모델 | | 베이스라인 | 00-02 | |
 | interpreter | interpreter | 인터프리터 | | 해석기 | 00-02 | |

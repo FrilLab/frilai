@@ -24,22 +24,11 @@ You do not need any programming experience. The only mathematics is addition, su
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 30 minutes of reading, plus setup. The programs are very small; their runtime and memory use are not yet measured | The Python interpreter only. No packages and no data |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 30 minutes of reading, plus setup. Each program ran in under 0.05 s with about 14 MB peak resident set size (RSS) on macOS arm64 (see the Verification Records); not yet measured on Linux or Windows | The Python interpreter only. No packages and no data |
 
-### Set up: install Python
+### Set up: open a terminal and check Python
 
-The **Python interpreter** is the program that reads Python code and carries it out. It may already be on your computer. Check first (see "Open a terminal" below), and install it only if the check fails or shows a version lower than 3.10.
-
-> [!WARNING]
-> Installing Python downloads software. As checked on 2026-12-22, the macOS installer for Python 3.15.3 is 76.6 MB (megabytes). On Windows, the Python install manager is about 78 MB, and the 64-bit Python runtime that it downloads is about 36 MB. The installed size is larger and was not measured. Python is distributed under the [Python Software Foundation (PSF) License Version 2](https://docs.python.org/3.14/license.html). Download only from [python.org](https://www.python.org/downloads/), the Microsoft Store entry that the Python documentation describes, or your Linux distribution.
-
-| Operating system | What to do |
-|---|---|
-| Windows | Install the **Python install manager** from [python.org/downloads](https://www.python.org/downloads/) or the Microsoft Store. It provides the `py` command. If no Python runtime is installed yet, it can download the newest one the first time you use `py` |
-| macOS | Download the installer (`.pkg` file) from the [Python 3.15.3 release page](https://www.python.org/downloads/release/python-3153/), double-click it and follow the steps. That page also lists a SHA-256 (Secure Hash Algorithm, 256-bit) checksum, a long value that you can compare to confirm that the file arrived unchanged: `shasum -a 256 <downloaded file>` |
-| Linux | Most distributions already include Python. If yours does not, or it is older than 3.10, install a newer package with your distribution's package manager |
-
-### Set up: open a terminal
+The **Python interpreter** is the program that reads Python code and carries it out. It may already be on your computer, so check before you install anything.
 
 A **terminal** is a window in which you type a command, press Enter and read the reply.
 
@@ -53,28 +42,49 @@ Type the version check for your system and press Enter.
 |---|---|
 | `py --version` | `python3 --version` |
 
-The reply is the word `Python` followed by a version number. It must be 3.10 or later.
+The reply is the word `Python` followed by a version number. If the number is 3.10 or later, skip the installation and go to "run your first script". If the terminal cannot find the command, or the number is lower than 3.10, install Python. Later parts of this book add libraries that it supports on Python 3.12 to 3.14, so the steps below install 3.14.
 
-Next, make a folder for this chapter and move into it. Type these two commands one at a time. They are the same on all three systems.
+### Set up: install Python (only if needed)
+
+> [!WARNING]
+> Installing Python downloads software. Sizes here count 1 MB (megabyte) as 1,048,576 bytes, as the python.org release page does. As checked on 2026-12-22 for Python 3.14.11, the macOS installer is 71.7 MB and the Windows 64-bit installer is 31.8 MB. The other Windows route downloads the Python install manager (74.2 MB) and then a 64-bit runtime (31.8 MB). On Linux the size depends on the distribution. The installed size is larger and was not measured. Python is distributed under the [Python Software Foundation (PSF) License Version 2](https://docs.python.org/3.14/license.html) (Python Software Foundation, n.d.-c). Download only from [python.org](https://www.python.org/downloads/), the Microsoft Store entry that the Python documentation describes, or your Linux distribution.
+
+| Operating system | What to do |
+|---|---|
+| Windows, install manager | Install the **Python install manager** from [python.org/downloads](https://www.python.org/downloads/) or the Microsoft Store. Then, before any other `py` command, type `py install 3.14`. If no runtime is installed, another `py` command can download the newest Python instead (Python Software Foundation, n.d.-a). Windows requires this kind of package (MSIX) to be signed, and the Store signs what it distributes (Microsoft, n.d.). `py install 3.14` installs the newest 3.14 release at that time |
+| Windows, fixed version | Instead of the manager, download the **Windows installer (64-bit)** from the [Python 3.14.11 release page](https://www.python.org/downloads/release/python-31411/). Before you open it, run `Get-FileHash <downloaded file> -Algorithm SHA256` and compare the result with the SHA-256 (Secure Hash Algorithm, 256-bit) checksum on that page. In the installer, choose **Install Now**, which also installs the `py` launcher. The documentation calls this installer deprecated (Python Software Foundation, n.d.-a) |
+| macOS | Download the **macOS installer** (`.pkg` file) from the [Python 3.14.11 release page](https://www.python.org/downloads/release/python-31411/). Run `shasum -a 256 <downloaded file>`, compare the result with the checksum on that page, then double-click the file and follow the steps (Python Software Foundation, n.d.-a; n.d.-c) |
+| Linux | Most distributions already include Python. If yours does not, or it is older than 3.10, install a newer package with your distribution's package manager (Python Software Foundation, n.d.-a). Package managers normally verify signatures; APT (Advanced Package Tool), used by Debian and Ubuntu, checks a signed package index and the checksums of packages (Debian Project, n.d.) |
+
+After installing, close the terminal, open it again and repeat the version check. If several versions are installed, `py -V:3.14 --version` on Windows, or `python3.14 --version` elsewhere, asks for 3.14 by name (Python Software Foundation, n.d.-a).
+
+### Set up: run your first script
+
+First, make a folder for this chapter and move into it. Type these two commands one at a time. They are the same on all three systems.
 
 1. `mkdir frilai-00-02` makes the folder.
 2. `cd frilai-00-02` moves the terminal into it ("change directory").
 
-### Set up: run your first script
-
-A **script** is a text file that contains code. Use a plain text editor, not a word processor. IDLE, an editor that comes with many Python installations, also works. Create a file called `hello.py`, type the two lines below into it, and save it in the `frilai-00-02` folder as plain text in UTF-8 (Unicode Transformation Format, 8-bit, a standard way to store characters). Check that the name does not end in `.py.txt`.
+A **script** is a text file that contains code. Use a plain text editor, not a word processor. You can also use IDLE (Integrated Development and Learning Environment), the editor that comes bundled with Python (Python Software Foundation, n.d.-d). Create a file called `hello.py`, type the two lines below into it, and save it in the `frilai-00-02` folder as plain text in UTF-8 (Unicode Transformation Format, 8-bit, a standard way to store characters; it is Python's default for source files (Python Software Foundation, n.d.-b)). Check that the name does not end in `.py.txt`.
 
 ```python
 # Lines that start with "#" are comments. Python ignores them.
 print("hello from a script")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
+**Expected output**
+
+```text
+hello from a script
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
 > - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 hello.py` (Windows: `py hello.py`)
-> - **Acceptable variation**: none expected
+> - **Command**: `python3.14 hello.py` (or `python3 hello.py` where `python3` is 3.10+; Windows: `py hello.py`)
+> - **Observed**: `hello from a script` · wall time `0.03s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.6 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
 
 To run it, type the command for your system in the terminal.
 
@@ -99,14 +109,24 @@ for number in numbers:
 print("sum", total)  # not indented: runs once, after the loop
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 loop.py` (Windows: `py loop.py`)
-> - **Acceptable variation**: none expected
+**Expected output**
 
-Read `for number in numbers:` as "for each value in the list, call it `number` and do the indented lines". The indentation (four spaces) is part of the code. Python uses it to decide which lines are repeated.
+```text
+added 3.0 total is now 3.0
+added 5.0 total is now 8.0
+added 10.0 total is now 18.0
+sum 18.0
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
+> - **Seed and determinism**: `Seed: none (deterministic)`
+> - **Command**: `python3.14 loop.py` (or `python3 loop.py` where `python3` is 3.10+; Windows: `py loop.py`)
+> - **Observed**: 4 lines matching Expected output above · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.7 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
+
+A `for` statement goes through the items in order (Python Software Foundation, n.d.-b). Read `for number in numbers:` as "for each value in the list, call it `number` and do the indented lines". The indentation (four spaces) is part of the code. Python uses it to decide which lines are repeated.
 
 ### Set up: a function
 
@@ -124,14 +144,22 @@ print(average([3.0, 5.0, 10.0]))  # calling the function
 print(average([2.0, 4.0]))
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 function.py` (Windows: `py function.py`)
-> - **Acceptable variation**: none expected
+**Expected output**
 
-Defining a function does not run it. It runs each time you **call** it by writing its name with inputs in parentheses.
+```text
+6.0
+3.0
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
+> - **Seed and determinism**: `Seed: none (deterministic)`
+> - **Command**: `python3.14 function.py` (or `python3 function.py` where `python3` is 3.10+; Windows: `py function.py`)
+> - **Observed**: `6.0` / `3.0` · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.7 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
+
+Defining a function does not run it. It runs each time you **call** it by writing its name with inputs in parentheses (Python Software Foundation, n.d.-b).
 
 ## Motivation and intuition
 
@@ -168,16 +196,16 @@ We use the simplest possible set of rules: ignore the input and always answer wi
 > A constant predictor makes the same prediction $c$ for every input: $\hat{y} = c$.
 
 > **Definition: training data and held-out data**
-> Training data are the examples used to choose the model. Held-out data are examples kept aside: they are not used to choose the model, only to evaluate it.
+> Training data are the examples used to choose the model. Held-out data are examples kept aside: they are not used to choose the model, only to evaluate it (James et al., 2023).
 
 > **Definition: loss function**
 > A loss function turns the difference between predictions and labels into one number. A smaller number means a better fit to those examples under that loss.
 
 > **Definition: baseline**
-> A baseline is a simple method that other results are compared with. In this book it is declared before the held-out results are looked at.
+> A baseline is a simple method that other results are compared with; a predictor that always answers with a constant is a common one (scikit-learn developers, n.d.). In this book it is declared before the held-out results are looked at.
 
 > **Definition: generalization**
-> Generalization is how well a model does on new examples from the same source that were not used to choose it.
+> Generalization is how well a model does on new examples from the same source that were not used to choose it (James et al., 2023).
 
 > **Simplification:** Here "learning" means picking one of three numbers by trying each. Real models usually have many adjustable numbers, too many to try one by one. Chapter 00-03 adjusts two numbers step by step with another method.
 
@@ -205,7 +233,7 @@ A constant predictor does not use $x$. The inputs are listed so that a later mod
 
 Number the examples $1$ to $n$. The label of example $i$ is $`y^{(i)}`$ and the prediction for it is $`\hat{y}^{(i)}`$. The number in parentheses is an index, not a power.
 
-The **error** of one prediction is $`\hat{y}^{(i)} - y^{(i)}`$. The mean squared error squares each error and then takes the average:
+The **error** of one prediction is $`\hat{y}^{(i)} - y^{(i)}`$. The mean squared error squares each error and then takes the average (James et al., 2023):
 
 ```math
 \mathrm{MSE} = \frac{1}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right)^2
@@ -236,7 +264,7 @@ For a constant predictor, $`\hat{y}^{(i)} = c`$ for every example.
 | Selected constant, 1 | 1, 1 | (1 + 1) / 2 = 1 |
 | Baseline, 0 | 0, 0 | (0 + 0) / 2 = 0 |
 
-**4. Conclusion.** The baseline does better on the held-out examples than the constant that we learned. We report that result as it is. We do not switch to 0 and call it our learned model: that would use the held-out data to choose, and then they would no longer be held out.
+**4. Conclusion.** The baseline does better on the held-out examples than the constant that we learned. A low training MSE does not guarantee a low MSE on unseen examples (James et al., 2023). We report that result as it is. We do not switch to 0 and call it our learned model: that would use the held-out data to choose, and then they would no longer be held out.
 
 The number 0 was also a candidate, and training rejected it. The two sets of labels simply differ: the training labels average 1, and the held-out labels average 0.
 
@@ -296,12 +324,26 @@ assert baseline_loss == 0.0
 print("check 2 passed: held-out comparison with the baseline")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
+**Expected output**
+
+```text
+candidate 0.0 training MSE 2.0
+candidate 1.0 training MSE 1.0
+candidate 2.0 training MSE 2.0
+selected constant 1.0
+check 1 passed: selection by training MSE
+held-out MSE of selected constant 1.0
+held-out MSE of baseline 0.0
+check 2 passed: held-out comparison with the baseline
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
 > - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 constant_predictor.py` (Windows: `py constant_predictor.py`)
-> - **Acceptable variation**: none expected; all the numbers are exact in Python's floating-point format
+> - **Command**: `python3.14 constant_predictor.py` (or `python3 constant_predictor.py` where `python3` is 3.10+; Windows: `py constant_predictor.py`)
+> - **Observed**: 8 lines matching Expected output above; both `assert` checks passed · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.9 MB`)
+> - **Acceptable variation**: exact output (all values are exact in IEEE 754 binary64); wall time and memory vary by platform
 
 | Code | Meaning |
 |---|---|
@@ -381,21 +423,30 @@ To try it, replace `total = total + error * error` with `total = total + abs(err
 
 ## References
 
+- Debian Project. (n.d.). *apt-secure(8)*, Debian trixie manual pages. https://manpages.debian.org/trixie/apt/apt-secure.8.en.html
+  - Supports: APT checks a signed archive index and package checksums (it does not review signatures at package level).
+  - Verified: 2026-12-22, drafting AI agent, against the trixie page. Independent check pending.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: mean squared error, training MSE and test MSE on previously unseen data, and that the lowest training MSE does not guarantee the lowest test MSE (Sec. 2.2.1, Eqs. 2.5 and 2.6; authors' free PDF, first printing, July 5, 2023).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
+- Microsoft. (n.d.). *Sign an MSIX package*, Microsoft Learn. https://learn.microsoft.com/en-us/windows/msix/package/signing-package-overview · [archived copy](https://web.archive.org/web/20261219074939/https://learn.microsoft.com/en-us/windows/msix/package/signing-package-overview)
+  - Supports: Windows requires MSIX packages to be signed, and Microsoft Store distribution is signed by the Store on submission (introduction and Signing options).
+  - Verified: 2026-12-22, drafting AI agent, against the live page, accessed that day. Independent check pending.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Python setup and usage*. https://docs.python.org/3.14/using/unix.html · https://docs.python.org/3.14/using/windows.html · https://docs.python.org/3.14/using/mac.html
-  - Supports: Python on Linux distributions (Unix, Sec. 2.1.1); the Python install manager and the `py` command (Windows, Secs. 4.1.1 and 4.1.2); the macOS installer and running a script (macOS, Secs. 5.1.1 and 5.1.2).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Supports: Python on Linux distributions (Unix, Sec. 2.1.1); the Python install manager and the `py` command (Windows, Secs. 4.1.1, 4.1.2, 4.1.5 and 4.11); the macOS installer and running a script (macOS, Secs. 5.1.1 and 5.1.2).
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) the same day checked the sections cited in the first draft; Secs. 4.1.5 and 4.11 were added afterwards and await that check.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/interpreter.html
   - Supports: `for` statements (Sec. 4.2), defining functions (Sec. 4.8) and UTF-8 as the default source encoding (Sec. 2.2.1).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
-- Python Software Foundation. (n.d.-c). *Python 3.15.3 release page*. https://www.python.org/downloads/release/python-3153/ · [archived copy](https://web.archive.org/web/20261218163719/https://www.python.org/downloads/release/python-3153/)
-  - Supports: size of the macOS installer and the published SHA-256 checksums (Files table). The Windows sizes come from the server's reported length of [`python-manager-26.5.msix`](https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix) and [`python-3.15.3-amd64.zip`](https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.zip).
-  - Verified: 2026-12-22, drafting AI agent, against the live page and the servers' response headers; the archived copy was not compared. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
+- Python Software Foundation. (n.d.-c). *Python 3.14.11 release page*. https://www.python.org/downloads/release/python-31411/ · [archived copy](https://web.archive.org/web/20261220005027/https://www.python.org/downloads/release/python-31411/) · https://docs.python.org/3.14/license.html
+  - Supports: sizes and published SHA-256 checksums of the macOS installer and the Windows 64-bit installer (Files table), and the PSF License Version 2 (license page). The install manager and runtime sizes come from the server's reported length of [`python-manager-26.5.msix`](https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix) and [`python-3.14.11-amd64.zip`](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.zip).
+  - Verified: 2026-12-22, drafting AI agent, against the live page and the servers' response headers; the archived copy was not compared. A separate agent review (Sentinel) the same day reported the release page's installer sizes and checksums.
+- Python Software Foundation. (n.d.-d). *Python 3.14 documentation: IDLE, Python editor and shell*. https://docs.python.org/3.14/library/idle.html
+  - Supports: IDLE is Python's Integrated Development and Learning Environment (introduction).
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14 page. Independent check pending.
 - scikit-learn developers. (n.d.). *`sklearn.dummy.DummyRegressor`, scikit-learn 1.8 documentation*. https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyRegressor.html
   - Supports: a predictor that follows a simple rule, including a constant, is used as a baseline to compare other regressors with (class description and `strategy` parameter).
-  - Verified: 2026-12-22, drafting AI agent, against the 1.8 page. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 1.8 page. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
 
 ## Related chapters
 

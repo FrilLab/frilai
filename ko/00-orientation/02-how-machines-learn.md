@@ -24,22 +24,11 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분, 설치 시간은 별도. 프로그램은 아주 작으며 실행 시간과 메모리 사용량은 아직 측정하지 않음 | Python 인터프리터만. 패키지와 데이터는 없음 |
+| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분, 설치 시간은 별도. macOS arm64에서 프로그램마다 실행 시간 0.05초 미만, 최대 상주 메모리(resident set size, RSS) 약 14 MB(Verification Record 참고). Linux와 Windows에서는 아직 측정하지 않음 | Python 인터프리터만. 패키지와 데이터는 없음 |
 
-### 준비: Python 설치
+### 준비: 터미널을 열고 Python 확인하기
 
-**Python 인터프리터**는 Python 코드를 읽고 실행하는 프로그램입니다. 컴퓨터에 이미 설치되어 있을 수 있습니다. 먼저 아래의 "터미널 열기"를 따라 확인하고, 확인에 실패하거나 3.10보다 낮은 버전이 표시될 때만 설치합니다.
-
-> [!WARNING]
-> Python을 설치하면 소프트웨어를 내려받습니다. 2026-12-22에 확인한 크기는 macOS용 Python 3.15.3 설치 파일이 76.6 MB(메가바이트)입니다. Windows에서는 Python 설치 관리자(Python install manager)가 약 78 MB이고, 이 관리자가 내려받는 64비트 Python 런타임이 약 36 MB입니다. 설치 후 차지하는 공간은 이보다 크며 측정하지 않았습니다. Python은 [Python Software Foundation(PSF) License Version 2](https://docs.python.org/3.14/license.html)로 배포됩니다. [python.org](https://www.python.org/downloads/), Python 문서가 안내하는 Microsoft Store 항목, 또는 사용 중인 Linux 배포판에서만 내려받습니다.
-
-| 운영체제 | 할 일 |
-|---|---|
-| Windows | [python.org/downloads](https://www.python.org/downloads/)나 Microsoft Store에서 **Python install manager**를 설치합니다. 이 관리자가 `py` 명령을 제공합니다. 설치된 Python 런타임이 없으면 `py`를 처음 쓸 때 최신 런타임을 내려받을 수 있습니다 |
-| macOS | [Python 3.15.3 릴리스 페이지](https://www.python.org/downloads/release/python-3153/)에서 설치 파일(`.pkg`)을 내려받아 두 번 클릭하고 안내를 따릅니다. 같은 페이지에 SHA-256(Secure Hash Algorithm, 256비트) 체크섬이 있습니다. 이 긴 값을 비교하면 파일이 바뀌지 않고 도착했는지 확인할 수 있습니다: `shasum -a 256 <내려받은 파일>` |
-| Linux | 대부분의 배포판에는 Python이 이미 들어 있습니다. 없거나 3.10보다 낮으면 배포판의 패키지 관리자로 더 새로운 패키지를 설치합니다 |
-
-### 준비: 터미널 열기
+**Python 인터프리터**는 Python 코드를 읽고 실행하는 프로그램입니다. 컴퓨터에 이미 설치되어 있을 수 있으므로, 설치하기 전에 먼저 확인합니다.
 
 **터미널**은 명령을 입력하고 Enter 키를 누르면 답을 보여 주는 창입니다.
 
@@ -53,28 +42,49 @@
 |---|---|
 | `py --version` | `python3 --version` |
 
-`Python`이라는 단어와 버전 번호가 표시됩니다. 버전은 3.10 이상이어야 합니다.
+`Python`이라는 단어와 버전 번호가 표시됩니다. 번호가 3.10 이상이면 설치를 건너뛰고 "첫 스크립트 실행"으로 갑니다. 터미널이 명령을 찾지 못하거나 번호가 3.10보다 낮으면 Python을 설치합니다. 이 책의 뒷부분에서는 Python 3.12–3.14에서 지원하는 라이브러리를 추가로 사용하므로, 아래 절차에서는 3.14를 설치합니다.
 
-다음으로 이 장에서 쓸 폴더를 만들고 그 폴더로 이동합니다. 두 명령을 한 줄씩 입력합니다. 세 시스템에서 모두 같습니다.
+### 준비: Python 설치 (필요한 경우만)
+
+> [!WARNING]
+> Python을 설치하면 소프트웨어를 내려받습니다. 여기의 크기는 python.org 릴리스 페이지처럼 1 MB(메가바이트)를 1,048,576바이트로 셉니다. 2026-12-22에 확인한 Python 3.14.11 기준으로 macOS 설치 파일은 71.7 MB, Windows 64비트 설치 파일은 31.8 MB입니다. Windows의 다른 방법은 Python 설치 관리자(Python install manager, 74.2 MB)를 내려받은 다음 64비트 런타임(31.8 MB)을 내려받습니다. Linux에서는 크기가 배포판에 따라 다릅니다. 설치 후 차지하는 공간은 이보다 크며 측정하지 않았습니다. Python은 [Python Software Foundation(PSF) License Version 2](https://docs.python.org/3.14/license.html)로 배포됩니다(Python Software Foundation, n.d.-c). [python.org](https://www.python.org/downloads/), Python 문서가 안내하는 Microsoft Store 항목, 또는 사용 중인 Linux 배포판에서만 내려받습니다.
+
+| 운영체제 | 할 일 |
+|---|---|
+| Windows, 설치 관리자 | [python.org/downloads](https://www.python.org/downloads/)나 Microsoft Store에서 **Python install manager**를 설치합니다. 그런 다음 다른 `py` 명령보다 먼저 `py install 3.14`를 입력합니다. 설치된 런타임이 없으면 다른 `py` 명령이 최신 Python을 대신 내려받을 수 있습니다(Python Software Foundation, n.d.-a). Windows는 이런 형식(MSIX)의 패키지에 서명을 요구하며, Store는 배포하는 패키지에 서명합니다(Microsoft, n.d.). `py install 3.14`는 그 시점의 최신 3.14 릴리스를 설치합니다 |
+| Windows, 버전 고정 | 설치 관리자 대신 [Python 3.14.11 릴리스 페이지](https://www.python.org/downloads/release/python-31411/)에서 **Windows installer (64-bit)** 를 내려받습니다. 실행하기 전에 `Get-FileHash <내려받은 파일> -Algorithm SHA256`을 실행하고, 결과를 그 페이지의 SHA-256(Secure Hash Algorithm, 256비트) 체크섬과 비교합니다. 설치 화면에서는 `py` 실행기(launcher)도 함께 설치하는 **Install Now**를 선택합니다. 문서는 이 설치 파일을 지원 중단 예정(deprecated)으로 표시합니다(Python Software Foundation, n.d.-a) |
+| macOS | [Python 3.14.11 릴리스 페이지](https://www.python.org/downloads/release/python-31411/)에서 **macOS installer**(`.pkg` 파일)를 내려받습니다. `shasum -a 256 <내려받은 파일>`을 실행해 결과를 그 페이지의 체크섬과 비교한 다음, 파일을 두 번 클릭하고 안내를 따릅니다(Python Software Foundation, n.d.-a; n.d.-c) |
+| Linux | 대부분의 배포판에는 Python이 이미 들어 있습니다. 없거나 3.10보다 낮으면 배포판의 패키지 관리자로 더 새로운 패키지를 설치합니다(Python Software Foundation, n.d.-a). 패키지 관리자는 보통 서명을 확인합니다. Debian과 Ubuntu의 APT(Advanced Package Tool)는 서명된 패키지 색인과 패키지의 체크섬을 확인합니다(Debian Project, n.d.) |
+
+설치한 다음에는 터미널을 닫았다가 다시 열고 버전 확인을 반복합니다. 여러 버전이 설치되어 있으면 Windows에서는 `py -V:3.14 --version`, 다른 시스템에서는 `python3.14 --version`으로 3.14를 이름으로 지정합니다(Python Software Foundation, n.d.-a).
+
+### 준비: 첫 스크립트 실행
+
+먼저 이 장에서 쓸 폴더를 만들고 그 폴더로 이동합니다. 두 명령을 한 줄씩 입력합니다. 세 시스템에서 모두 같습니다.
 
 1. `mkdir frilai-00-02`: 폴더를 만듭니다.
 2. `cd frilai-00-02`: 터미널의 위치를 그 폴더로 옮깁니다("change directory").
 
-### 준비: 첫 스크립트 실행
-
-**스크립트**는 코드를 담은 텍스트 파일입니다. 워드 프로세서가 아니라 일반 텍스트 편집기를 사용합니다. 많은 Python 설치본에 함께 들어 있는 편집기인 IDLE을 써도 됩니다. `hello.py`라는 파일을 만들어 아래 두 줄을 입력하고, `frilai-00-02` 폴더에 UTF-8(Unicode Transformation Format, 8비트. 문자를 저장하는 표준 방식) 일반 텍스트로 저장합니다. 파일 이름이 `.py.txt`로 끝나지 않는지 확인합니다.
+**스크립트**는 코드를 담은 텍스트 파일입니다. 워드 프로세서가 아니라 일반 텍스트 편집기를 사용합니다. Python에 함께 들어 있는 편집기인 IDLE(Integrated Development and Learning Environment, 통합 개발·학습 환경)을 써도 됩니다(Python Software Foundation, n.d.-d). `hello.py`라는 파일을 만들어 아래 두 줄을 입력하고, `frilai-00-02` 폴더에 UTF-8(Unicode Transformation Format, 8비트. 문자를 저장하는 표준 방식이며 Python 소스 파일의 기본 인코딩입니다(Python Software Foundation, n.d.-b)) 일반 텍스트로 저장합니다. 파일 이름이 `.py.txt`로 끝나지 않는지 확인합니다.
 
 ```python
 # "#"로 시작하는 줄은 주석입니다. Python은 주석을 무시합니다.
 print("hello from a script")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
+**예상 출력**
+
+```text
+hello from a script
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
 > - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 hello.py` (Windows: `py hello.py`)
-> - **Acceptable variation**: none expected
+> - **Command**: `python3.14 hello.py` (or `python3 hello.py` where `python3` is 3.10+; Windows: `py hello.py`)
+> - **Observed**: `hello from a script` · wall time `0.03s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.6 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
 
 실행하려면 터미널에 사용 중인 시스템의 명령을 입력합니다.
 
@@ -99,14 +109,24 @@ for number in numbers:
 print("sum", total)  # 들여 쓰지 않은 줄: 반복이 끝난 뒤 한 번 실행합니다
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 loop.py` (Windows: `py loop.py`)
-> - **Acceptable variation**: none expected
+**예상 출력**
 
-`for number in numbers:`는 "리스트의 값을 하나씩 `number`라고 부르고, 들여 쓴 줄을 실행하라"는 뜻입니다. 들여쓰기(공백 네 칸)는 코드의 일부입니다. Python은 들여쓰기를 보고 어느 줄을 반복할지 정합니다.
+```text
+added 3.0 total is now 3.0
+added 5.0 total is now 8.0
+added 10.0 total is now 18.0
+sum 18.0
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
+> - **Seed and determinism**: `Seed: none (deterministic)`
+> - **Command**: `python3.14 loop.py` (or `python3 loop.py` where `python3` is 3.10+; Windows: `py loop.py`)
+> - **Observed**: 4 lines matching Expected output above · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.7 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
+
+`for` 문은 항목을 순서대로 하나씩 처리합니다(Python Software Foundation, n.d.-b). `for number in numbers:`는 "리스트의 값을 하나씩 `number`라고 부르고, 들여 쓴 줄을 실행하라"는 뜻입니다. 들여쓰기(공백 네 칸)는 코드의 일부입니다. Python은 들여쓰기를 보고 어느 줄을 반복할지 정합니다.
 
 ### 준비: 함수
 
@@ -124,14 +144,22 @@ print(average([3.0, 5.0, 10.0]))  # 함수 호출
 print(average([2.0, 4.0]))
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 function.py` (Windows: `py function.py`)
-> - **Acceptable variation**: none expected
+**예상 출력**
 
-함수를 정의하는 것만으로는 실행되지 않습니다. 이름 뒤의 괄호에 입력을 적어 **호출**할 때마다 실행됩니다.
+```text
+6.0
+3.0
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
+> - **Seed and determinism**: `Seed: none (deterministic)`
+> - **Command**: `python3.14 function.py` (or `python3 function.py` where `python3` is 3.10+; Windows: `py function.py`)
+> - **Observed**: `6.0` / `3.0` · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.7 MB`)
+> - **Acceptable variation**: exact output; wall time and memory vary by platform
+
+함수를 정의하는 것만으로는 실행되지 않습니다. 이름 뒤의 괄호에 입력을 적어 **호출**할 때마다 실행됩니다(Python Software Foundation, n.d.-b).
 
 ## 동기와 직관
 
@@ -168,16 +196,16 @@ print(average([2.0, 4.0]))
 > 상수 예측기는 모든 입력에 같은 예측 $c$를 냅니다: $\hat{y} = c$.
 
 > **정의 (Definition): 학습 데이터와 평가용 데이터**
-> 학습 데이터는 모델을 고르는 데 쓰는 예시입니다. 평가용 데이터는 따로 떼어 둔 예시로, 모델을 고를 때는 쓰지 않고 평가할 때만 씁니다.
+> 학습 데이터는 모델을 고르는 데 쓰는 예시입니다. 평가용 데이터는 따로 떼어 둔 예시로, 모델을 고를 때는 쓰지 않고 평가할 때만 씁니다(James et al., 2023).
 
 > **정의 (Definition): 손실 함수**
 > 손실 함수는 예측과 레이블의 차이를 숫자 하나로 바꿉니다. 그 손실을 기준으로, 숫자가 작을수록 해당 예시에 더 잘 맞습니다.
 
 > **정의 (Definition): 기준 모델**
-> 기준 모델은 다른 결과를 견주어 보는 단순한 방법입니다. 이 책에서는 평가용 결과를 보기 전에 먼저 정해 둡니다.
+> 기준 모델은 다른 결과를 견주어 보는 단순한 방법이며, 항상 상수를 답하는 예측기가 흔히 쓰입니다(scikit-learn developers, n.d.). 이 책에서는 평가용 결과를 보기 전에 먼저 정해 둡니다.
 
 > **정의 (Definition): 일반화**
-> 일반화는 모델을 고를 때 쓰지 않은, 같은 출처의 새 예시에서 모델이 얼마나 잘하는지를 말합니다.
+> 일반화는 모델을 고를 때 쓰지 않은, 같은 출처의 새 예시에서 모델이 얼마나 잘하는지를 말합니다(James et al., 2023).
 
 > **단순화 (Simplification):** 여기서 "학습"은 숫자 세 개를 하나씩 시험해 보고 하나를 고르는 일입니다. 실제 모델에는 보통 조절할 수 있는 숫자가 아주 많아서 하나씩 시험할 수 없습니다. 00-03장에서는 다른 방법으로 숫자 두 개를 조금씩 조절합니다.
 
@@ -205,7 +233,7 @@ print(average([2.0, 4.0]))
 
 예시에 $1$부터 $n$까지 번호를 붙입니다. $i$번째 예시의 레이블은 $`y^{(i)}`$, 그 예시에 대한 예측은 $`\hat{y}^{(i)}`$입니다. 괄호 안의 숫자는 거듭제곱이 아니라 번호입니다.
 
-예측 하나의 **오차(error)**는 $`\hat{y}^{(i)} - y^{(i)}`$입니다. 평균 제곱 오차는 각 오차를 제곱한 다음 평균을 냅니다.
+예측 하나의 **오차(error)**는 $`\hat{y}^{(i)} - y^{(i)}`$입니다. 평균 제곱 오차는 각 오차를 제곱한 다음 평균을 냅니다(James et al., 2023).
 
 ```math
 \mathrm{MSE} = \frac{1}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right)^2
@@ -236,7 +264,7 @@ print(average([2.0, 4.0]))
 | 고른 상수, 1 | 1, 1 | (1 + 1) / 2 = 1 |
 | 기준 모델, 0 | 0, 0 | (0 + 0) / 2 = 0 |
 
-**4. 결론.** 평가용 예시에서는 기준 모델이 학습으로 고른 상수보다 낫습니다. 이 결과를 그대로 보고합니다. 0으로 바꾼 뒤 그것을 학습한 모델이라고 부르지 않습니다. 그렇게 하면 평가용 데이터로 모델을 고른 것이 되어, 더는 따로 떼어 둔 데이터가 아니게 됩니다.
+**4. 결론.** 평가용 예시에서는 기준 모델이 학습으로 고른 상수보다 낫습니다. 학습 MSE가 낮다고 처음 보는 예시의 MSE가 낮다는 보장은 없습니다(James et al., 2023). 이 결과를 그대로 보고합니다. 0으로 바꾼 뒤 그것을 학습한 모델이라고 부르지 않습니다. 그렇게 하면 평가용 데이터로 모델을 고른 것이 되어, 더는 따로 떼어 둔 데이터가 아니게 됩니다.
 
 0은 후보 중 하나였고, 학습에서는 탈락했습니다. 두 데이터의 레이블이 다를 뿐입니다. 학습 레이블의 평균은 1이고, 평가용 레이블의 평균은 0입니다.
 
@@ -296,12 +324,26 @@ assert baseline_loss == 0.0
 print("check 2 passed: held-out comparison with the baseline")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
+**예상 출력**
+
+```text
+candidate 0.0 training MSE 2.0
+candidate 1.0 training MSE 1.0
+candidate 2.0 training MSE 2.0
+selected constant 1.0
+check 1 passed: selection by training MSE
+held-out MSE of selected constant 1.0
+held-out MSE of baseline 0.0
+check 2 passed: held-out comparison with the baseline
+```
+
+> **Verification Record** · `status: verified` · `2026-12-22`
+> - **Env**: Python `3.14.5`, stdlib only · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2 (8 cores, 8 GB RAM), CPU only`
 > - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 constant_predictor.py` (Windows: `py constant_predictor.py`)
-> - **Acceptable variation**: none expected; all the numbers are exact in Python's floating-point format
+> - **Command**: `python3.14 constant_predictor.py` (or `python3 constant_predictor.py` where `python3` is 3.10+; Windows: `py constant_predictor.py`)
+> - **Observed**: 8 lines matching Expected output above; both `assert` checks passed · wall time `0.01s` · peak RSS `13.9 MB` (also identical stdout on Python `3.15.0`, `0.01s`, `12.9 MB`)
+> - **Acceptable variation**: exact output (all values are exact in IEEE 754 binary64); wall time and memory vary by platform
 
 | 코드 | 뜻 |
 |---|---|
@@ -334,11 +376,11 @@ print("check 2 passed: held-out comparison with the baseline")
 
 ## 연습 문제
 
-1. ★ 예시, 레이블, 손실이 무엇인지 자신의 말로 설명하세요. 상수는 어느 데이터로 고릅니까?
-2. ★★ `function.py`에서 `average([1.0, 2.0, 6.0])`은 무엇을 돌려줍니까? 손으로 먼저 계산한 다음, 그 값을 출력하는 줄을 추가해 실행하세요.
-3. ★★ $c = 0.5$와 $c = 1.5$의 학습 MSE를 손으로 계산하세요. 두 값을 후보에 추가하면 선택이 달라집니까?
-4. ★★ 평가용 레이블이 0과 2라고 합시다. 두 평가용 MSE를 계산하세요. 어떤 결론을 내릴 수 있습니까?
-5. ★★★ 오차의 제곱을 절대 오차(오차에서 음수 부호를 뗀 값. Python에서는 `abs(error)`)로 바꾸세요. 세 후보의 학습 손실을 손으로 계산하세요. 프로그램은 어느 후보를 고르며, 그 이유는 무엇입니까?
+1. ★ 예시, 레이블, 손실이 무엇인지 자신의 말로 설명하십시오. 상수는 어느 데이터로 고릅니까?
+2. ★★ `function.py`에서 `average([1.0, 2.0, 6.0])`은 무엇을 돌려줍니까? 손으로 먼저 계산한 다음, 그 값을 출력하는 줄을 추가해 실행하십시오.
+3. ★★ $c = 0.5$와 $c = 1.5$의 학습 MSE를 손으로 계산하십시오. 두 값을 후보에 추가하면 선택이 달라집니까?
+4. ★★ 평가용 레이블이 0과 2라고 가정합니다. 두 평가용 MSE를 계산하십시오. 어떤 결론을 내릴 수 있습니까?
+5. ★★★ 오차의 제곱을 절대 오차(오차에서 음수 부호를 뗀 값. Python에서는 `abs(error)`)로 바꾸십시오. 세 후보의 학습 손실을 손으로 계산하십시오. 프로그램은 어느 후보를 고르며, 그 이유는 무엇입니까?
 
 ## 풀이
 
@@ -381,21 +423,30 @@ print("check 2 passed: held-out comparison with the baseline")
 
 ## 참고 문헌
 
+- Debian Project. (n.d.). *apt-secure(8)*, Debian trixie manual pages. https://manpages.debian.org/trixie/apt/apt-secure.8.en.html
+  - Supports: APT가 서명된 저장소 색인과 패키지 체크섬을 확인한다는 점(패키지 단위 서명은 검토하지 않음).
+  - Verified: 2026-12-22, drafting AI agent, against the trixie page. Independent check pending.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: 평균 제곱 오차, 학습 MSE와 처음 보는 데이터에 대한 테스트 MSE, 그리고 학습 MSE가 가장 낮다고 테스트 MSE가 가장 낮다는 보장은 없다는 점(2.2.1절, 식 2.5와 2.6. 저자 무료 PDF, 초판 1쇄, 2023-07-05).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
+- Microsoft. (n.d.). *Sign an MSIX package*, Microsoft Learn. https://learn.microsoft.com/en-us/windows/msix/package/signing-package-overview · [archived copy](https://web.archive.org/web/20261219074939/https://learn.microsoft.com/en-us/windows/msix/package/signing-package-overview)
+  - Supports: Windows가 MSIX 패키지에 서명을 요구하고, Microsoft Store 배포에서는 제출 시 Store가 서명한다는 점(도입부와 Signing options).
+  - Verified: 2026-12-22, drafting AI agent, against the live page, accessed that day. Independent check pending.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Python setup and usage*. https://docs.python.org/3.14/using/unix.html · https://docs.python.org/3.14/using/windows.html · https://docs.python.org/3.14/using/mac.html
-  - Supports: Linux 배포판의 Python(Unix, 2.1.1절), Python install manager와 `py` 명령(Windows, 4.1.1절과 4.1.2절), macOS 설치 파일과 스크립트 실행(macOS, 5.1.1절과 5.1.2절).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Supports: Linux 배포판의 Python(Unix, 2.1.1절), Python install manager와 `py` 명령(Windows, 4.1.1절, 4.1.2절, 4.1.5절, 4.11절), macOS 설치 파일과 스크립트 실행(macOS, 5.1.1절과 5.1.2절).
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) the same day checked the sections cited in the first draft; Secs. 4.1.5 and 4.11 were added afterwards and await that check.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/interpreter.html
   - Supports: `for` 문(4.2절), 함수 정의(4.8절), 소스 파일의 기본 인코딩이 UTF-8이라는 점(2.2.1절).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
-- Python Software Foundation. (n.d.-c). *Python 3.15.3 release page*. https://www.python.org/downloads/release/python-3153/ · [archived copy](https://web.archive.org/web/20261218163719/https://www.python.org/downloads/release/python-3153/)
-  - Supports: macOS 설치 파일의 크기와 게시된 SHA-256 체크섬(Files 표). Windows 크기는 서버가 알려 준 [`python-manager-26.5.msix`](https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix)와 [`python-3.15.3-amd64.zip`](https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.zip)의 길이입니다.
-  - Verified: 2026-12-22, drafting AI agent, against the live page and the servers' response headers; the archived copy was not compared. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
+- Python Software Foundation. (n.d.-c). *Python 3.14.11 release page*. https://www.python.org/downloads/release/python-31411/ · [archived copy](https://web.archive.org/web/20261220005027/https://www.python.org/downloads/release/python-31411/) · https://docs.python.org/3.14/license.html
+  - Supports: macOS 설치 파일과 Windows 64비트 설치 파일의 크기와 게시된 SHA-256 체크섬(Files 표), PSF License Version 2(License 페이지). 설치 관리자와 런타임의 크기는 서버가 알려 준 [`python-manager-26.5.msix`](https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix)와 [`python-3.14.11-amd64.zip`](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.zip)의 길이입니다.
+  - Verified: 2026-12-22, drafting AI agent, against the live page and the servers' response headers; the archived copy was not compared. A separate agent review (Sentinel) the same day reported the release page's installer sizes and checksums.
+- Python Software Foundation. (n.d.-d). *Python 3.14 documentation: IDLE, Python editor and shell*. https://docs.python.org/3.14/library/idle.html
+  - Supports: IDLE이 Python의 Integrated Development and Learning Environment라는 점(도입부).
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14 page. Independent check pending.
 - scikit-learn developers. (n.d.). *`sklearn.dummy.DummyRegressor`, scikit-learn 1.8 documentation*. https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyRegressor.html
   - Supports: 상수를 포함한 단순한 규칙으로 예측하는 모델을 다른 회귀 모델과 비교하는 기준 모델로 쓴다는 점(클래스 설명과 `strategy` 매개변수).
-  - Verified: 2026-12-22, drafting AI agent, against the 1.8 page. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 1.8 page. A separate agent review (Sentinel) the same day retrieved it and checked the locators.
 
 ## 관련 장
 
