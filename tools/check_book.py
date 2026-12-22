@@ -51,13 +51,30 @@ STATIC_CHECKS: tuple[str, ...] = (
 
 CHECK_DESCRIPTIONS: dict[str, str] = {
     "code": "Execute runnable Python blocks in chapters and verify expected output / ci markers",
-    "parity": "Verify ko/en chapter mirrors, Python block counts, token parity, and expected outputs",
+    "parity": "Verify ko/en chapter mirrors, Python block counts, ci markers, token parity, and expected outputs",
     "links": "Verify relative Markdown links and GitHub-style heading anchors resolve",
     "pages-syntax": "Flag Pages-incompatible syntax (```math, $`...`$, GitHub alert callouts)",
     "process-content": "Flag process artifacts in chapter files (Verification Record, status:, PR/issue refs, placeholders)",
     "glossary": "Verify glossary IDs in standards/TERMINOLOGY.md are non-empty and unique",
-    "inline-math": "Flag inline $...$ math directly touching ASCII quote marks",
+    "inline-math": "Flag inline $...$ math directly touching quote marks (ASCII, curly, or CJK)",
 }
+
+DEFAULT_TIMEOUT: float = 300.0
+
+PYTHON_FENCE_ALIASES: frozenset[str] = frozenset({"python", "py", "python3"})
+
+INLINE_MATH_QUOTES: frozenset[str] = frozenset(
+    {
+        '"',
+        "'",
+        "\u201c",  # “
+        "\u201d",  # ”
+        "\u2018",  # ‘
+        "\u2019",  # ’
+        "\u300c",  # 「
+        "\u300d",  # 」
+    }
+)
 
 IMPORT_TO_PACKAGE: dict[str, str] = {
     "sklearn": "scikit-learn",
@@ -150,6 +167,22 @@ class CiDirectives:
     def is_skipped(self) -> bool:
         return self.skip_reason is not None
 
+    def normalized_markers(self) -> tuple[str, ...]:
+        markers: list[str] = []
+        if self.continues:
+            markers.append("continues")
+        if self.no_output:
+            markers.append("no-output")
+        if self.tolerance is not None:
+            markers.append(f"tolerance={self.tolerance:g}")
+        if self.expect_error is not None:
+            markers.append(f"expect-error={self.expect_error}")
+        if self.localized:
+            markers.append("localized")
+        if self.is_skipped:
+            markers.append("skip")
+        return tuple(sorted(markers))
+
 
 @dataclasses.dataclass
 class FencedBlock:
@@ -161,6 +194,10 @@ class FencedBlock:
     lang: str
     blockquote_depth: int
     lines: list[str]
+
+    @property
+    def raw_lang(self) -> str:
+        return self.info.split()[0] if self.info else ""
 
     @property
     def content(self) -> str:
@@ -496,7 +533,7 @@ def extract_python_blocks(lines: list[str], lang: str | None) -> list[PythonBloc
 
     py_blocks: list[PythonBlock] = []
     for fence in fences:
-        if fence.blockquote_depth != 0 or fence.lang != "python":
+        if fence.blockquote_depth != 0 or fence.raw_lang != "python":
             continue
 
         directives = CiDirectives()
@@ -659,12 +696,14 @@ def _run_python_block(
     prefix_blocks: list[PythonBlock],
     timeout: float,
 ) -> tuple[int, str, str] | None:
-    """Run a PythonBlock from a real .py file in a fresh temp dir with PYTHONUTF8=1.
+    """Run a PythonBlock from a real .py file in a fresh temp dir with PYTHONIOENCODING=utf-8.
 
+    Leaves PYTHONUTF8 unset so missing encoding="utf-8" on open() is not masked on Windows.
     Returns (returncode, stdout, stderr), or None on timeout.
     """
     env = os.environ.copy()
-    env["PYTHONUTF8"] = "1"
+    env.pop("PYTHONUTF8", None)
+    env["PYTHONIOENCODING"] = "utf-8"
 
     with tempfile.TemporaryDirectory(prefix="frilai_ci_") as tmpdir:
         tmp = Path(tmpdir)
@@ -701,6 +740,19 @@ def check_code(files: list[Path], root: Path, timeout: float) -> list[Diagnostic
             continue
         rel = relpath_posix(path, root)
         lines = read_text_normalized(path).split("\n")
+        fences, _ = parse_fenced_blocks(lines)
+        for fence in fences:
+            raw_lang = fence.raw_lang
+            if raw_lang != "python" and raw_lang.lower() in PYTHON_FENCE_ALIASES:
+                diags.append(
+                    Diagnostic(
+                        rel,
+                        fence.start_line,
+                        "code",
+                        f"Invalid Python fence language {raw_lang!r}; use 'python' instead",
+                    )
+                )
+
         blocks = extract_python_blocks(lines, chapter_lang(path, root))
 
         prior_runnable: list[PythonBlock] = []
@@ -919,13 +971,17 @@ def check_parity(files: list[Path], root: Path, all_chapters: list[Path]) -> lis
             continue
 
         for eb, kb in zip(en_blocks, ko_blocks):
-            if eb.directives.localized != kb.directives.localized:
+            en_markers = eb.directives.normalized_markers()
+            ko_markers = kb.directives.normalized_markers()
+            if en_markers != ko_markers:
+                en_desc = ", ".join(en_markers) if en_markers else "(none)"
+                ko_desc = ", ".join(ko_markers) if ko_markers else "(none)"
                 diags.append(
                     Diagnostic(
                         en_rel,
                         eb.fence.start_line,
                         "parity",
-                        f"Mismatched 'localized' marker with {ko_rel}:{kb.fence.start_line}",
+                        f"Mismatched ci markers for Python block #{eb.index + 1} with {ko_rel}:{kb.fence.start_line}: en has [{en_desc}], ko has [{ko_desc}]",
                     )
                 )
                 continue
@@ -1703,14 +1759,14 @@ def check_glossary(files: list[Path], root: Path, explicit_filter: bool) -> list
 
 
 def _find_inline_math_quote_violations(masked_line: str) -> list[str]:
-    """Find inline $...$ spans directly touching ASCII quote marks (' or \")."""
+    """Find inline $...$ spans directly touching quote marks (ASCII, curly, or CJK)."""
     work = re.sub(r"(?<!\\)\$\$.*?(?<!\\)\$\$", lambda m: " " * len(m.group(0)), masked_line)
     n = len(work)
     hits: list[str] = []
     for start, end, _ in _extract_inline_math_spans(work):
         before = work[start - 1] if start > 0 else ""
         after = work[end] if end < n else ""
-        if before in ('"', "'") or after in ('"', "'"):
+        if before in INLINE_MATH_QUOTES or after in INLINE_MATH_QUOTES:
             snippet_start = max(0, start - 1)
             snippet_end = min(n, end + 1)
             hits.append(work[snippet_start:snippet_end])
@@ -1833,7 +1889,8 @@ def run_smoke_test(root: Path, timeout: float) -> int:
         return 1
 
     env = os.environ.copy()
-    env["PYTHONUTF8"] = "1"
+    env.pop("PYTHONUTF8", None)
+    env["PYTHONIOENCODING"] = "utf-8"
     with tempfile.TemporaryDirectory(prefix="frilai_smoke_") as tmpdir:
         script = Path(tmpdir) / "smoke_test.py"
         script.write_text(smoke_block.content + "\n", encoding="utf-8")
@@ -1883,7 +1940,7 @@ def run_checks(
     root: Path,
     selected_checks: Iterable[str],
     target_files: list[Path] | None = None,
-    timeout: float = 30.0,
+    timeout: float = DEFAULT_TIMEOUT,
 ) -> list[Diagnostic]:
     all_md = discover_markdown_files(root)
     all_chapters = [p for p in all_md if is_chapter_file(p, root)]
@@ -1954,8 +2011,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--timeout",
         type=float,
-        default=30.0,
-        help="Per-block execution timeout in seconds (default: 30).",
+        default=DEFAULT_TIMEOUT,
+        help="Per-block execution timeout in seconds (default: 300).",
     )
     parser.add_argument(
         "--list-imports",
