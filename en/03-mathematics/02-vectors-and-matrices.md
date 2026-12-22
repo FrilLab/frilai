@@ -16,6 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
+- [02-02 Python data structures](../02-programming/02-python-data-structures.md) (lists inside lists)
 - [03-01 Notation and functions](01-notation-and-functions.md)
 
 To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
@@ -24,9 +25,9 @@ To run the code, use the setup in [00-02 How does a machine learn?](../00-orient
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 35 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
+| T0 (Python standard library only) | Any computer, central processing unit (CPU) only | About 35 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
+The program needs Python 3.10 or later. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -191,7 +192,7 @@ In words: the entry in row $i$ and column $k$ is the dot product of row $i$ of $
 
 The shape rule is worth saying aloud: $(m, p)$ times $(p, q)$ gives $(m, q)$. The two inner sizes must match, and the outer sizes remain.
 
-Matrix multiplication can be grouped freely, $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$, but the order cannot be swapped: in general $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$. Also $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$. The **identity matrix** $\mathbf{I}$, with ones on the diagonal and zeros elsewhere, changes nothing: $\mathbf{I}\mathbf{x} = \mathbf{x}$ (Deisenroth et al., 2020, Sec. 2.2).
+Matrix multiplication can be grouped freely, $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$, but the order cannot be swapped: in general $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$. Also $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$. The **identity matrix** $\mathbf{I}$, a square matrix of shape $(d, d)$ with ones on the diagonal and zeros elsewhere, changes nothing: $\mathbf{I}\mathbf{x} = \mathbf{x}$ (Deisenroth et al., 2020, Sec. 2.2).
 
 ### Data as a matrix
 
@@ -281,6 +282,10 @@ The reverse product $\mathbf{B}\mathbf{A}$ does not exist: $(2, 2)$ times $(3, 2
 
 Save this as `vectors.py`. A vector is a list, and a matrix is a list of rows.
 
+Formulas count from 1 and Python counts from 0, so the entry $A_{ij}$ is `A[i - 1][j - 1]`. For example, $A_{32} = 6$ is `A[2][1]`.
+
+The expression `zip(u, v)` hands a loop one item from each list at a time. `range(n)` gives the numbers from 0 to `n - 1`. The functions `math.sqrt`, `math.acos` and `math.degrees` take a square root, find an angle from its cosine, and turn radians into degrees.
+
 ```python
 import math
 
@@ -300,29 +305,38 @@ def norm(u):
     return math.sqrt(dot(u, u))
 
 
-def column(matrix, k):
-    return [row[k] for row in matrix]  # one item from each row
+def column(matrix, k):  # k counts from 0
+    entries = []
+    for row in matrix:
+        entries.append(row[k])
+    return entries
 
 
 def matvec(matrix, x):
-    return [dot(row, x) for row in matrix]
+    result = []
+    for row in matrix:
+        result.append(dot(row, x))
+    return result
 
 
 def matmul(left, right):
     result = []
     for row in left:
         new_row = []
-        for k in range(len(right[0])):
+        for k in range(len(right[0])):  # k = 0, 1, ... one for each column
             new_row.append(dot(row, column(right, k)))
         result.append(new_row)
     return result
 
 
-difference = [a[0] - b[0], a[1] - b[1]]
+difference = []
+for a_j, b_j in zip(a, b):
+    difference.append(a_j - b_j)
 cosine = dot(a, b) / (norm(a) * norm(b))
 print("dot", dot(a, b))
 print("norms", norm(a), norm(b))
 print("cosine", round(cosine, 4))
+# math.acos returns radians
 print("angle in degrees", round(math.degrees(math.acos(cosine)), 2))
 print("distance", round(norm(difference), 4))
 
@@ -390,7 +404,7 @@ $$
 \end{bmatrix}
 $$
 
-5. ★★ Three examples with two features are $(1, 2)^\top$, $(0, 1)^\top$ and $(3, 0)^\top$. Write $\mathbf{X}$ and compute $\mathbf{X}\mathbf{w}$ for $\mathbf{w} = (2, -1)^\top$.
+5. ★★ Three examples with two features are $(1, 2)^\top$, $(0, 1)^\top$ and $(3, 0)^\top$. Write $\mathbf{X}$ and compute $\mathbf{X}\mathbf{w}$ for $\mathbf{w} = (2, -1)^\top$. What is the entry $X_{31}$, and how do you write it in Python if `X` is a list of rows?
 6. ★★★ Find the matrix that first mirrors a point across the horizontal axis and then turns it 90 degrees anticlockwise. What does it do to $(3, 4)^\top$? Check your answer by changing `vectors.py`.
 
 ## Solutions
@@ -426,7 +440,7 @@ $\mathbf{P}\mathbf{Q}$ has rows $(2, 1)$ and $(1, 1)$. $\mathbf{Q}\mathbf{P}$ ha
 <details markdown="1">
 <summary>Solution 5</summary>
 
-$\mathbf{X}$ has shape $(3, 2)$, with one example in each row: $(1, 2)$, $(0, 1)$ and $(3, 0)$. Each component of $\mathbf{X}\mathbf{w}$ is one row dotted with $\mathbf{w}$, so $\mathbf{X}\mathbf{w} = (0, -1, 6)^\top$.
+$\mathbf{X}$ has shape $(3, 2)$, with one example in each row: $(1, 2)$, $(0, 1)$ and $(3, 0)$. Each component of $\mathbf{X}\mathbf{w}$ is one row dotted with $\mathbf{w}$, so $\mathbf{X}\mathbf{w} = (0, -1, 6)^\top$. The entry $X_{31}$ is in row 3 and column 1, so it is 3; in Python it is `X[2][0]`.
 
 </details>
 
@@ -452,7 +466,7 @@ print(matvec(matmul(turn, mirror), a))
 ## References
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
-  - Supports: matrices, matrix addition and multiplication, the identity matrix and the transpose (Sec. 2.2, Definition 2.1, Eq. 2.13); general vector spaces (Sec. 2.4); linear mappings and their matrices (Sec. 2.7); norms (Sec. 3.1); the dot product (Sec. 3.2); angles and orthogonality (Sec. 3.4); rotations (Sec. 3.9). Free PDF, draft of 2024-01-15.
+  - Supports: matrices, matrix addition and multiplication, the identity matrix and the transpose (Sec. 2.2, Definition 2.1, Eq. 2.13); general vector spaces (Sec. 2.4); linear mappings and their matrices (Sec. 2.7); norms (Sec. 3.1); the dot product (Sec. 3.2); distances (Sec. 3.3); angles and orthogonality (Sec. 3.4); rotations (Sec. 3.9). Free PDF, draft of 2024-01-15.
 
 ## Related chapters
 
