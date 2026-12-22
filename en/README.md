@@ -41,6 +41,9 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 - [03-01 Notation and functions](03-mathematics/01-notation-and-functions.md): Read sets, functions, sums and logarithms, and look up the book's symbols.
 - [03-02 Vectors and matrices](03-mathematics/02-vectors-and-matrices.md): Compute with vectors and matrices, and see what they do in the plane.
+- [03-03 Matrix decompositions](03-mathematics/03-matrix-decompositions.md): Use rank, projections, least squares, eigenvectors and the singular value decomposition on small matrices.
+- [03-04 Tensors](03-mathematics/04-tensors.md): Work with arrays of any number of axes, contractions and einsum notation.
+- [03-05 Derivatives and gradients](03-mathematics/05-derivatives-and-gradients.md): Differentiate with the chain rule, build a gradient and check it numerically.
 
 ### Part 04: Data and Datasets
 

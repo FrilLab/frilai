@@ -138,7 +138,24 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
+| linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
+| linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
+| matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
+| projection | projection | 사영 | | 투영 | 03-03 | Orthogonal projection is 직교 사영. |
+| residual | residual | 잔차 | | | 03-03 | |
+| least-squares | least squares | 최소제곱법 | | 최소자승법 | 03-03 | |
+| eigenvalue | eigenvalue | 고윳값 | | 고유치 | 03-03 | |
+| eigenvector | eigenvector | 고유벡터 | | | 03-03 | |
+| orthogonal-matrix | orthogonal matrix | 직교행렬 | | | 03-03 | |
+| singular-value-decomposition | singular value decomposition | 특잇값 분해 | SVD (singular value decomposition) | | 03-03 | |
+| singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
+| tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
+| contraction | contraction | 축약 | | | 03-04 | |
+| einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
+| derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
+| partial-derivative | partial derivative | 편도함수 | | 편미분 (partial differentiation) | 03-05 | |
+| chain-rule | chain rule | 연쇄 법칙 | | | 03-05 | |
 
 ### Part 04: Data and Datasets
 
