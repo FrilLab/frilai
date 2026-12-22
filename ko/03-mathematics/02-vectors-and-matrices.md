@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/03-mathematics/02-vectors-and-matrices.md)
 
-[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · 03-03 행렬 분해 →
+[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · [03-03 행렬 분해 →](03-matrix-decompositions.md)
 
 ## 학습 목표
 
@@ -472,8 +472,8 @@ print(matvec(matmul(turn, mirror), a))
 
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 - 02-05 NumPy 배열
-- 03-03 행렬 분해
-- 03-04 텐서
+- [03-03 행렬 분해](03-matrix-decompositions.md)
+- [03-04 텐서](04-tensors.md)
 - 05-02 선형 회귀
 
-[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · 03-03 행렬 분해 →
+[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · [03-03 행렬 분해 →](03-matrix-decompositions.md)
