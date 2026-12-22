@@ -24,7 +24,7 @@ Every chapter, with its prerequisites, is listed in the [curriculum](../CURRICUL
 | Part | Title |
 |---|---|
 | 00 | [Orientation](00-orientation/README.md) |
-| 01 | Computing and Hardware |
+| 01 | [Computing and Hardware](01-computing/README.md) |
 | 02 | Programming Fundamentals |
 | 03 | Mathematics for AI |
 | 04 | Data and Datasets |
