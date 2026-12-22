@@ -53,29 +53,80 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | terminal | terminal | 터미널 | | | 00-02 | |
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
-| function | function | 함수 | | | 00-02 | Programming sense. |
+| function | function | 함수 | | | 00-02 | Programming sense (00-02); the mathematical sense is defined in 03-01. |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
 | parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
 | weight | weight | 가중치 | | | 00-03 | |
 | bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
 | update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
 | finite-difference | finite difference | 유한 차분 | | | 00-03 | |
+| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 00-04 | |
+| training-from-scratch | training from scratch | 처음부터 학습 | | | 00-04 | |
+| pretraining | pretraining | 사전 학습 | | | 00-04 | A model that results is a pretrained model (사전 학습 모델). |
+| prerequisite | prerequisite | 선수 지식 | | | 00-05 | |
+| evidence-label | evidence label | 근거 라벨 | | | 00-05 | |
 
 ### Part 01: Computing and Hardware
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
+| central-processing-unit | central processing unit | 중앙 처리 장치 | CPU (central processing unit) | | 01-01 | |
+| register | register | 레지스터 | | | 01-01 | |
+| cache | cache | 캐시 | | | 01-01 | |
+| main-memory | main memory | 메인 메모리 | RAM (random access memory) | 주기억장치 | 01-01 | |
+| storage | storage | 저장 장치 | | | 01-01 | |
+| memory-hierarchy | memory hierarchy | 메모리 계층 | | | 01-01 | |
+| instruction | instruction | 명령어 | | | 01-01 | |
+| operating-system | operating system | 운영체제 | OS (operating system) | | 01-01 | |
+| process | process | 프로세스 | | | 01-01 | |
+| core | core | 코어 | | | 01-01 | |
+| bit | bit | 비트 | | | 01-02 | |
+| byte | byte | 바이트 | | | 01-02 | |
+| twos-complement | two's complement | 2의 보수 | | | 01-02 | |
+| integer-overflow | overflow | 오버플로 | | | 01-02 | |
+| floating-point | floating point | 부동소수점 | | | 01-02 | |
+| half-precision | half precision | 반정밀도 | fp16 (16-bit floating point) | | 01-02 | |
+| bfloat16 | bfloat16 | bfloat16 | bf16 (bfloat16) | | 01-02 | |
+| quantization | quantization | 양자화 | | | 01-02 | |
+| parallelism | parallelism | 병렬 처리 | | | 01-03 | |
+| multicore | multicore | 멀티코어 | | | 01-03 | |
+| thread | thread | 스레드 | | | 01-03 | |
+| single-instruction-multiple-data | single instruction, multiple data | 단일 명령 다중 데이터 | SIMD (single instruction, multiple data) | | 01-03 | |
+| neural-processing-unit | neural processing unit | 신경망 처리 장치 | NPU (neural processing unit) | | 01-03 | |
+| accelerator | accelerator | 가속기 | | | 01-03 | |
+| speedup | speedup | 속도 향상비 | | | 01-03 | |
+| amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
 
 ### Part 02: Programming Fundamentals
 
-No terms yet.
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| value | value | 값 | |  | 02-01 |  |
+| type | type | 자료형 | | 타입, 데이터 타입 | 02-01 | Programming sense. |
+| variable | variable | 변수 | |  | 02-01 |  |
+| expression | expression | 표현식 | | 식 | 02-01 |  |
+| statement | statement | 문 | | 문장 | 02-01 | Programming sense. |
+| condition | condition | 조건 | |  | 02-01 |  |
+| argument | argument | 인자 | | 전달인자 | 02-01 | A function parameter is also 매개변수; say which meaning of parameter is used. |
+| return-value | return value | 반환값 | | 리턴값 | 02-01 |  |
+| list | list | 리스트 | | 목록 | 02-02 | Python data type. |
+| index | index | 인덱스 | | 색인 | 02-02 | Position in a sequence. |
+| slice | slice | 슬라이스 | |  | 02-02 |  |
+| tuple | tuple | 튜플 | |  | 02-02 |  |
+| dictionary | dictionary | 딕셔너리 | | 사전 | 02-02 |  |
+| key | key | 키 | |  | 02-02 | Dictionary sense. |
+| set | set | 집합 | | 세트 | 02-02 | Python type (02-02); mathematical sense in 03-01. |
+| comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
+| mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
+| shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
 
 ### Part 03: Mathematics for AI
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
-| set | set | 집합 | | | 03-01 | |
+| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
+| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
 | codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |
@@ -87,8 +138,6 @@ No terms yet.
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
-| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
-| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
 | linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
 | matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
@@ -102,7 +151,6 @@ No terms yet.
 | singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
-| axis | axis | 축 | | | 03-04 | |
 | contraction | contraction | 축약 | | | 03-04 | |
 | einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
 | derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
@@ -163,7 +211,6 @@ No terms yet.
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
-| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 12-04 | |
 | low-rank-adaptation | low-rank adaptation | 저랭크 적응 | LoRA (low-rank adaptation) | | 12-06 | |
 
 ### Part 13: Reinforcement Learning

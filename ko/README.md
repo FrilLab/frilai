@@ -15,19 +15,32 @@
 - [00-01 인공지능이란 무엇인가](00-orientation/01-what-is-ai.md): AI, ML, DL의 뜻과 오늘날의 AI 시스템이 할 수 있는 일과 할 수 없는 일을 알아봅니다.
 - [00-02 기계는 어떻게 학습하는가](00-orientation/02-how-machines-learn.md): Python과 터미널을 준비한 다음, 학습 오차를 기준으로 상수 예측기를 고르고 미리 정해 둔 기준 모델과 같은 평가용 데이터에서 비교합니다.
 - [00-03 첫 번째 학습 알고리즘](00-orientation/03-first-learning-algorithm.md): 순수 Python으로 경사 하강법을 사용해 직선을 맞춘 뒤, 같은 평가용 입력에서 그 기준 모델과 비교합니다.
+- [00-04 AI의 지형](00-orientation/04-ai-landscape.md): 처음부터 학습, 미세 조정, 사전 학습 모델로 추론을 구별하고 아주 작은 모델에서 비교합니다.
+- [00-05 이 책을 사용하는 방법](00-orientation/05-how-to-use-this-book.md): 읽기 경로를 고르고, 선수 지식을 따라가고, 근거 라벨을 읽고, 컴퓨터에 필요한 것을 확인합니다.
 
 00-01장부터 00-03장까지는 Python 표준 라이브러리만 사용합니다. 인터프리터를 설치한 뒤에는 패키지도 데이터도 더 내려받지 않습니다.
 
 ### 01부: 컴퓨터와 하드웨어
 
+[01부 목차](01-computing/README.md)
+
+- [01-01 컴퓨터의 작동 원리](01-computing/01-how-computers-work.md): CPU, 메모리, 저장 장치, 운영체제가 프로그램을 실행하는 방식을 알아봅니다.
+- [01-02 수의 표현](01-computing/02-number-representation.md): 정수와 부동소수점 수를 비트로 저장하는 방법을 알아보고 fp16, bf16, int8을 미리 살펴봅니다.
+- [01-03 병렬 처리와 가속기](01-computing/03-parallelism-and-accelerators.md): SIMD, 여러 코어, GPU, NPU가 언제 도움이 되고 언제 그렇지 않은지 알아봅니다.
+
 ### 02부: 프로그래밍 기초
+
+[02부 목차](02-programming/README.md)
+
+- [02-01 파이썬 기초](02-programming/01-python-basics.md): 스크립트를 실행하고 값, 변수, 조건, 반복문, 함수를 사용합니다.
+- [02-02 파이썬 자료 구조](02-programming/02-python-data-structures.md): 리스트, 튜플, 딕셔너리, 집합에 여러 값을 담고, 두 이름이 객체 하나를 공유하는 경우를 알아봅니다.
 
 ### 03부: AI를 위한 수학
 
 [03부 목차](03-mathematics/README.md)
 
-- [03-01 표기법과 함수](03-mathematics/01-notation-and-functions.md): 집합, 함수, 합, 첨자, 로그를 읽습니다.
-- [03-02 벡터와 행렬](03-mathematics/02-vectors-and-matrices.md): 벡터와 행렬을 계산하고 그 작용을 그림으로 이해합니다.
+- [03-01 표기법과 함수](03-mathematics/01-notation-and-functions.md): 집합, 함수, 합, 로그를 읽고 이 책의 기호를 찾아봅니다.
+- [03-02 벡터와 행렬](03-mathematics/02-vectors-and-matrices.md): 벡터와 행렬을 계산하고, 평면에서 어떤 일을 하는지 살펴봅니다.
 - [03-03 행렬 분해](03-mathematics/03-matrix-decompositions.md): 작은 행렬에서 랭크, 사영, 최소제곱법, 고유벡터, 특잇값 분해를 다룹니다.
 - [03-04 텐서](03-mathematics/04-tensors.md): 축이 몇 개든 다룰 수 있는 배열, 축약, einsum 표기를 익힙니다.
 - [03-05 도함수와 기울기](03-mathematics/05-derivatives-and-gradients.md): 연쇄 법칙으로 미분하고, 기울기를 만들어 수치로 확인합니다.

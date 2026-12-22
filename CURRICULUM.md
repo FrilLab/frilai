@@ -34,6 +34,7 @@ flowchart TD
   P00["00 Orientation"] --> P01["01 Computing"]
   P00 --> P02["02 Programming"]
   P00 --> P03["03 Mathematics"]
+  P02 -.->|"03-02, 03-07"| P03
   P02 --> P04["04 Data"]
   P02 --> P05["05 Classical ML"]
   P03 --> P05
@@ -81,7 +82,7 @@ flowchart TD
   T20 -.-> T26
 ```
 
-**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. Computing (01) opens from 00 and feeds training (12) and inference (14). Evaluation (16) and research (17) can start after 05, and parts of 16 also draw on 10; both feed the capstones (18), which each have different prerequisites. Tracks 20 to 26 are reserved.
+**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. Mathematics (03) opens from 00, and from 03-02 on it also draws on programming (02). From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. Computing (01) opens from 00 and feeds training (12) and inference (14). Evaluation (16) and research (17) can start after 05, and parts of 16 also draw on 10; both feed the capstones (18), which each have different prerequisites. Tracks 20 to 26 are reserved.
 
 ## CPU graduation route (to 18-01)
 
@@ -101,7 +102,7 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | After completing | Can run alongside each other | Exceptions |
 |---|---|---|
-| 00 | 01, 02, 03 (03 works well alongside 02) | none |
+| 00 | 01, 02, 03 (02 and 03 can run side by side) | 03-02 to 03-11 need 02-02 |
 | 05 | 16-01, 17-01, 17-03 | none |
 | 06 | 07-01–07-06, 08-01–08-08, 13-01–13-06 | 07-07 also needs 09-04; 13-07 also needs 12-05 |
 | 10 | 12-01–12-10, 14-01–14-07 | 12-02 (and so 12-03–12-09) also needs 08-03; 12-07, 12-09, 12-10, 14-02 and 14-03 need chapters from 01; 14-04 needs 06-09; 14-05 needs 09-07 (and so 02-04) |
@@ -125,16 +126,16 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what today's AI systems can and cannot do. *(pilot 1)* | none | draft | 2026-12-22 | 2026-12-22 |
 | 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Starts with an on-ramp before the first runnable example: installing the Python interpreter, using the terminal, running a script, a loop, a function. Then a stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, a baseline declared in advance and evaluated on the same held-out inputs, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | draft | 2026-12-22 | 2026-12-22 |
 | 00-03 | first-learning-algorithm | A first learning algorithm | 첫 번째 학습 알고리즘 | Fit `y = wx + b` by gradient descent in stdlib Python, guided line by line; the update rule is a labeled Simplification, checked with a finite-difference slope (full derivation: 05-02); ends with a held-out comparison, on the same inputs, against the 00-02 baseline declared in advance. *(pilot 3)* | 00-02 | draft | 2026-12-22 | 2026-12-22 |
-| 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | planned | — | — |
-| 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | planned | — | — |
+| 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | draft | 2026-12-22 | — |
+| 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | draft | 2026-12-22 | — |
 
 ### 01 Computing and Hardware · 컴퓨터와 하드웨어 (`01-computing`)
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 01-01 | how-computers-work | How computers work | 컴퓨터의 작동 원리 | CPU, memory hierarchy, storage, OS, processes. | 00-01 | planned | — | — |
-| 01-02 | number-representation | Number representation | 수의 표현 | Binary, integers, IEEE 754 floating point, a preview of fp16/bf16/int8. | 01-01 | planned | — | — |
-| 01-03 | parallelism-and-accelerators | Parallelism and accelerators | 병렬 처리와 가속기 | SIMD, multicore, GPU and NPU concepts; when they help and when they don't. | 01-01 | planned | — | — |
+| 01-01 | how-computers-work | How computers work | 컴퓨터의 작동 원리 | CPU, memory hierarchy, storage, OS, processes. | 00-01, 00-02 | draft | — | — |
+| 01-02 | number-representation | Number representation | 수의 표현 | Binary, integers, IEEE 754 floating point, a preview of fp16/bf16/int8. | 01-01 | draft | — | — |
+| 01-03 | parallelism-and-accelerators | Parallelism and accelerators | 병렬 처리와 가속기 | SIMD, multicore, GPU and NPU concepts; when they help and when they don't. | 01-01 | draft | — | — |
 | 01-04 | memory-and-bandwidth | Memory and bandwidth | 메모리와 대역폭 | Why AI workloads are often memory-bound; arithmetic-intensity estimates. | 01-03 | planned | — | — |
 | 01-05 | command-line-and-filesystems | Command line and file systems | 명령줄과 파일 시스템 | Shell basics on macOS, Linux and Windows; paths, environment variables. | 00-01 | planned | — | — |
 | 01-06 | version-control | Version control | 버전 관리 | Git basics and a reproducible project layout. | 01-05 | planned | — | — |
@@ -143,8 +144,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 02-01 | python-basics | Python basics | 파이썬 기초 | Running a script, values, control flow, functions. | 00-03 | planned | — | — |
-| 02-02 | python-data-structures | Python data structures | 파이썬 자료 구조 | Lists, dicts, sets, tuples, comprehensions, mutability. | 02-01 | planned | — | — |
+| 02-01 | python-basics | Python basics | 파이썬 기초 | Running a script, values, control flow, functions. | 00-03 | draft | 2026-12-22 | — |
+| 02-02 | python-data-structures | Python data structures | 파이썬 자료 구조 | Lists, dicts, sets, tuples, comprehensions, mutability. | 02-01 | draft | 2026-12-22 | — |
 | 02-03 | modules-and-environments | Modules and environments | 모듈과 실행 환경 | Virtual environments, packages, version pinning, OS differences. | 02-01 | planned | — | — |
 | 02-04 | algorithms-and-complexity | Algorithms and complexity | 알고리즘과 복잡도 | Big-O, searching, sorting, recursion, hashing. | 02-02 | planned | — | — |
 | 02-05 | numpy-arrays | NumPy arrays | NumPy 배열 | ndarray, dtypes, shapes, broadcasting, reduction axes, vectorization. | 02-02, 02-03 | planned | — | — |
@@ -156,13 +157,13 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01 | draft | — | — |
-| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 03-01 | draft | — | — |
-| 03-03 | matrix-decompositions | Matrix decompositions | 행렬 분해 | Rank, eigendecomposition, SVD, projections, least squares. | 03-02 | draft | — | — |
-| 03-04 | tensors | Tensors | 텐서 | N-dimensional arrays, shapes, contractions, einsum notation. | 03-02 | draft | — | — |
-| 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | draft | — | — |
+| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01, 00-02 | draft | — | — |
+| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 02-02, 03-01 | draft | — | — |
+| 03-03 | matrix-decompositions | Matrix decompositions | 행렬 분해 | Rank, eigendecomposition, SVD, projections, least squares. | 03-02 | draft | 2026-12-22 | — |
+| 03-04 | tensors | Tensors | 텐서 | N-dimensional arrays, shapes, contractions, einsum notation. | 03-02 | draft | 2026-12-22 | — |
+| 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | draft | 2026-12-22 | — |
 | 03-06 | multivariable-calculus | Multivariable calculus | 다변수 미적분 | Jacobians, Hessians, Taylor approximation, basic matrix calculus. | 03-05 | planned | — | — |
-| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 03-01 | planned | — | — |
+| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 02-02, 03-01 | planned | — | — |
 | 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | planned | — | — |
 | 03-09 | information-theory | Information theory | 정보 이론 | Entropy, cross-entropy, KL divergence, mutual information. | 03-07 | planned | — | — |
 | 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | planned | — | — |

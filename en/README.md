@@ -15,19 +15,32 @@ Every chapter, with its prerequisites and status, is listed in the [curriculum](
 - [00-01 What is artificial intelligence?](00-orientation/01-what-is-ai.md): Learn what AI, ML and DL mean, and what today's AI systems can and cannot do.
 - [00-02 How does a machine learn?](00-orientation/02-how-machines-learn.md): Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data.
 - [00-03 A first learning algorithm](00-orientation/03-first-learning-algorithm.md): Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs.
+- [00-04 The AI landscape](00-orientation/04-ai-landscape.md): Tell training from scratch, fine-tuning and pretrained inference apart, and compare them on a very small model.
+- [00-05 How to use this book](00-orientation/05-how-to-use-this-book.md): Choose a reading path, follow prerequisites, read evidence labels and check what your computer needs.
 
 Chapters 00-01 to 00-03 use only the Python standard library. After you install the interpreter, nothing else is downloaded: no packages and no data.
 
 ### Part 01: Computing and Hardware
 
+[Part index](01-computing/README.md)
+
+- [01-01 How computers work](01-computing/01-how-computers-work.md): See how the CPU, memory, storage and the operating system run a program.
+- [01-02 Number representation](01-computing/02-number-representation.md): See how integers and floating-point numbers are stored as bits, and preview fp16, bf16 and int8.
+- [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md): Learn when SIMD, several cores, GPUs and NPUs help, and when they do not.
+
 ### Part 02: Programming Fundamentals
+
+[Part index](02-programming/README.md)
+
+- [02-01 Python basics](02-programming/01-python-basics.md): Run scripts and use values, variables, conditions, loops and functions.
+- [02-02 Python data structures](02-programming/02-python-data-structures.md): Keep many values in lists, tuples, dictionaries and sets, and see when two names share one object.
 
 ### Part 03: Mathematics for AI
 
 [Part index](03-mathematics/README.md)
 
-- [03-01 Notation and functions](03-mathematics/01-notation-and-functions.md): Read sets, functions, sums, indices and logarithms.
-- [03-02 Vectors and matrices](03-mathematics/02-vectors-and-matrices.md): Compute with vectors and matrices and picture what they do.
+- [03-01 Notation and functions](03-mathematics/01-notation-and-functions.md): Read sets, functions, sums and logarithms, and look up the book's symbols.
+- [03-02 Vectors and matrices](03-mathematics/02-vectors-and-matrices.md): Compute with vectors and matrices, and see what they do in the plane.
 - [03-03 Matrix decompositions](03-mathematics/03-matrix-decompositions.md): Use rank, projections, least squares, eigenvectors and the singular value decomposition on small matrices.
 - [03-04 Tensors](03-mathematics/04-tensors.md): Work with arrays of any number of axes, contractions and einsum notation.
 - [03-05 Derivatives and gradients](03-mathematics/05-derivatives-and-gradients.md): Differentiate with the chain rule, build a gradient and check it numerically.

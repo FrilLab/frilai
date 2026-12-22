@@ -16,6 +16,7 @@
 
 ## 선수 지식
 
+- [02-02 파이썬 자료 구조](../02-programming/02-python-data-structures.md)(리스트 안의 리스트)
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 
 코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
@@ -26,7 +27,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 35분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -76,7 +77,7 @@ $$
 
 그림에서 덧셈은 $\mathbf{a}$를 따라 간 다음 $\mathbf{b}$를 따라 가는 것입니다. 2를 곱하면 방향은 그대로이고 길이가 두 배가 됩니다. $-1$을 곱하면 방향이 반대가 됩니다.
 
-### 노름: 벡터는 얼마나 긴가
+### 노름: 벡터의 길이
 
 > **정의 (Definition): 유클리드 노름**
 > $\mathbf{x} \in \mathbb{R}^d$의 유클리드 노름은 $\lVert \mathbf{x} \rVert_2 = \sqrt{x_1^2 + x_2^2 + \cdots + x_d^2}$입니다. 화살표의 길이입니다(Deisenroth et al., 2020, Sec. 3.1).
@@ -93,7 +94,7 @@ $\mathbf{a}$의 $L_1$ 노름은 7입니다. 구획이 네모난 도시에서 걸
 
 두 점 사이의 **거리**는 두 벡터의 차의 노름 $\lVert \mathbf{a} - \mathbf{b} \rVert$입니다.
 
-### 내적: 두 벡터는 얼마나 같은 쪽인가
+### 내적: 두 벡터 방향의 일치 정도
 
 > **정의 (Definition): 내적**
 > $\mathbf{a}, \mathbf{b} \in \mathbb{R}^d$의 내적은 수 $\mathbf{a}^\top \mathbf{b} = \sum_{j=1}^{d} a_j b_j$입니다(Deisenroth et al., 2020, Sec. 3.2).
@@ -191,7 +192,7 @@ $$
 
 모양 규칙은 소리 내어 말해 두면 좋습니다. $(m, p)$ 곱하기 $(p, q)$는 $(m, q)$입니다. 안쪽의 두 크기는 같아야 하고, 바깥쪽 크기가 남습니다.
 
-행렬 곱셈은 묶는 순서를 바꿀 수 있어 $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$이지만, 곱하는 순서는 바꿀 수 없습니다. 일반적으로 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$입니다. 또 $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$입니다. 대각선이 1이고 나머지가 0인 **단위행렬** $\mathbf{I}$는 아무것도 바꾸지 않습니다. $\mathbf{I}\mathbf{x} = \mathbf{x}$입니다(Deisenroth et al., 2020, Sec. 2.2).
+행렬 곱셈은 묶는 순서를 바꿀 수 있어 $(\mathbf{A}\mathbf{B})\mathbf{C} = \mathbf{A}(\mathbf{B}\mathbf{C})$이지만, 곱하는 순서는 바꿀 수 없습니다. 일반적으로 $\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}$입니다. 또 $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$입니다. 모양이 $(d, d)$인 정사각 행렬로 대각선이 1이고 나머지가 0인 **단위행렬** $\mathbf{I}$는 아무것도 바꾸지 않습니다. $\mathbf{I}\mathbf{x} = \mathbf{x}$입니다(Deisenroth et al., 2020, Sec. 2.2).
 
 ### 행렬로 나타낸 데이터
 
@@ -281,6 +282,10 @@ $$
 
 아래 내용을 `vectors.py`로 저장합니다. 벡터는 리스트이고, 행렬은 행을 담은 리스트입니다.
 
+수식은 1부터 세고 Python은 0부터 세므로, 원소 $A_{ij}$는 `A[i - 1][j - 1]`입니다. 예를 들어 $A_{32} = 6$은 `A[2][1]`입니다.
+
+`zip(u, v)`는 반복문에 두 리스트의 항목을 하나씩 짝지어 넘겨줍니다. `range(n)`은 0부터 `n - 1`까지의 수입니다. `math.sqrt`, `math.acos`, `math.degrees`는 각각 제곱근을 구하고, 코사인에서 각을 구하고, 라디안을 도(degree)로 바꿉니다.
+
 ```python
 import math
 
@@ -300,29 +305,38 @@ def norm(u):
     return math.sqrt(dot(u, u))
 
 
-def column(matrix, k):
-    return [row[k] for row in matrix]  # 행마다 항목 하나씩
+def column(matrix, k):  # k는 0부터 셉니다
+    entries = []
+    for row in matrix:
+        entries.append(row[k])
+    return entries
 
 
 def matvec(matrix, x):
-    return [dot(row, x) for row in matrix]
+    result = []
+    for row in matrix:
+        result.append(dot(row, x))
+    return result
 
 
 def matmul(left, right):
     result = []
     for row in left:
         new_row = []
-        for k in range(len(right[0])):
+        for k in range(len(right[0])):  # k = 0, 1, ... 열마다 하나씩
             new_row.append(dot(row, column(right, k)))
         result.append(new_row)
     return result
 
 
-difference = [a[0] - b[0], a[1] - b[1]]
+difference = []
+for a_j, b_j in zip(a, b):
+    difference.append(a_j - b_j)
 cosine = dot(a, b) / (norm(a) * norm(b))
 print("dot", dot(a, b))
 print("norms", norm(a), norm(b))
 print("cosine", round(cosine, 4))
+# math.acos는 라디안을 돌려줍니다
 print("angle in degrees", round(math.degrees(math.acos(cosine)), 2))
 print("distance", round(norm(difference), 4))
 
@@ -390,7 +404,7 @@ $$
 \end{bmatrix}
 $$
 
-5. ★★ 특성이 두 개인 예시 세 개가 $(1, 2)^\top$, $(0, 1)^\top$, $(3, 0)^\top$입니다. $\mathbf{X}$를 쓰고 $\mathbf{w} = (2, -1)^\top$에 대해 $\mathbf{X}\mathbf{w}$를 계산하십시오.
+5. ★★ 특성이 두 개인 예시 세 개가 $(1, 2)^\top$, $(0, 1)^\top$, $(3, 0)^\top$입니다. $\mathbf{X}$를 쓰고 $\mathbf{w} = (2, -1)^\top$에 대해 $\mathbf{X}\mathbf{w}$를 계산하십시오. 원소 $X_{31}$은 무엇이며, `X`가 행을 담은 리스트라면 Python에서 어떻게 씁니까?
 6. ★★★ 점을 먼저 가로축에 대해 뒤집은 다음 반시계 방향으로 90도 돌리는 행렬을 구하십시오. 이 행렬은 $(3, 4)^\top$을 어디로 보냅니까? `vectors.py`를 고쳐서 답을 확인하십시오.
 
 ## 풀이
@@ -426,7 +440,7 @@ $\mathbf{P}\mathbf{Q}$의 행은 $(2, 1)$과 $(1, 1)$입니다. $\mathbf{Q}\math
 <details markdown="1">
 <summary>풀이 5</summary>
 
-$\mathbf{X}$의 모양은 $(3, 2)$이고 한 행에 예시 하나씩 $(1, 2)$, $(0, 1)$, $(3, 0)$이 들어갑니다. $\mathbf{X}\mathbf{w}$의 각 성분은 한 행과 $\mathbf{w}$의 내적이므로 $\mathbf{X}\mathbf{w} = (0, -1, 6)^\top$입니다.
+$\mathbf{X}$의 모양은 $(3, 2)$이고 한 행에 예시 하나씩 $(1, 2)$, $(0, 1)$, $(3, 0)$이 들어갑니다. $\mathbf{X}\mathbf{w}$의 각 성분은 한 행과 $\mathbf{w}$의 내적이므로 $\mathbf{X}\mathbf{w} = (0, -1, 6)^\top$입니다. 원소 $X_{31}$은 3행 1열의 3이며, Python에서는 `X[2][0]`입니다.
 
 </details>
 
@@ -452,7 +466,7 @@ print(matvec(matmul(turn, mirror), a))
 ## 참고 문헌
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
-  - Supports: 행렬, 행렬의 덧셈과 곱셈, 단위행렬과 전치(Sec. 2.2, Definition 2.1, Eq. 2.13), 일반적인 벡터 공간(Sec. 2.4), 선형 사상과 그 행렬(Sec. 2.7), 노름(Sec. 3.1), 내적(Sec. 3.2), 각과 직교(Sec. 3.4), 회전(Sec. 3.9). 무료 PDF, 2024-01-15 초안.
+  - Supports: 행렬, 행렬의 덧셈과 곱셈, 단위행렬과 전치(Sec. 2.2, Definition 2.1, Eq. 2.13), 일반적인 벡터 공간(Sec. 2.4), 선형 사상과 그 행렬(Sec. 2.7), 노름(Sec. 3.1), 내적(Sec. 3.2), 거리(Sec. 3.3), 각과 직교(Sec. 3.4), 회전(Sec. 3.9). 무료 PDF, 2024-01-15 초안.
 
 ## 관련 장
 
