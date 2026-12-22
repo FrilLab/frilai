@@ -42,6 +42,7 @@
 - [02-05 NumPy 배열](02-programming/05-numpy-arrays.md): NumPy를 설치하고 배열의 모양, 축약, 브로드캐스팅, 벡터화를 다룹니다.
 - [02-06 디버깅과 테스트](02-programming/06-debugging-and-testing.md): 트레이스백을 읽고 디버거를 사용하며 `unittest`로 테스트를 작성합니다.
 - [02-07 파일과 문자 인코딩](02-programming/07-files-and-text-encoding.md): 텍스트, CSV, JSON, 이진 파일을 저장하고 불러오며 한글을 정규화합니다.
+- [02-08 성능 기초](02-programming/08-performance-basics.md): 실행 시간과 최대 메모리를 재고, 병목을 찾으며, 반복문, 벡터화, 메모리 사이의 균형을 다룹니다.
 
 ### 03부: AI를 위한 수학
 

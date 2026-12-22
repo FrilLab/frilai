@@ -481,6 +481,6 @@ None
 
 - [02-02 Python data structures](02-python-data-structures.md)
 - [02-05 NumPy arrays](05-numpy-arrays.md)
-- 02-08 Performance basics
+- [02-08 Performance basics](08-performance-basics.md)
 
 [← 02-03 Modules and environments](03-modules-and-environments.md) · [Part 02](README.md) · [02-05 NumPy arrays →](05-numpy-arrays.md)

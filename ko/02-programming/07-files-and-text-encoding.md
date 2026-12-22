@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/02-programming/07-files-and-text-encoding.md)
 
-[← 02-06 디버깅과 테스트](06-debugging-and-testing.md) · [02부](README.md) · 02-08 성능 기초 →
+[← 02-06 디버깅과 테스트](06-debugging-and-testing.md) · [02부](README.md) · [02-08 성능 기초 →](08-performance-basics.md)
 
 ## 학습 목표
 
@@ -738,4 +738,4 @@ True
 - 01-02 수의 표현
 - 08-02 토큰화
 
-[← 02-06 디버깅과 테스트](06-debugging-and-testing.md) · [02부](README.md) · 02-08 성능 기초 →
+[← 02-06 디버깅과 테스트](06-debugging-and-testing.md) · [02부](README.md) · [02-08 성능 기초 →](08-performance-basics.md)

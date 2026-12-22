@@ -401,6 +401,6 @@ True
 - [02-02 파이썬 자료 구조](02-python-data-structures.md)
 - [02-04 알고리즘과 복잡도](04-algorithms-and-complexity.md)
 - [02-05 NumPy 배열](05-numpy-arrays.md)
-- 02-06 디버깅과 테스트
+- [02-06 디버깅과 테스트](06-debugging-and-testing.md)
 
 [← 02-02 파이썬 자료 구조](02-python-data-structures.md) · [02부](README.md) · [02-04 알고리즘과 복잡도 →](04-algorithms-and-complexity.md)

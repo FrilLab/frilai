@@ -42,6 +42,7 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [02-05 NumPy arrays](02-programming/05-numpy-arrays.md): Install NumPy and work with array shapes, reductions, broadcasting and vectorization.
 - [02-06 Debugging and testing](02-programming/06-debugging-and-testing.md): Read tracebacks, use the debugger and write tests with `unittest`.
 - [02-07 Files and text encoding](02-programming/07-files-and-text-encoding.md): Save and load text, CSV, JSON and binary files, and normalize Hangul.
+- [02-08 Performance basics](02-programming/08-performance-basics.md): Measure running time and peak memory, find bottlenecks, and trade off loops, vectorization and memory.
 
 ### Part 03: Mathematics for AI
 

@@ -15,4 +15,4 @@ This part teaches the Python you need for the rest of the book, starting from ru
 | 02-05 | [NumPy arrays](05-numpy-arrays.md) |
 | 02-06 | [Debugging and testing](06-debugging-and-testing.md) |
 | 02-07 | [Files and text encoding](07-files-and-text-encoding.md) |
-| 02-08 | Performance basics |
+| 02-08 | [Performance basics](08-performance-basics.md) |

@@ -481,6 +481,6 @@ None
 
 - [02-02 파이썬 자료 구조](02-python-data-structures.md)
 - [02-05 NumPy 배열](05-numpy-arrays.md)
-- 02-08 성능 기초
+- [02-08 성능 기초](08-performance-basics.md)
 
 [← 02-03 모듈과 실행 환경](03-modules-and-environments.md) · [02부](README.md) · [02-05 NumPy 배열 →](05-numpy-arrays.md)
