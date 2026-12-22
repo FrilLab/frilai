@@ -66,7 +66,7 @@ A **thread** is one sequence of instructions inside a process (see [01-01](01-ho
 > **Definition: accelerator**
 > Hardware that is specialized to do some kinds of work faster or with less energy than a general-purpose CPU (Matthews et al., 2020).
 
-Chips designed for neural network arithmetic are often called **neural processing units (NPUs)**. Google's Tensor Processing Unit (TPU) is a published example of such a chip: it is built around a large unit that multiplies matrices of 8-bit numbers (Jouppi et al., 2017). NPUs in phones and laptops differ from each other in what they can run.
+Chips designed for neural network arithmetic are often called **neural processing units (NPUs)**. Google's Tensor Processing Unit (TPU) is a published example of such a chip: it is built around a large unit that multiplies matrices of 8-bit numbers (Jouppi et al., 2017).
 
 | Approach | Idea | Good at |
 |---|---|---|
