@@ -2,7 +2,7 @@
 
 [한국어](../../ko/03-mathematics/05-derivatives-and-gradients.md) · **English**
 
-[← 03-04 Tensors](04-tensors.md) · [Part 03](README.md) · 03-06 Multivariable calculus →
+[← 03-04 Tensors](04-tensors.md) · [Part 03](README.md) · [03-06 Multivariable calculus →](06-multivariable-calculus.md)
 
 ## Learning objectives
 
@@ -444,8 +444,8 @@ The slope is 1 from the right and −1 from the left. They differ, so no single 
 - [00-03 A first learning algorithm](../00-orientation/03-first-learning-algorithm.md)
 - [03-01 Notation and functions](01-notation-and-functions.md)
 - [03-03 Matrix decompositions](03-matrix-decompositions.md)
-- 03-06 Multivariable calculus
+- [03-06 Multivariable calculus](06-multivariable-calculus.md)
 - 03-10 Numerical stability
 - 03-11 Optimization
 
-[← 03-04 Tensors](04-tensors.md) · [Part 03](README.md) · 03-06 Multivariable calculus →
+[← 03-04 Tensors](04-tensors.md) · [Part 03](README.md) · [03-06 Multivariable calculus →](06-multivariable-calculus.md)

@@ -108,6 +108,27 @@ No terms yet.
 | derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
 | partial-derivative | partial derivative | 편도함수 | | 편미분 (partial differentiation) | 03-05 | |
 | chain-rule | chain rule | 연쇄 법칙 | | | 03-05 | |
+| jacobian | Jacobian | 야코비 행렬 | | 자코비안 | 03-06 | Matrix of first partial derivatives. |
+| hessian | Hessian | 헤세 행렬 | | 헤시안 | 03-06 | Matrix of second partial derivatives. |
+| taylor-approximation | Taylor approximation | 테일러 근사 | | | 03-06 | |
+| random-variable | random variable | 확률 변수 | | 랜덤 변수 | 03-07 | |
+| probability-distribution | probability distribution | 확률 분포 | | | 03-07 | |
+| conditional-probability | conditional probability | 조건부 확률 | | | 03-07 | |
+| independence | independence | 독립 | | | 03-07 | Of events or random variables. Not linear independence (선형 독립, 03-03). |
+| bayes-rule | Bayes' rule | 베이즈 정리 | | 베이즈 규칙 | 03-07 | Also "Bayes' theorem". |
+| base-rate | base rate | 기저율 | | 기본 비율 | 03-07 | |
+| expected-value | expected value | 기댓값 | | 기대치 | 03-07 | |
+| variance | variance | 분산 | | | 03-07 | |
+| population | population | 모집단 | | | 03-08 | |
+| statistical-sample | sample | 표본 | | 샘플 | 03-08 | The observed part of a population. One item is an example (예시). |
+| estimator | estimator | 추정량 | | | 03-08 | The value for one sample is the estimate (추정값). |
+| standard-error | standard error | 표준 오차 | | | 03-08 | |
+| likelihood | likelihood | 가능도 | | 우도 | 03-08 | |
+| maximum-likelihood-estimation | maximum likelihood estimation | 최대 가능도 추정 | MLE (maximum likelihood estimation) | 최대우도추정 | 03-08 | |
+| confidence-interval | confidence interval | 신뢰 구간 | | | 03-08 | |
+| null-hypothesis | null hypothesis | 귀무가설 | | 영가설 | 03-08 | |
+| p-value | p-value | p값 | | 유의 확률 | 03-08 | |
+| bootstrap | bootstrap | 부트스트랩 | | | 03-08 | |
 
 ### Part 04: Data and Datasets
 

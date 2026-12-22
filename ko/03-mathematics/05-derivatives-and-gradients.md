@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/03-mathematics/05-derivatives-and-gradients.md)
 
-[← 03-04 텐서](04-tensors.md) · [03부](README.md) · 03-06 다변수 미적분 →
+[← 03-04 텐서](04-tensors.md) · [03부](README.md) · [03-06 다변수 미적분 →](06-multivariable-calculus.md)
 
 ## 학습 목표
 
@@ -444,8 +444,8 @@ print(central(abs, 0.0, 0.001))
 - [00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md)
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 - [03-03 행렬 분해](03-matrix-decompositions.md)
-- 03-06 다변수 미적분
+- [03-06 다변수 미적분](06-multivariable-calculus.md)
 - 03-10 수치 안정성
 - 03-11 최적화
 
-[← 03-04 텐서](04-tensors.md) · [03부](README.md) · 03-06 다변수 미적분 →
+[← 03-04 텐서](04-tensors.md) · [03부](README.md) · [03-06 다변수 미적분 →](06-multivariable-calculus.md)
