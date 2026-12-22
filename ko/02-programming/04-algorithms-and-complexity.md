@@ -22,7 +22,9 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T0(Python 표준 라이브러리만 사용) | Python 3.12–3.14를 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
+| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
+
+## 시작하기 전에
 
 `mkdir frilai-02-04`와 `cd frilai-02-04`를 차례로 입력해 폴더를 만들고, 각 파일을 `python3 <파일 이름>`(Windows에서는 `py <파일 이름>`)으로 실행하십시오.
 
@@ -83,7 +85,8 @@ print(factorial(5))
 **예상 출력**
 
 ```text
-@@
+1
+120
 ```
 
 `factorial(5)`는 `factorial(4)`를 기다리고, 그것은 다시 `factorial(3)`을 기다립니다. 기다리는 호출은 저마다 메모리를 쓰며, 너무 많이 쌓이면 Python이 멈춥니다. 이 한도는 인터프리터가 비정상 종료하지 않도록 지켜 줍니다(Python Software Foundation, n.d.-b). 기저 조건이 없는 함수는 이 한도에 부딪힙니다.
@@ -183,7 +186,7 @@ def binary_search(items, target):  # items는 정렬되어 있어야 합니다
 
 print(binary_search([2, 5, 8, 12, 16, 23, 38, 56], 23))
 
-for n in [10, 1000, 1_000_000]:
+for n in [10, 1000, 1_000_000]:  # _는 긴 수를 읽기 좋게 할 뿐입니다
     items = range(n)  # 0부터 n - 1까지의 수, 이미 정렬됨
     worst = n - 1  # 마지막 항목
     print(n, linear_search(items, worst)[1], binary_search(items, worst)[1])
@@ -192,7 +195,10 @@ for n in [10, 1000, 1_000_000]:
 **예상 출력**
 
 ```text
-@@
+(5, 2)
+10 10 4
+1000 1000 10
+1000000 1000000 20
 ```
 
 n을 1000배 하면 선형 탐색의 횟수는 1000배가 되지만, 이진 탐색의 횟수는 10 정도만 늘어납니다.
@@ -243,7 +249,10 @@ for n in [8, 64, 1024]:
 **예상 출력**
 
 ```text
-@@
+[1, 2, 5, 9] [1, 2, 5, 9]
+8 28 17
+64 2016 318
+1024 523776 8161
 ```
 
 선택 정렬은 항상 n(n − 1)/2번 비교하므로 $O(n^2)$입니다. 병합 정렬은 $O(n \log n)$입니다(Morin, n.d.). 항목 비교만으로 정렬하는 방법은 최악의 경우 이보다 낮은 차수가 될 수 없습니다(Morin, n.d.).
@@ -255,40 +264,36 @@ for n in [8, 64, 1024]:
 피보나치 수는 0, 1로 시작하고, 그다음 수는 바로 앞 두 수의 합입니다. 아래 내용을 `fibonacci.py`로 저장합니다.
 
 ```python
-calls = 0
-
-
-def fib_slow(n):
-    global calls  # 바깥에서 정의한 변수를 바꿉니다
-    calls += 1
+def fib_slow(n):  # (값, 호출 횟수)를 반환합니다
     if n < 2:
-        return n
-    return fib_slow(n - 1) + fib_slow(n - 2)
+        return n, 1
+    first, first_calls = fib_slow(n - 1)
+    second, second_calls = fib_slow(n - 2)
+    return first + second, first_calls + second_calls + 1
 
 
 def fib_memo(n, seen):
-    global calls
-    calls += 1
     if n < 2:
-        return n
-    if n not in seen:
-        seen[n] = fib_memo(n - 1, seen) + fib_memo(n - 2, seen)
-    return seen[n]
+        return n, 1
+    if n in seen:  # 이미 아는 답
+        return seen[n], 1
+    first, first_calls = fib_memo(n - 1, seen)
+    second, second_calls = fib_memo(n - 2, seen)
+    seen[n] = first + second  # 답을 기억합니다
+    return seen[n], first_calls + second_calls + 1
 
 
 for n in [10, 20]:
-    calls = 0
-    value = fib_slow(n)
-    slow_calls = calls
-    calls = 0
-    fib_memo(n, {})
-    print(n, value, slow_calls, calls)
+    value, slow_calls = fib_slow(n)
+    memo_calls = fib_memo(n, {})[1]
+    print(n, value, slow_calls, memo_calls)
 ```
 
 **예상 출력**
 
 ```text
-@@
+10 55 177 19
+20 6765 21891 39
 ```
 
 첫 번째 함수는 같은 작은 문제를 몇 번이고 다시 풉니다. 답을 딕셔너리에 기억해 두는 **메모이제이션(memoization)** 을 쓰면 수천 번의 호출이 수십 번으로 줄어듭니다.
@@ -306,6 +311,7 @@ def toy_hash(word):
 
 
 def build_table(words, size):
+    # 버킷마다 빈 리스트 하나. _는 쓰지 않는 값에 붙이는 이름입니다
     buckets = [[] for _ in range(size)]
     for word in words:
         buckets[toy_hash(word) % size].append(word)
@@ -324,6 +330,7 @@ def lookup(buckets, word):
 words = [f"word{i}" for i in range(1000)]
 for size in [1, 10, 2000]:
     table = build_table(words, size)
+    # sum은 모든 수를 더합니다
     total = sum(lookup(table, word)[1] for word in words)
     print(size, total / len(words))
 ```
@@ -331,7 +338,9 @@ for size in [1, 10, 2000]:
 **예상 출력**
 
 ```text
-@@
+1 500.5
+10 50.5
+2000 1.287
 ```
 
 마지막 열은 저장된 단어를 찾는 데 필요한 평균 비교 횟수입니다. 버킷이 하나면 테이블은 리스트와 같습니다. 버킷이 단어보다 많으면 비교 한 번에 가깝게 찾습니다.
@@ -399,7 +408,7 @@ def has_duplicate_set(items):
         steps += 1
         if item in seen:
             return True, steps
-        seen.add(item)
+        seen.add(item)  # add는 집합에 항목을 넣습니다
     return False, steps
 
 
@@ -411,7 +420,8 @@ print(has_duplicate_set(data))
 **예상 출력**
 
 ```text
-@@
+(False, 499500)
+(False, 1000)
 ```
 
 쌍을 비교하는 방법은 $O(n^2)$이고, 집합을 쓰는 방법은 평균적으로 $O(n)$이며 집합을 위한 메모리를 더 씁니다.
@@ -448,7 +458,8 @@ print(search(items, 7, 0, len(items) - 1))
 **예상 출력**
 
 ```text
-@@
+5
+None
 ```
 
 </details>

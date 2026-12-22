@@ -22,9 +22,11 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T0(Python 표준 라이브러리만 사용) | Python 3.12–3.14를 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
+| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
 
-[00-02](../00-orientation/02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python 3.14.11을 사용합니다. `mkdir frilai-02-03`과 `cd frilai-02-03`을 차례로 입력해 폴더를 만들고, 각 파일을 그 안에 저장하십시오.
+## 시작하기 전에
+
+[00-02](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python을 사용합니다. `mkdir frilai-02-03`과 `cd frilai-02-03`을 차례로 입력해 폴더를 만들고, 각 파일을 그 안에 저장하십시오.
 
 ## 동기와 직관
 
@@ -72,7 +74,10 @@ print(first.randint(1, 100) == second.randint(1, 100))
 **예상 출력**
 
 ```text
-@@
+4.0
+2 3
+5
+True
 ```
 
 마지막 줄은 머신러닝에서 필요하게 될 습관을 보여 줍니다. 같은 **시드(seed)** 를 준 난수 생성기 두 개는 같은 Python 버전에서 같은 수를 만듭니다.
@@ -99,7 +104,7 @@ if __name__ == "__main__":
 **예상 출력**
 
 ```text
-@@
+9
 ```
 
 이제 아래 내용을 **같은 폴더**에 `use_geometry.py`로 저장합니다.
@@ -116,7 +121,9 @@ print(__name__)
 **예상 출력**
 
 ```text
-@@
+10
+geometry
+__main__
 ```
 
 `python3 geometry.py`를 실행하면 수가 출력되지만, 가져오기(import)만 할 때는 아무것도 출력되지 않습니다. Python은 직접 실행한 파일에서는 `__name__` 변수를 `"__main__"`으로, 가져온 파일에서는 그 모듈의 이름으로 정합니다(Python Software Foundation, n.d.-a; n.d.-b). 그래서 이 `if`를 쓰면 시험 코드나 시작 코드가 가져오기만 할 때는 실행되지 않습니다.
@@ -175,7 +182,7 @@ numpy==2.5.5
 | 운영 체제 | 명령 |
 |---|---|
 | macOS와 Linux | `python3 -m venv .venv` |
-| Windows(PowerShell) | `py -3.14 -m venv .venv` |
+| Windows(PowerShell) | `py -m venv .venv` |
 
 `-m venv`는 Python에게 `venv` 모듈을 실행하라고 하는 것입니다. Debian과 Ubuntu에서는 먼저 `sudo apt install python3-venv`가 필요할 수 있습니다.
 
@@ -191,7 +198,7 @@ numpy==2.5.5
 
 PowerShell이 스크립트 실행을 거부하면, `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`로 현재 사용자에게 로컬 스크립트를 허용할 수 있습니다(Python Software Foundation, n.d.-d). 이것은 보안 설정을 바꾸는 일입니다. 바꾸고 싶지 않다면 활성화를 건너뛰고, 이 책에서 `python`이라고 쓴 곳에 `.venv\Scripts\python.exe`를 입력하면 됩니다.
 
-**3. 지금 어디인지 확인하기.** 아래 내용을 `check_env.py`로 저장하고 `python check_env.py`를 실행하십시오.
+**3. 지금 어디인지 확인하기.** 아래 내용을 `check_env.py`로 저장하고 환경을 활성화한 상태에서 `python check_env.py`를 실행하십시오.
 
 <!-- ci: skip: the result depends on whether a virtual environment is active -->
 ```python
@@ -200,10 +207,10 @@ import sys
 print(sys.prefix != sys.base_prefix)  # 가상 환경 안이면 True
 ```
 
-**예상 출력** (환경을 활성화한 상태)
+**예상 출력**
 
 ```text
-@@
+True
 ```
 
 `sys.prefix`는 Python이 지금 사용하는 폴더이고, `sys.base_prefix`는 바탕이 된 설치 위치입니다. 가상 환경 안에서만 둘이 다릅니다(Python Software Foundation, n.d.-f).
@@ -242,7 +249,10 @@ for line in pins:
 **예상 출력**
 
 ```text
-@@
+True
+False
+alpha 1.4.0 1.4.0 ok
+beta 2.0.1 2.1.0 different
 ```
 
 > **단순화 (Simplification):** 실제 버전 번호에는 `2.0.0rc1`처럼 글자가 들어갈 수 있고, `3.0`과 `3.0.0`은 같은 배포판입니다. 이 프로그램은 둘 다 처리하지 못합니다. pip은 전체 규칙을 적용합니다.
@@ -259,7 +269,8 @@ print(PureWindowsPath("data") / "train" / "words.txt")  # Windows
 **예상 출력**
 
 ```text
-@@
+data/train/words.txt
+data\train\words.txt
 ```
 
 직접 만드는 프로그램에서는 실행하는 컴퓨터의 방식을 골라 주는 `Path`를 사용하십시오. 여기서는 어느 컴퓨터에서나 두 방식을 모두 보여 주려고 `Pure`가 붙은 두 클래스를 썼습니다.
@@ -322,7 +333,7 @@ if __name__ == "__main__":
 **예상 출력**
 
 ```text
-@@
+212.0
 ```
 
 </details>
@@ -354,7 +365,8 @@ print(version_tuple("3.10") > version_tuple("3.9"))
 **예상 출력**
 
 ```text
-@@
+True
+True
 ```
 
 </details>

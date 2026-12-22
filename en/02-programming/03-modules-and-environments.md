@@ -22,9 +22,11 @@ After this chapter you will be able to:
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.12 to 3.14; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
 
-Use the Python 3.14.11 setup from the on-ramp in [00-02](../00-orientation/02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder with `mkdir frilai-02-03` and then `cd frilai-02-03`, and save each file there.
+## Before you start
+
+Use the Python setup from [00-02](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). Make a folder with `mkdir frilai-02-03` and then `cd frilai-02-03`, and save each file there.
 
 ## Motivation and intuition
 
@@ -72,7 +74,10 @@ print(first.randint(1, 100) == second.randint(1, 100))
 **Expected output**
 
 ```text
-@@
+4.0
+2 3
+5
+True
 ```
 
 The last line shows a habit you will need in machine learning: two random number generators given the same **seed** produce the same numbers in the same Python version.
@@ -99,7 +104,7 @@ if __name__ == "__main__":
 **Expected output**
 
 ```text
-@@
+9
 ```
 
 Now save this as `use_geometry.py` **in the same folder**.
@@ -116,7 +121,9 @@ print(__name__)
 **Expected output**
 
 ```text
-@@
+10
+geometry
+__main__
 ```
 
 Running `python3 geometry.py` prints a number, but importing it prints nothing. Python sets the variable `__name__` to `"__main__"` in the file you run, and to the module's own name in a file that is imported (Python Software Foundation, n.d.-a; n.d.-b). The `if` therefore keeps test or start-up code from running on import.
@@ -175,7 +182,7 @@ Create an environment in your chapter folder. The name `.venv` is the usual choi
 | System | Command |
 |---|---|
 | macOS and Linux | `python3 -m venv .venv` |
-| Windows (PowerShell) | `py -3.14 -m venv .venv` |
+| Windows (PowerShell) | `py -m venv .venv` |
 
 `-m venv` asks Python to run its `venv` module. On Debian and Ubuntu you may first need `sudo apt install python3-venv`.
 
@@ -191,7 +198,7 @@ The prompt usually starts with `(.venv)` afterwards. Inside an active environmen
 
 If PowerShell refuses to run the script, you can allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (Python Software Foundation, n.d.-d). That changes a security setting; instead, you may skip activation and type `.venv\Scripts\python.exe` wherever this book says `python`.
 
-**3. Check where you are.** Save this as `check_env.py` and run `python check_env.py`.
+**3. Check where you are.** Save this as `check_env.py` and run `python check_env.py` with the environment active.
 
 <!-- ci: skip: the result depends on whether a virtual environment is active -->
 ```python
@@ -200,10 +207,10 @@ import sys
 print(sys.prefix != sys.base_prefix)  # True inside a virtual environment
 ```
 
-**Expected output** (with the environment active)
+**Expected output**
 
 ```text
-@@
+True
 ```
 
 `sys.prefix` is the folder Python is using now, and `sys.base_prefix` is the installation it was built from. They differ only inside a virtual environment (Python Software Foundation, n.d.-f).
@@ -242,7 +249,10 @@ for line in pins:
 **Expected output**
 
 ```text
-@@
+True
+False
+alpha 1.4.0 1.4.0 ok
+beta 2.0.1 2.1.0 different
 ```
 
 > **Simplification:** Real version numbers may contain letters, such as `2.0.0rc1`, and `3.0` and `3.0.0` mean the same release. This program handles neither. pip applies the full rules.
@@ -259,7 +269,8 @@ print(PureWindowsPath("data") / "train" / "words.txt")  # Windows
 **Expected output**
 
 ```text
-@@
+data/train/words.txt
+data\train\words.txt
 ```
 
 In your own programs use `Path`, which picks the style of the computer it runs on. The two `Pure` classes are used here so that both styles can be shown anywhere.
@@ -322,7 +333,7 @@ if __name__ == "__main__":
 **Expected output**
 
 ```text
-@@
+212.0
 ```
 
 </details>
@@ -354,7 +365,8 @@ print(version_tuple("3.10") > version_tuple("3.9"))
 **Expected output**
 
 ```text
-@@
+True
+True
 ```
 
 </details>

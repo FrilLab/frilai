@@ -22,7 +22,9 @@ After this chapter you will be able to:
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.12 to 3.14; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 40 minutes of reading plus exercises (an estimate) | None beyond the Python interpreter |
+
+## Before you start
 
 Make a folder with `mkdir frilai-02-04` and then `cd frilai-02-04`, and run each file with `python3 <file name>` (on Windows, `py <file name>`).
 
@@ -83,7 +85,8 @@ print(factorial(5))
 **Expected output**
 
 ```text
-@@
+1
+120
 ```
 
 `factorial(5)` waits for `factorial(4)`, which waits for `factorial(3)`, and so on. Each waiting call uses memory, and Python stops when too many pile up. The limit protects the interpreter from crashing (Python Software Foundation, n.d.-b). A function with no base case runs into it:
@@ -183,7 +186,7 @@ def binary_search(items, target):  # items must be sorted
 
 print(binary_search([2, 5, 8, 12, 16, 23, 38, 56], 23))
 
-for n in [10, 1000, 1_000_000]:
+for n in [10, 1000, 1_000_000]:  # _ only makes a long number easier to read
     items = range(n)  # the numbers 0 to n - 1, already sorted
     worst = n - 1  # the last item
     print(n, linear_search(items, worst)[1], binary_search(items, worst)[1])
@@ -192,7 +195,10 @@ for n in [10, 1000, 1_000_000]:
 **Expected output**
 
 ```text
-@@
+(5, 2)
+10 10 4
+1000 1000 10
+1000000 1000000 20
 ```
 
 Multiplying n by 1000 multiplies the linear count by 1000, and adds only about 10 to the binary count.
@@ -243,7 +249,10 @@ for n in [8, 64, 1024]:
 **Expected output**
 
 ```text
-@@
+[1, 2, 5, 9] [1, 2, 5, 9]
+8 28 17
+64 2016 318
+1024 523776 8161
 ```
 
 Selection sort always makes n(n − 1)/2 comparisons, which is $O(n^2)$. Merge sort is $O(n \log n)$ (Morin, n.d.). No method that sorts only by comparing items can do better than that order in the worst case (Morin, n.d.).
@@ -255,40 +264,36 @@ In real programs use `sorted` or `list.sort`. They are **stable**: items with eq
 The Fibonacci numbers start 0, 1, and each later one is the sum of the two before it. Save this as `fibonacci.py`.
 
 ```python
-calls = 0
-
-
-def fib_slow(n):
-    global calls  # change the variable defined outside
-    calls += 1
+def fib_slow(n):  # returns (value, number of calls)
     if n < 2:
-        return n
-    return fib_slow(n - 1) + fib_slow(n - 2)
+        return n, 1
+    first, first_calls = fib_slow(n - 1)
+    second, second_calls = fib_slow(n - 2)
+    return first + second, first_calls + second_calls + 1
 
 
 def fib_memo(n, seen):
-    global calls
-    calls += 1
     if n < 2:
-        return n
-    if n not in seen:
-        seen[n] = fib_memo(n - 1, seen) + fib_memo(n - 2, seen)
-    return seen[n]
+        return n, 1
+    if n in seen:  # answers already known
+        return seen[n], 1
+    first, first_calls = fib_memo(n - 1, seen)
+    second, second_calls = fib_memo(n - 2, seen)
+    seen[n] = first + second  # remember the answer
+    return seen[n], first_calls + second_calls + 1
 
 
 for n in [10, 20]:
-    calls = 0
-    value = fib_slow(n)
-    slow_calls = calls
-    calls = 0
-    fib_memo(n, {})
-    print(n, value, slow_calls, calls)
+    value, slow_calls = fib_slow(n)
+    memo_calls = fib_memo(n, {})[1]
+    print(n, value, slow_calls, memo_calls)
 ```
 
 **Expected output**
 
 ```text
-@@
+10 55 177 19
+20 6765 21891 39
 ```
 
 The first function solves the same small problems over and over. Remembering each answer in a dictionary, called **memoization**, turns thousands of calls into a few dozen.
@@ -306,6 +311,7 @@ def toy_hash(word):
 
 
 def build_table(words, size):
+    # one empty list per bucket; _ is a name for a value we do not use
     buckets = [[] for _ in range(size)]
     for word in words:
         buckets[toy_hash(word) % size].append(word)
@@ -324,6 +330,7 @@ def lookup(buckets, word):
 words = [f"word{i}" for i in range(1000)]
 for size in [1, 10, 2000]:
     table = build_table(words, size)
+    # sum adds up all the numbers
     total = sum(lookup(table, word)[1] for word in words)
     print(size, total / len(words))
 ```
@@ -331,7 +338,9 @@ for size in [1, 10, 2000]:
 **Expected output**
 
 ```text
-@@
+1 500.5
+10 50.5
+2000 1.287
 ```
 
 The last column is the average number of comparisons to find a stored word. With one bucket the table is just a list. With more buckets than words, a lookup needs close to one comparison.
@@ -399,7 +408,7 @@ def has_duplicate_set(items):
         steps += 1
         if item in seen:
             return True, steps
-        seen.add(item)
+        seen.add(item)  # add puts an item into a set
     return False, steps
 
 
@@ -411,7 +420,8 @@ print(has_duplicate_set(data))
 **Expected output**
 
 ```text
-@@
+(False, 499500)
+(False, 1000)
 ```
 
 The pair version is $O(n^2)$; the set version is $O(n)$ on average, and uses extra memory for the set.
@@ -448,7 +458,8 @@ print(search(items, 7, 0, len(items) - 1))
 **Expected output**
 
 ```text
-@@
+5
+None
 ```
 
 </details>
