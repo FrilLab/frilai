@@ -2,7 +2,7 @@
 
 [한국어](../../ko/02-programming/08-performance-basics.md) · **English**
 
-[← 02-07 Files and text encoding](07-files-and-text-encoding.md) · [Part 02](README.md) · 03-01 Notation and functions →
+[← 02-07 Files and text encoding](07-files-and-text-encoding.md) · [Part 02](README.md) · [03-01 Notation and functions →](../03-mathematics/01-notation-and-functions.md)
 
 ## Learning objectives
 
@@ -215,7 +215,7 @@ is_new 20000
 is_new
 ```
 
-The last line is the function with the largest `tottime`. It is the short one-line function: `not in` on a list compares items one after another, and it is asked to do so 20,000 times.
+The last line is the function with the largest `tottime`. In `max`, `key=lambda name: ...` gives the value to compare for each name, so `max` returns the name with the largest `tottime`. It is the short one-line function: `not in` on a list compares items one after another, and it is asked to do so 20,000 times.
 
 To see a full table, add this line at the end of `profile_demo.py` and run it again. It sorts the functions by `tottime` and prints the first five.
 
@@ -417,16 +417,16 @@ by_loops, multiplications = matmul_loops(a_list, b_list)
 by_numpy = a @ b
 print(multiplications)
 print(by_numpy.shape)
-print(np.allclose(by_loops, by_numpy))  # equal up to tiny rounding
+print("same result:", np.allclose(by_loops, by_numpy))  # equal up to tiny rounding
 
 loop_time = min(timeit.repeat(lambda: matmul_loops(a_list, b_list), repeat=3, number=3))
 numpy_time = min(timeit.repeat(lambda: a @ b, repeat=3, number=3))
-print(loop_time > numpy_time)
+print("loops slower:", loop_time > numpy_time)
 
 single = a.astype(np.float32) @ b.astype(np.float32)
 print(single.dtype, single.nbytes, by_numpy.nbytes)
-print(np.allclose(single, by_numpy, rtol=1e-5))
-print(np.array_equal(single, by_numpy))  # exactly equal?
+print("nearly equal:", np.allclose(single, by_numpy, rtol=1e-5))
+print("exactly equal:", np.array_equal(single, by_numpy))  # exactly equal?
 ```
 
 **Expected output**
@@ -434,20 +434,20 @@ print(np.array_equal(single, by_numpy))  # exactly equal?
 ```text
 240000
 (60, 50)
-True
-True
+same result: True
+loops slower: True
 float32 12000 24000
-True
-False
+nearly equal: True
+exactly equal: False
 ```
 
-Both versions do the arithmetic of 60 × 50 × 80 = 240,000 multiplications in principle. `a @ b` is faster because the repetition happens in compiled code (Harris et al., 2020), and NumPy uses an optimized linear algebra library for matrix products when it can (NumPy Developers, n.d.-d). How many times faster depends on the computer and the sizes, so measure it yourself.
+Both versions do the arithmetic of 60 × 50 × 80 = 240,000 multiplications in principle. `a @ b` is faster because the repetition happens in compiled code (Harris et al., 2020), and NumPy uses an optimized linear algebra library for matrix products when it can (NumPy Developers, n.d.-d). How many times faster depends on the computer and the sizes, so measure it yourself: add `print(f"{loop_time / numpy_time:.1f}x")` at the end.
 
 The last three lines compare `float32` with `float64`: half the bytes, nearly the same values, but not exactly the same. Compare floating-point results with `np.allclose`, not with `==`.
 
 ### Speed can cost memory
 
-Broadcasting removes loops, but the array in the middle of a calculation can be much larger than the input or the output (NumPy Developers, n.d.-f). This program finds, for each of 2,000 points in space, the index of the nearest other point. The first function compares all pairs at once. The second handles 200 points at a time: still array arithmetic, with a short Python loop around it. Save it as `nearest.py`.
+Broadcasting removes loops, but the array in the middle of a calculation can be much larger than the input or the output (NumPy Developers, n.d.-f). This program finds, for each of 2,000 points in space, the index of the nearest other point. The first function compares all pairs at once. The second handles 200 points at a time: still array arithmetic, with a short Python loop around it. `np.inf` is infinity, larger than every other number, and `argmin(axis=1)` gives the index of the smallest value in each row. Save it as `nearest.py`.
 
 ```python
 import tracemalloc
@@ -527,7 +527,7 @@ The results are identical. The array `difference` shrinks from about 91.55 MB to
 
 1. ★ How many bytes, and how many MB, does an array of shape (10000, 784) take with `float32`? With `float64`?
 2. ★★ A program spends 2 seconds loading, 6 seconds preparing and 2 seconds computing. What is the speedup of the whole program if preparing becomes 3 times faster? What is the limit if only loading becomes faster?
-3. ★★ Rewrite this function without a loop, using NumPy, and check that both give the same value for `a = [1.0, 2.0, 3.0]` and `b = [1.0, 0.0, 5.0]`.
+3. ★★ Rewrite this function without a loop, using NumPy, and check that both give the same value for `a = np.array([1.0, 2.0, 3.0])` and `b = np.array([1.0, 0.0, 5.0])`.
 
    ```text
    def mean_squared_error(a, b):
@@ -605,15 +605,15 @@ numbers = array.tolist()
 print(sum(numbers) == array.sum())
 list_time = min(timeit.repeat(lambda: sum(numbers), repeat=3, number=5))
 numpy_time = min(timeit.repeat(lambda: array.sum(), repeat=3, number=5))
-print(list_time > numpy_time)
 ```
 
 **Expected output**
 
 ```text
 True
-True
 ```
+
+To see how many times faster NumPy is on your computer, print `list_time / numpy_time`.
 
 </details>
 
@@ -655,6 +655,6 @@ All at once, `difference` has 100,000 × 100,000 × 3 items of 8 bytes: 240,000,
 - [02-05 NumPy arrays](05-numpy-arrays.md)
 - [02-06 Debugging and testing](06-debugging-and-testing.md)
 - [01-03 Parallelism and accelerators](../01-computing/03-parallelism-and-accelerators.md)
-- 03-02 Vectors and matrices
+- [03-02 Vectors and matrices](../03-mathematics/02-vectors-and-matrices.md)
 
-[← 02-07 Files and text encoding](07-files-and-text-encoding.md) · [Part 02](README.md) · 03-01 Notation and functions →
+[← 02-07 Files and text encoding](07-files-and-text-encoding.md) · [Part 02](README.md) · [03-01 Notation and functions →](../03-mathematics/01-notation-and-functions.md)

@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/01-computing/03-parallelism-and-accelerators.md)
 
-[← 01-02 수의 표현](02-number-representation.md) · [01부](README.md) · 01-04 메모리와 대역폭 →
+[← 01-02 수의 표현](02-number-representation.md) · [01부](README.md) · [01-04 메모리와 대역폭 →](04-memory-and-bandwidth.md)
 
 ## 학습 목표
 
@@ -332,7 +332,7 @@ $0.02 + 0.015/10 = 0.0215$ 초로 0.015초보다 느립니다. $T_{\text{CPU}} >
 
 - [01-01 컴퓨터의 작동 원리](01-how-computers-work.md)
 - [01-02 수의 표현](02-number-representation.md)
-- 01-04 메모리와 대역폭
+- [01-04 메모리와 대역폭](04-memory-and-bandwidth.md)
 - 12-09 분산 학습 기초
 
-[← 01-02 수의 표현](02-number-representation.md) · [01부](README.md) · 01-04 메모리와 대역폭 →
+[← 01-02 수의 표현](02-number-representation.md) · [01부](README.md) · [01-04 메모리와 대역폭 →](04-memory-and-bandwidth.md)

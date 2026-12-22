@@ -53,7 +53,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | terminal | terminal | 터미널 | | | 00-02 | |
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
-| function | function | 함수 | | | 00-02 | Programming sense. |
+| function | function | 함수 | | | 00-02 | Programming sense (00-02); the mathematical sense is defined in 03-01. |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
 | parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
 | weight | weight | 가중치 | | | 00-03 | |
@@ -97,6 +97,30 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | speedup | speedup | 속도 향상비 | | | 01-03 | |
 | amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+| latency | latency | 지연 시간 | | | 01-04 | |
+| bandwidth | bandwidth | 대역폭 | | | 01-04 | |
+| floating-point-operation | floating-point operation | 부동소수점 연산 | FLOP (floating-point operation) | | 01-04 | |
+| arithmetic-intensity | arithmetic intensity | 연산 강도 | | 산술 강도 | 01-04 | |
+| memory-bound | memory-bound | 메모리 바운드 | | | 01-04 | |
+| compute-bound | compute-bound | 연산 바운드 | | | 01-04 | |
+| roofline-model | roofline model | 루프라인 모델 | | | 01-04 | |
+| shell | shell | 셸 | | 쉘 | 01-05 | |
+| command | command | 명령 | | | 01-05 | |
+| file-system | file system | 파일 시스템 | | | 01-05 | |
+| directory | directory | 디렉터리 | | 디렉토리; 폴더 (folder, also used) | 01-05 | |
+| path | path | 경로 | | | 01-05 | |
+| absolute-path | absolute path | 절대 경로 | | | 01-05 | |
+| relative-path | relative path | 상대 경로 | | | 01-05 | |
+| working-directory | working directory | 작업 디렉터리 | | | 01-05 | |
+| redirection | redirection | 리디렉션 | | | 01-05 | |
+| pipe | pipe | 파이프 | | | 01-05 | |
+| environment-variable | environment variable | 환경 변수 | | | 01-05 | |
+| version-control | version control | 버전 관리 | | | 01-06 | |
+| repository | repository | 저장소 | | 리포지토리 | 01-06 | |
+| commit | commit | 커밋 | | | 01-06 | |
+| working-tree | working tree | 작업 트리 | | | 01-06 | |
+| staging-area | staging area | 스테이징 영역 | | | 01-06 | |
+| branch | branch | 브랜치 | | | 01-06 | |
 
 ### Part 02: Programming Fundamentals
 
@@ -116,7 +140,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | tuple | tuple | 튜플 | |  | 02-02 |  |
 | dictionary | dictionary | 딕셔너리 | | 사전 | 02-02 |  |
 | key | key | 키 | |  | 02-02 | Dictionary sense. |
-| set | set | 집합 | | 세트 | 02-02 |  |
+| set | set | 집합 | | 세트 | 02-02 | Python type (02-02); mathematical sense in 03-01. |
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
@@ -136,7 +160,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | array | array | 배열 | ndarray (N-dimensional array) |  | 02-05 | NumPy sense. |
 | shape | shape | 모양 |  | 형상 | 02-05 |  |
 | axis | axis | 축 |  |  | 02-05 |  |
-| data-type | data type | 데이터 자료형 | dtype (data type) | dtype | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
+| data-type | data type | 데이터 자료형 | dtype (data type) | 데이터 타입 | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
 | view | view | 뷰 |  |  | 02-05 | Array sharing data. |
 | reduction | reduction | 축약 |  | 리덕션 | 02-05 |  |
 | broadcasting | broadcasting | 브로드캐스팅 |  |  | 02-05 |  |
@@ -169,7 +193,35 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 |---|---|---|---|---|---|---|
 | gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
 | stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
+| element | element | 원소 | | | 03-01 | Member of a set. |
+| domain | domain | 정의역 | | | 03-01 | |
+| codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |
+| logarithm | logarithm | 로그 | | 대수 | 03-01 | |
+| scalar | scalar | 스칼라 | | | 03-02 | |
+| vector | vector | 벡터 | | | 03-02 | |
+| matrix | matrix | 행렬 | | 매트릭스 | 03-02 | |
+| transpose | transpose | 전치 | | | 03-02 | |
+| dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
+| norm | norm | 노름 | | 놈 | 03-02 | |
+| matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
+| linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
+| linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
+| matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
+| projection | projection | 사영 | | 투영 | 03-03 | Orthogonal projection is 직교 사영. |
+| residual | residual | 잔차 | | | 03-03 | |
+| least-squares | least squares | 최소제곱법 | | 최소자승법 | 03-03 | |
+| eigenvalue | eigenvalue | 고윳값 | | 고유치 | 03-03 | |
+| eigenvector | eigenvector | 고유벡터 | | | 03-03 | |
+| orthogonal-matrix | orthogonal matrix | 직교행렬 | | | 03-03 | |
+| singular-value-decomposition | singular value decomposition | 특잇값 분해 | SVD (singular value decomposition) | | 03-03 | |
+| singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
+| tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
+| contraction | contraction | 축약 | | | 03-04 | |
+| einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
+| derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
+| partial-derivative | partial derivative | 편도함수 | | 편미분 (partial differentiation) | 03-05 | |
+| chain-rule | chain rule | 연쇄 법칙 | | | 03-05 | |
 
 ### Part 04: Data and Datasets
 

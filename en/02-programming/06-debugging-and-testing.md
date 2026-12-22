@@ -16,7 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
-- [02-01 Python basics](01-python-basics.md)
+- [02-02 Python data structures](02-python-data-structures.md)
 
 ## Compute and environment
 
@@ -129,7 +129,7 @@ skipped: seven
 [12, 7, 30]
 ```
 
-Python runs the `try` block. If a `ValueError` happens there, it jumps to the `except` block and then carries on. With `except ValueError as error:`, the exception also gets the name `error`, so that you can print its message. Name the exception you expect. A bare `except:` also hides mistakes you did not expect.
+Python runs the `try` block. If a `ValueError` happens there, it jumps to the `except` block and then carries on. Name the exception you expect. A bare `except:` also hides mistakes you did not expect.
 
 Your own code can report a problem in the same way. The statement `raise ValueError("lengths differ")` raises a `ValueError` with that message.
 
@@ -387,7 +387,7 @@ pass test_known_value
 FAIL test_lengths_must_match - no error for lists of different length
 ```
 
-Here `zip` pairs the items of two lists, `test.__name__` is the name of a function, and `assert False` always fails. `zip` stops at the end of the shorter one without complaint (Python Software Foundation, n.d.-g). The third test found exactly that. The repair is one line:
+In `except AssertionError as error:`, the words `as error` give the exception the name `error`, so that the program can print its message. Here `zip` pairs the items of two lists, `test.__name__` is the name of a function, and `assert False` always fails. `zip` stops at the end of the shorter one without complaint (Python Software Foundation, n.d.-g). The third test found exactly that. The repair is one line:
 
 ```python
 def mean_squared_error(predictions, labels):
@@ -451,9 +451,9 @@ if __name__ == "__main__":
 
 The pieces:
 
-- `class ... (unittest.TestCase):` groups related tests. For now, read `class` as "a named group of functions" and `self` as the first parameter every one of them needs.
+- `class TestMeanSquaredError(unittest.TestCase):` groups related tests. The class derives from `unittest.TestCase`, which means that it gets everything a `TestCase` can do, such as `assertEqual`. For now, read `class` as "a named group of functions" and `self` as the first parameter every one of them needs.
 - `with self.assertRaises(ValueError):` passes only if the indented lines below raise a `ValueError`.
-- A method, which is a function defined inside a class, whose name starts with `test` is a test (Python Software Foundation, n.d.-h).
+- A method is a function defined inside a class. A method whose name starts with `test` is a test (Python Software Foundation, n.d.-h).
 - `assertEqual`, `assertAlmostEqual` and `assertRaises` compare and report. `assertAlmostEqual` rounds the difference to 7 decimal places by default.
 - `if __name__ == "__main__":` means "only when this file is run directly".
 
@@ -514,7 +514,7 @@ error: test_empty_list
 all passed: False
 ```
 
-`io.StringIO()` is a text file that lives in memory, and `_` is the usual name for a value that is not used.
+`test.id()` returns the full name of a test, with its parts joined by dots, and `split(".")[-1]` keeps the last part, the method name. `io.StringIO()` is a text file that lives in memory, and `_` is the usual name for a value that is not used.
 
 A **failure** means the code ran and gave the wrong answer. An **error** means it raised an exception that the test did not expect: here `IndexError` instead of `ValueError`.
 
@@ -529,7 +529,7 @@ In larger projects, tests live in their own files whose names start with `test`,
 | You read the top of a traceback and get lost | The most useful line is at the bottom | Read the last line first, then move up |
 | A bug hides and the program carries on | A bare `except:` catches everything | Catch the exception type you expect |
 | A check disappears in some runs | `assert` is skipped with `-O` | Use `if` and `raise` for input checks |
-| `unittest` reports `Ran 0 tests` | Method names do not start with `test`, or the class line lacks `(unittest.TestCase)` | Rename the method, or fix the class line |
+| `unittest` reports `Ran 0 tests` | Method names do not start with `test`, or the class does not derive from `unittest.TestCase` | Rename the method, or fix the class line |
 | A float test fails on a tiny difference | `assertEqual` asks for exact equality | Use `assertAlmostEqual` |
 | The program stops at a `(Pdb)` prompt | A `breakpoint()` was left in the code | Type `c` or `q`, then delete the line |
 

@@ -9,7 +9,7 @@
 이 장을 마치면 다음을 할 수 있습니다.
 
 - 고정한 버전의 NumPy를 가상 환경에 설치하고, 내려받은 파일을 해시로 확인하기
-- 배열을 만들고 모양, 차원 수, 자료형 읽기
+- 배열을 만들고 모양, 차원 수, 데이터 자료형 읽기
 - 배열을 인덱싱하고 슬라이스하며, 뷰와 복사본 구별하기
 - 원하는 축을 따라 배열을 축약하기
 - 브로드캐스팅 결과의 모양 예측하기
@@ -32,7 +32,7 @@ NumPy는 이 책에서 처음으로 쓰는, Python에 포함되지 않은 패키
 
 > **주의:** 다음 단계는 Python 패키지 색인(Python Package Index, PyPI)에서 소프트웨어를 내려받습니다. 컴퓨터에 따라 5.3–15.0 MB인 파일 하나를 내려받으며(1 MB는 1,048,576바이트), 설치된 크기는 더 큽니다. NumPy는 BSD 3-Clause(Berkeley Software Distribution) 라이선스로 배포되며, 파일에는 다른 공개 라이선스를 따르는 부분도 들어 있습니다(Python Package Index, n.d.).
 
-**1.** 02-03장에서 한 것처럼 폴더를 만들고, 가상 환경을 만들어 활성화합니다. macOS와 Linux에서는 다음과 같습니다.
+**1.** 먼저 `python3 --version`(Windows에서는 `py -3 --version`)으로 Python 버전을 확인합니다. 아래의 해시는 Python 3.12–3.14만 지원합니다. 버전이 이 범위를 벗어나면 범위 안의 버전을 설치하고, 가상 환경을 만들 때 `python3`(`py -3`) 대신 `python3.14`(Windows에서는 `py -3.14`)를 사용하십시오. 그런 다음 02-03장에서 한 것처럼 폴더를 만들고, 가상 환경을 만들어 활성화합니다. macOS와 Linux에서는 다음과 같습니다.
 
 ```bash
 mkdir frilai-02-05
@@ -46,7 +46,7 @@ Windows(PowerShell)에서는 다음과 같습니다.
 ```powershell
 mkdir frilai-02-05
 cd frilai-02-05
-py -m venv .venv
+py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
@@ -101,7 +101,7 @@ print(np.__version__)
 
 ## 동기와 직관
 
-흑백 이미지는 밝기 값의 표입니다. 데이터 세트는 한 행이 예시 하나인 표입니다. 모델의 가중치도 수의 표입니다. 머신러닝은 주로 이런 표의 모든 칸에 같은 산술을 합니다.
+흑백 이미지는 밝기 값의 표입니다. 데이터셋은 한 행이 예시 하나인 표입니다. 모델의 가중치도 수의 표입니다. 머신러닝은 주로 이런 표의 모든 칸에 같은 산술을 합니다.
 
 리스트를 쓰면 반복문을 직접 써야 합니다. NumPy를 쓰면 표 전체에 대한 산술을 한 번만 쓰고, 반복은 NumPy가 컴파일된 코드 안에서 합니다(Harris et al., 2020). 프로그램이 짧아지고 수학 표현에 가까워지며, 큰 표에서는 대개 훨씬 빠릅니다.
 
@@ -118,10 +118,10 @@ print(np.__version__)
 
 ## 개념과 정의
 
-### 배열, 모양, 자료형
+### 배열, 모양, 데이터 자료형
 
 > **정의 (Definition): 배열**
-> NumPy 배열(`ndarray`)은 자료형이 모두 같은 값을 격자로 담은 것입니다. **모양**(shape)은 각 차원의 항목 수를 담은 튜플입니다. 각 차원을 **축**(axis)이라고 하며 0부터 번호를 매깁니다(NumPy Developers, n.d.-a).
+> NumPy 배열(`ndarray`)은 데이터 자료형이 모두 같은 값을 격자로 담은 것입니다. **모양**(shape)은 각 차원의 항목 수를 담은 튜플입니다. 각 차원을 **축**(axis)이라고 하며 0부터 번호를 매깁니다(NumPy Developers, n.d.-a).
 
 아래 내용을 `arrays.py`로 저장합니다. `np`는 NumPy를 줄여 부르는 관례적인 이름입니다.
 
@@ -228,7 +228,7 @@ print(x[1])
 > **정의 (Definition): 뷰**
 > 뷰(view)는 데이터를 복사하지 않고 다른 배열의 데이터를 보여 주는 배열입니다(NumPy Developers, n.d.-c).
 
-수와 슬라이스로 인덱싱하면 뷰가 되고, 마스크나 인덱스 리스트로 인덱싱하면 복사본이 됩니다(NumPy Developers, n.d.-c). 슬라이스가 새 리스트를 만드는 리스트와 다른 점입니다. 별도의 데이터가 필요하면 `.copy()`를 쓰십시오.
+수와 슬라이스로 부분 배열을 고르면 뷰가 되고, `x[1, 2]`처럼 항목 하나를 고르면 값 하나가 됩니다. 한편 마스크나 인덱스 리스트로 인덱싱하면 복사본이 됩니다(NumPy Developers, n.d.-c). 슬라이스가 새 리스트를 만드는 리스트와 다른 점입니다. 별도의 데이터가 필요하면 `.copy()`를 쓰십시오.
 
 ### 원소별 산술
 
@@ -348,13 +348,13 @@ $$
 
 말로 하면, 열 j의 값은 그 열의 합입니다. 축 1을 따라 더하면 열 번호에 대해 더해서 행마다 값 하나가 남습니다.
 
-열을 **표준화**(standardization) 한다는 것은 평균을 빼고 표준 편차로 나누는 것입니다. 표준 편차는 평균에서 떨어진 거리를 제곱해 평균한 값의 제곱근입니다.
+열을 **표준화**(standardization)한다는 것은 평균을 빼고 표준 편차로 나누는 것입니다. 표준 편차는 평균에서 떨어진 거리를 제곱해 평균한 값의 제곱근입니다.
 
 $$
 z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
 $$
 
-여기서 $\mu_j$는 $j$열의 평균이고 $\sigma_j$는 표준 편차입니다. 표준화한 열은 평균이 0, 표준 편차가 1입니다.
+여기서 $\mu_j$는 $j$열의 평균이고 $\sigma_j$는 표준 편차입니다. 표준화한 열은 평균이 0, 표준 편차가 1입니다($\sigma_j > 0$일 때).
 
 ## 단계별 설명
 
@@ -504,7 +504,7 @@ print(result.mean(axis=0), result.std(axis=0))
 1. ★ `np.zeros((4, 5))`의 모양과 `size`는 무엇입니까? `sum(axis=0)`의 모양은 무엇입니까?
 2. ★★ `x = np.arange(12).reshape(3, 4)`에서 마지막 열과, `x`에 있는 짝수를 구하는 표현식을 쓰십시오.
 3. ★★ 실행하지 않고 다음의 결과 모양을 답하십시오. (5, 3)과 (3,), (5, 3)과 (5,), (2, 1, 4)와 (3, 1)
-4. ★★ [[Divide each row of `np.array(`np.array([[1.0, 3.0], [2.0, 2.0)`의 각 행을 그 행의 합으로 나누십시오.]]
+4. ★★ `np.array([[1.0, 3.0], [2.0, 2.0]])`의 각 행을 그 행의 합으로 나누십시오.
 5. ★★★ 직선 위의 점 0, 3, 7에 대해, 모든 쌍 사이의 거리 표를 반복문 없이 만드십시오. `np.abs`는 절댓값을 구합니다.
 
 ## 풀이
@@ -602,7 +602,7 @@ print(np.abs(points.reshape(3, 1) - points))
   - Supports: 브로드캐스팅 규칙("General broadcasting rules" 절).
 - Python Package Index. (n.d.). *numpy 2.5.5*. Retrieved December 22, 2026, from https://pypi.org/project/numpy/2.5.5/
   - Supports: 필요한 Python 버전, 라이선스, 파일과 그 크기 및 SHA-256 해시.
-- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/
+- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/ (archived: https://web.archive.org/web/20261220112356/https://pip.pypa.io/en/stable/topics/secure-installs/)
   - Supports: 해시 확인 방식과 소스 배포판 거부.
 
 ## 관련 장

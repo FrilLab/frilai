@@ -16,7 +16,7 @@
 
 ## 선수 지식
 
-- [02-01 파이썬 기초](01-python-basics.md)
+- [02-02 파이썬 자료 구조](02-python-data-structures.md)
 
 ## 실행 환경과 계산 자원
 
@@ -142,7 +142,7 @@ __main__
 
 > **정의 (Definition): 패키지**
 > 1. *가져오기 패키지(import package)* 는 `email.message`처럼 점으로 연결한 이름 아래 다른 모듈들을 묶는 모듈입니다(Python Software Foundation, n.d.-a).
-> 2. *배포 패키지(distribution package)* 는 내려받아 설치하는 묶음이며, 보통 Python 패키지 색인(Python Package Index, PyPI)에서 받습니다. 하나 이상의 가져오기 패키지를 제공합니다. 이를 설치하는 도구가 **pip**입니다(Python Packaging Authority, n.d.).
+> 2. *배포 패키지(distribution package)* 는 Python 패키지, 모듈, 그 밖의 파일을 담은 압축 파일로, 내려받아 설치합니다(Python Packaging Authority, n.d.-b). 보통 Python 패키지 색인(Python Package Index, PyPI)에서 받으며, 이를 설치하는 도구가 **pip**입니다(Python Software Foundation, n.d.-e).
 
 ### 가상 환경
 
@@ -182,9 +182,9 @@ numpy==2.5.5
 | 운영 체제 | 명령 |
 |---|---|
 | macOS와 Linux | `python3 -m venv .venv` |
-| Windows(PowerShell) | `py -m venv .venv` |
+| Windows(PowerShell) | `py -3 -m venv .venv` |
 
-`-m venv`는 Python에게 `venv` 모듈을 실행하라고 하는 것입니다. Debian과 Ubuntu에서는 먼저 `sudo apt install python3-venv`가 필요할 수 있습니다.
+`-m venv`는 Python에게 `venv` 모듈을 실행하라고 하는 것입니다. Debian과 Ubuntu에서는 먼저 `sudo apt install python3-venv`가 필요할 수 있습니다. 기본 버전이 아닌 Python을 쓴다면 `python3.14-venv`처럼 버전에 맞는 패키지가 필요할 수 있습니다.
 
 **2. 활성화하기.**
 
@@ -255,7 +255,7 @@ alpha 1.4.0 1.4.0 ok
 beta 2.0.1 2.1.0 different
 ```
 
-> **단순화 (Simplification):** 실제 버전 번호에는 `2.0.0rc1`처럼 글자가 들어갈 수 있고, `3.0`과 `3.0.0`은 같은 배포판입니다. 이 프로그램은 둘 다 처리하지 못합니다. pip은 전체 규칙을 적용합니다.
+> **단순화 (Simplification):** 실제 버전 번호에는 `2.0.0rc1`처럼 글자가 들어갈 수 있고, `3.0`과 `3.0.0`은 같은 배포판입니다. 이 프로그램은 둘 다 처리하지 못합니다. 전체 규칙은 버전 지정자 명세에 있으며(Python Packaging Authority, n.d.-c), pip은 이 규칙을 적용합니다.
 
 운영 체제마다 다르게 쓰는 파일 경로에도 같은 주의가 필요합니다. `pathlib` 모듈은 알맞은 구분 기호를 대신 써 줍니다(Python Software Foundation, n.d.-g). 아래 내용을 `paths.py`로 저장합니다.
 
@@ -283,7 +283,7 @@ data\train\words.txt
 | 설치한 패키지에서 `ModuleNotFoundError` | 다른 Python에 설치함 | 환경을 활성화한 다음 `python -m pip` 사용 |
 | 표준 모듈에 "has no attribute" 오류 | 내 파일 이름이 모듈 이름과 같음 | 내 파일 이름 바꾸기 |
 | 가져오기만 하려 했는데 코드가 실행됨 | 코드가 `__name__` 검사 아래에 있지 않음 | `if __name__ == "__main__":` 아래로 옮기기 |
-| pip의 `externally-managed-environment` 오류 | 운영 체제가 관리하는 Python임 | 가상 환경 사용(Python Packaging Authority, n.d.) |
+| pip의 `externally-managed-environment` 오류 | 운영 체제가 관리하는 Python임 | 가상 환경 사용(Python Packaging Authority, n.d.-a) |
 | 폴더를 옮긴 뒤 환경이 동작하지 않음 | 가상 환경은 옮길 수 없음 | 지우고 다시 만들기 |
 
 ## 요약
@@ -373,8 +373,12 @@ True
 
 ## 참고 문헌
 
-- Python Packaging Authority. (n.d.). *Externally managed environments* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/externally-managed-environments/
+- Python Packaging Authority. (n.d.-a). *Externally managed environments* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/externally-managed-environments/ (archived: https://web.archive.org/web/20261210073500/https://packaging.python.org/en/latest/specifications/externally-managed-environments/)
   - Supports: 배포자가 설치를 외부 관리 상태로 표시할 수 있고, 그러면 pip 같은 설치 도구가 설치를 거부하며, 가상 환경 사용을 권한다는 점.
+- Python Packaging Authority. (n.d.-b). *Glossary* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/glossary/ (archived: https://web.archive.org/web/20261215220823/https://packaging.python.org/en/latest/glossary/)
+  - Supports: 배포 패키지, 가져오기 패키지, Python 패키지 색인의 뜻("Distribution Package", "Import Package", "Python Package Index (PyPI)" 항목).
+- Python Packaging Authority. (n.d.-c). *Version specifiers* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/version-specifiers/ (archived: https://web.archive.org/web/20261221135540/https://packaging.python.org/en/latest/specifications/version-specifiers/)
+  - Supports: 사전 배포를 포함한 버전 번호의 형식과, 비교할 때 0을 채우는 규칙("Public version identifiers" 절과 "Final releases" 절).
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Modules*. https://docs.python.org/3.14/tutorial/modules.html
   - Supports: 모듈의 정의(6장), `from ... import *`(6.1절), `__name__`과 모듈을 스크립트로 실행하기(6.1.1절), 검색 경로와 이름 가림(6.1.2절), `__pycache__`(6.1.3절), 패키지(6.4절).
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: `__main__` — top-level code environment*. https://docs.python.org/3.14/library/__main__.html
@@ -384,12 +388,12 @@ True
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: venv — creation of virtual environments*. https://docs.python.org/3.14/library/venv.html
   - Supports: 분리, 일회용, 옮기거나 버전 관리에 올리지 않는다는 점(문서 도입부), 활성화 명령과 PowerShell 실행 정책("How venvs work" 절).
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Virtual environments and packages*. https://docs.python.org/3.14/tutorial/venv.html
-  - Supports: `.venv`, 만들기와 활성화(12.2절), `pip list`, `pip freeze`, `pip install -r`(12.3절).
+  - Supports: `.venv`, 만들기와 활성화(12.2절), pip, Python 패키지 색인, `pip list`, `pip freeze`, `pip install -r`(12.3절).
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: sys — system-specific parameters and functions*. https://docs.python.org/3.14/library/sys.html
   - Supports: 가상 환경에서의 `sys.prefix`와 `sys.base_prefix`("sys.base_prefix" 항목).
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: pathlib — object-oriented filesystem paths*. https://docs.python.org/3.14/library/pathlib.html
   - Supports: POSIX 방식과 Windows 방식의 경로 클래스, 현재 운영 체제용 `Path`(문서 도입부와 "Pure paths" 절).
-- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/
+- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/ (archived: https://web.archive.org/web/20261220112356/https://pip.pypa.io/en/stable/topics/secure-installs/)
   - Supports: 해시 확인 방식("Hash-checking Mode" 절).
 
 ## 관련 장

@@ -16,7 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
-- [02-01 Python basics](01-python-basics.md)
+- [02-02 Python data structures](02-python-data-structures.md)
 
 ## Compute and environment
 
@@ -142,7 +142,7 @@ The word **package** has two meanings, and both are in daily use.
 
 > **Definition: package**
 > 1. An *import package* is a module that groups other modules under dotted names, such as `email.message` (Python Software Foundation, n.d.-a).
-> 2. A *distribution package* is a bundle that you download and install, usually from the Python Package Index (PyPI). It provides one or more import packages. **pip** is the tool that installs them (Python Packaging Authority, n.d.).
+> 2. A *distribution package* is an archive file of Python packages, modules and other files that you download and install (Python Packaging Authority, n.d.-b), usually from the Python Package Index (PyPI). **pip** is the tool that installs it (Python Software Foundation, n.d.-e).
 
 ### Virtual environments
 
@@ -182,9 +182,9 @@ Create an environment in your chapter folder. The name `.venv` is the usual choi
 | System | Command |
 |---|---|
 | macOS and Linux | `python3 -m venv .venv` |
-| Windows (PowerShell) | `py -m venv .venv` |
+| Windows (PowerShell) | `py -3 -m venv .venv` |
 
-`-m venv` asks Python to run its `venv` module. On Debian and Ubuntu you may first need `sudo apt install python3-venv`.
+`-m venv` asks Python to run its `venv` module. On Debian and Ubuntu you may first need `sudo apt install python3-venv`, or the package for your version, such as `python3.14-venv`, if you use a Python other than the default.
 
 **2. Activate it.**
 
@@ -255,7 +255,7 @@ alpha 1.4.0 1.4.0 ok
 beta 2.0.1 2.1.0 different
 ```
 
-> **Simplification:** Real version numbers may contain letters, such as `2.0.0rc1`, and `3.0` and `3.0.0` mean the same release. This program handles neither. pip applies the full rules.
+> **Simplification:** Real version numbers may contain letters, such as `2.0.0rc1`, and `3.0` and `3.0.0` mean the same release. This program handles neither. The full rules are in the version specifiers specification (Python Packaging Authority, n.d.-c), and pip applies them.
 
 The same care applies to file paths, which are written differently on each system. The `pathlib` module writes the right separator for you (Python Software Foundation, n.d.-g). Save this as `paths.py`.
 
@@ -283,7 +283,7 @@ In your own programs use `Path`, which picks the style of the computer it runs o
 | `ModuleNotFoundError` for an installed package | It was installed into a different Python | Activate the environment, then use `python -m pip` |
 | A standard module "has no attribute" | Your file has the same name as the module | Rename your file |
 | Code runs when you only meant to import | The code is not under the `__name__` check | Move it under `if __name__ == "__main__":` |
-| `externally-managed-environment` error from pip | The system's Python is managed by the operating system | Use a virtual environment (Python Packaging Authority, n.d.) |
+| `externally-managed-environment` error from pip | The system's Python is managed by the operating system | Use a virtual environment (Python Packaging Authority, n.d.-a) |
 | An environment stops working after the folder moved | Environments are not movable | Delete it and create it again |
 
 ## Summary
@@ -373,8 +373,12 @@ True
 
 ## References
 
-- Python Packaging Authority. (n.d.). *Externally managed environments* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/externally-managed-environments/
+- Python Packaging Authority. (n.d.-a). *Externally managed environments* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/externally-managed-environments/ (archived: https://web.archive.org/web/20261210073500/https://packaging.python.org/en/latest/specifications/externally-managed-environments/)
   - Supports: distributors may mark an installation as externally managed, installers such as pip then refuse to install into it, and virtual environments are the recommended way.
+- Python Packaging Authority. (n.d.-b). *Glossary* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/glossary/ (archived: https://web.archive.org/web/20261215220823/https://packaging.python.org/en/latest/glossary/)
+  - Supports: the terms distribution package, import package and Python Package Index (entries "Distribution Package", "Import Package", "Python Package Index (PyPI)").
+- Python Packaging Authority. (n.d.-c). *Version specifiers* (Python Packaging User Guide). Retrieved December 22, 2026, from https://packaging.python.org/en/latest/specifications/version-specifiers/ (archived: https://web.archive.org/web/20261221135540/https://packaging.python.org/en/latest/specifications/version-specifiers/)
+  - Supports: the form of version numbers, including pre-releases, and zero padding when comparing them (sections "Public version identifiers" and "Final releases").
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Modules*. https://docs.python.org/3.14/tutorial/modules.html
   - Supports: definition of a module (Sec. 6); `from ... import *` (Sec. 6.1); `__name__` and running a module as a script (Sec. 6.1.1); search path and shadowing (Sec. 6.1.2); `__pycache__` (Sec. 6.1.3); packages (Sec. 6.4).
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: `__main__` — top-level code environment*. https://docs.python.org/3.14/library/__main__.html
@@ -384,12 +388,12 @@ True
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: venv — creation of virtual environments*. https://docs.python.org/3.14/library/venv.html
   - Supports: isolation, disposability, not movable and not committed (page introduction); activation commands and the PowerShell execution policy (section "How venvs work").
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Virtual environments and packages*. https://docs.python.org/3.14/tutorial/venv.html
-  - Supports: `.venv`, creation and activation (Sec. 12.2); `pip list`, `pip freeze` and `pip install -r` (Sec. 12.3).
+  - Supports: `.venv`, creation and activation (Sec. 12.2); pip, the Python Package Index, `pip list`, `pip freeze` and `pip install -r` (Sec. 12.3).
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: sys — system-specific parameters and functions*. https://docs.python.org/3.14/library/sys.html
   - Supports: `sys.prefix` and `sys.base_prefix` in a virtual environment (entry "sys.base_prefix").
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: pathlib — object-oriented filesystem paths*. https://docs.python.org/3.14/library/pathlib.html
   - Supports: path classes for POSIX and Windows styles, and `Path` for the current system (page introduction and section "Pure paths").
-- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/
+- The pip developers. (n.d.). *Secure installs* (pip documentation, version 26.3.1 when retrieved on December 22, 2026). https://pip.pypa.io/en/stable/topics/secure-installs/ (archived: https://web.archive.org/web/20261220112356/https://pip.pypa.io/en/stable/topics/secure-installs/)
   - Supports: hash-checking mode (section "Hash-checking Mode").
 
 ## Related chapters

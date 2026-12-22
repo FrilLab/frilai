@@ -16,7 +16,7 @@
 
 ## 선수 지식
 
-- [02-01 파이썬 기초](01-python-basics.md)
+- [02-02 파이썬 자료 구조](02-python-data-structures.md)
 
 ## 실행 환경과 계산 자원
 
@@ -129,7 +129,7 @@ skipped: seven
 [12, 7, 30]
 ```
 
-Python은 `try` 블록을 실행합니다. 그 안에서 `ValueError`가 나면 `except` 블록으로 건너간 뒤 실행을 이어 갑니다. `except ValueError as error:`처럼 쓰면 예외에 `error`라는 이름이 붙어 그 메시지를 출력할 수 있습니다. 예상하는 예외의 이름을 적으십시오. 이름 없는 `except:`는 예상하지 못한 잘못까지 숨깁니다.
+Python은 `try` 블록을 실행합니다. 그 안에서 `ValueError`가 나면 `except` 블록으로 건너간 뒤 실행을 이어 갑니다. 예상하는 예외의 이름을 적으십시오. 이름 없는 `except:`는 예상하지 못한 잘못까지 숨깁니다.
 
 직접 작성한 코드에서도 같은 방식으로 문제를 알릴 수 있습니다. `raise ValueError("lengths differ")` 문은 그 메시지를 담은 `ValueError`를 일으킵니다.
 
@@ -387,7 +387,7 @@ pass test_known_value
 FAIL test_lengths_must_match - no error for lists of different length
 ```
 
-여기서 `zip`은 두 리스트의 항목을 짝짓고, `test.__name__`은 함수의 이름이며, `assert False`는 항상 실패합니다. `zip`은 짧은 쪽이 끝나면 아무 말 없이 멈춥니다(Python Software Foundation, n.d.-g). 세 번째 테스트가 바로 그 점을 찾아냈습니다. 한 줄을 더하면 고칠 수 있습니다.
+`except AssertionError as error:`의 `as error`는 예외에 `error`라는 이름을 붙여, 프로그램이 그 메시지를 출력할 수 있게 합니다. 여기서 `zip`은 두 리스트의 항목을 짝짓고, `test.__name__`은 함수의 이름이며, `assert False`는 항상 실패합니다. `zip`은 짧은 쪽이 끝나면 아무 말 없이 멈춥니다(Python Software Foundation, n.d.-g). 세 번째 테스트가 바로 그 점을 찾아냈습니다. 한 줄을 더하면 고칠 수 있습니다.
 
 ```python
 def mean_squared_error(predictions, labels):
@@ -451,7 +451,7 @@ if __name__ == "__main__":
 
 구성 요소는 다음과 같습니다.
 
-- `class ... (unittest.TestCase):`는 관련 있는 테스트를 묶습니다. 지금은 `class`를 "이름을 붙인 함수 묶음"으로, `self`를 그 함수들에 반드시 필요한 첫 번째 매개변수로 읽으면 됩니다.
+- `class TestMeanSquaredError(unittest.TestCase):`는 관련 있는 테스트를 묶습니다. 이 클래스는 `unittest.TestCase`를 상속합니다. 즉 `assertEqual`처럼 `TestCase`가 할 수 있는 일을 모두 물려받습니다. 지금은 `class`를 "이름을 붙인 함수 묶음"으로, `self`를 그 함수들에 반드시 필요한 첫 번째 매개변수로 읽으면 됩니다.
 - `with self.assertRaises(ValueError):`는 아래에 들여 쓴 줄에서 `ValueError`가 나야만 통과합니다.
 - 메서드는 클래스 안에 정의한 함수입니다. 이름이 `test`로 시작하는 메서드가 테스트입니다(Python Software Foundation, n.d.-h).
 - `assertEqual`, `assertAlmostEqual`, `assertRaises`는 비교하고 결과를 알립니다. `assertAlmostEqual`은 기본적으로 두 값의 차이를 소수점 아래 7자리에서 반올림해 확인합니다.
@@ -514,7 +514,7 @@ error: test_empty_list
 all passed: False
 ```
 
-`io.StringIO()`는 메모리에만 있는 텍스트 파일이며, `_`는 쓰지 않는 값에 흔히 붙이는 이름입니다.
+`test.id()`는 테스트의 전체 이름을 점으로 이어서 반환하며, `split(".")[-1]`은 그 마지막 부분인 메서드 이름만 남깁니다. `io.StringIO()`는 메모리에만 있는 텍스트 파일이며, `_`는 쓰지 않는 값에 흔히 붙이는 이름입니다.
 
 **실패**(failure)는 코드가 실행되었지만 답이 틀렸다는 뜻입니다. **오류**(error)는 테스트가 예상하지 않은 예외가 났다는 뜻입니다. 여기서는 `ValueError` 대신 `IndexError`가 났습니다.
 
@@ -529,7 +529,7 @@ all passed: False
 | 트레이스백의 위쪽부터 읽다가 길을 잃음 | 가장 유용한 줄은 맨 아래에 있음 | 마지막 줄을 먼저 읽고 위로 올라가기 |
 | 버그가 숨은 채 프로그램이 계속 실행됨 | 이름 없는 `except:`가 모든 것을 잡음 | 예상하는 예외 종류만 잡기 |
 | 어떤 실행에서는 검사가 사라짐 | `-O`를 쓰면 `assert`를 건너뜀 | 입력 검사에는 `if`와 `raise` 사용 |
-| `unittest`가 `Ran 0 tests`를 출력함 | 메서드 이름이 `test`로 시작하지 않거나, 클래스 줄에 `(unittest.TestCase)`가 없음 | 메서드 이름이나 클래스 줄 고치기 |
+| `unittest`가 `Ran 0 tests`를 출력함 | 메서드 이름이 `test`로 시작하지 않거나, 클래스가 `unittest.TestCase`를 상속하지 않음 | 메서드 이름이나 클래스 줄 고치기 |
 | 아주 작은 차이로 실수 테스트가 실패함 | `assertEqual`은 정확히 같아야 함 | `assertAlmostEqual` 사용 |
 | 프로그램이 `(Pdb)` 프롬프트에서 멈춤 | 코드에 `breakpoint()`가 남아 있음 | `c`나 `q`를 입력한 뒤 그 줄 지우기 |
 

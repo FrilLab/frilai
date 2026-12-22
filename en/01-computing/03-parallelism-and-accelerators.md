@@ -2,7 +2,7 @@
 
 [한국어](../../ko/01-computing/03-parallelism-and-accelerators.md) · **English**
 
-[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · 01-04 Memory and bandwidth →
+[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · [01-04 Memory and bandwidth →](04-memory-and-bandwidth.md)
 
 ## Learning objectives
 
@@ -332,7 +332,7 @@ Change the `pieces` line to eight pairs: `pieces = [(0, 125), (125, 250), (250, 
 
 - [01-01 How computers work](01-how-computers-work.md)
 - [01-02 Number representation](02-number-representation.md)
-- 01-04 Memory and bandwidth
+- [01-04 Memory and bandwidth](04-memory-and-bandwidth.md)
 - 12-09 Distributed training basics
 
-[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · 01-04 Memory and bandwidth →
+[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · [01-04 Memory and bandwidth →](04-memory-and-bandwidth.md)

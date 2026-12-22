@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/02-programming/08-performance-basics.md)
 
-[← 02-07 파일과 문자 인코딩](07-files-and-text-encoding.md) · [02부](README.md) · 03-01 표기법과 함수 →
+[← 02-07 파일과 문자 인코딩](07-files-and-text-encoding.md) · [02부](README.md) · [03-01 표기법과 함수 →](../03-mathematics/01-notation-and-functions.md)
 
 ## 학습 목표
 
@@ -10,7 +10,7 @@
 
 - `timeit`으로 작은 코드의 시간을 재고 두 방식을 공정하게 비교하기
 - `cProfile`로 프로그램이 시간을 쓰는 함수 찾기
-- 배열의 모양과 자료형으로 메모리를 어림하고, `tracemalloc`으로 최대 메모리 사용량 재기
+- 배열의 모양과 데이터 자료형으로 메모리를 어림하고, `tracemalloc`으로 최대 메모리 사용량 재기
 - 반복문을 NumPy 배열 표현식으로 바꾸고 결과가 같은지 확인하기
 - 프로그램의 한 부분이 빨라질 때 전체가 얼마나 빨라질 수 있는지 계산하기
 
@@ -83,7 +83,7 @@ Python 설치는 [00-02](../00-orientation/02-how-machines-learn.md#터미널을
 
 ## 수학적 기초
 
-배열은 한 자료형의 항목을 저장하므로, 데이터의 크기는 항목 수에 항목당 바이트 수를 곱한 값입니다. 모양이 $(d_1, d_2, \ldots, d_k)$이고 항목당 $b$바이트라면 다음과 같습니다.
+배열은 한 데이터 자료형의 항목을 저장하므로, 데이터의 크기는 항목 수에 항목당 바이트 수를 곱한 값입니다. 모양이 $(d_1, d_2, \ldots, d_k)$이고 항목당 $b$바이트라면 다음과 같습니다.
 
 $$
 M = d_1 \times d_2 \times \cdots \times d_k \times b
@@ -91,7 +91,7 @@ $$
 
 말로 하면, 모든 길이를 곱한 다음 항목 하나의 크기를 곱합니다. `float64` 항목은 8바이트, `float32` 항목은 4바이트입니다.
 
-이번에는 프로그램의 어떤 부분이 실행 시간의 비율 $p$를 차지하고, 그 부분을 $k$배 빠르게 만들었다고 하겠습니다. 전체 프로그램의 속도 향상 $S$는 이전 시간을 새 시간으로 나눈 값입니다.
+이번에는 프로그램의 어떤 부분이 실행 시간의 비율 $p$를 차지하고, 그 부분을 $k$배 빠르게 만들었다고 하겠습니다. 전체 프로그램의 속도 향상비 $S$는 이전 시간을 새 시간으로 나눈 값입니다.
 
 $$
 S = \frac{1}{(1 - p) + \dfrac{p}{k}}
@@ -103,7 +103,7 @@ $$
 
 어떤 프로그램이 10초 걸립니다. 프로파일링해 보니 함수 A가 8초, 함수 B가 2초를 씁니다. 둘 중 하나를 4배 빠르게 만들 수 있다면 어느 쪽을 골라야 하겠습니까?
 
-| 바꾸는 곳 | $p$ | 새 시간(초) | 속도 향상 |
+| 바꾸는 곳 | $p$ | 새 시간(초) | 속도 향상비 |
 |---|---|---|---|
 | A | 0.8 | 2 + 2 = 4 | 10 / 4 = 2.5 |
 | B | 0.2 | 8 + 0.5 = 8.5 | 10 / 8.5 ≈ 1.18 |
@@ -215,7 +215,7 @@ is_new 20000
 is_new
 ```
 
-마지막 줄은 `tottime`이 가장 큰 함수입니다. 한 줄짜리 짧은 함수입니다. 리스트에 대한 `not in`은 항목을 차례로 비교하는데, 그 일을 20,000번 하기 때문입니다.
+마지막 줄은 `tottime`이 가장 큰 함수입니다. `max`의 `key=lambda name: ...`는 이름마다 비교할 값을 정하므로, `max`는 `tottime`이 가장 큰 이름을 돌려줍니다. 한 줄짜리 짧은 함수입니다. 리스트에 대한 `not in`은 항목을 차례로 비교하는데, 그 일을 20,000번 하기 때문입니다.
 
 전체 표를 보려면 `profile_demo.py` 끝에 다음 줄을 추가해 다시 실행하십시오. 함수를 `tottime` 순으로 정렬해 앞의 다섯 개를 출력합니다.
 
@@ -417,16 +417,16 @@ by_loops, multiplications = matmul_loops(a_list, b_list)
 by_numpy = a @ b
 print(multiplications)
 print(by_numpy.shape)
-print(np.allclose(by_loops, by_numpy))  # 아주 작은 반올림 오차 안에서 같은지
+print("same result:", np.allclose(by_loops, by_numpy))  # 아주 작은 반올림 오차 안에서 같은지
 
 loop_time = min(timeit.repeat(lambda: matmul_loops(a_list, b_list), repeat=3, number=3))
 numpy_time = min(timeit.repeat(lambda: a @ b, repeat=3, number=3))
-print(loop_time > numpy_time)
+print("loops slower:", loop_time > numpy_time)
 
 single = a.astype(np.float32) @ b.astype(np.float32)
 print(single.dtype, single.nbytes, by_numpy.nbytes)
-print(np.allclose(single, by_numpy, rtol=1e-5))
-print(np.array_equal(single, by_numpy))  # 완전히 같은지
+print("nearly equal:", np.allclose(single, by_numpy, rtol=1e-5))
+print("exactly equal:", np.array_equal(single, by_numpy))  # 완전히 같은지
 ```
 
 **예상 출력**
@@ -434,20 +434,20 @@ print(np.array_equal(single, by_numpy))  # 완전히 같은지
 ```text
 240000
 (60, 50)
-True
-True
+same result: True
+loops slower: True
 float32 12000 24000
-True
-False
+nearly equal: True
+exactly equal: False
 ```
 
-두 방식 모두 원리상 60 × 50 × 80 = 240,000번의 곱셈을 합니다. `a @ b`가 빠른 까닭은 반복이 컴파일된 코드 안에서 일어나고(Harris et al., 2020), NumPy가 행렬 곱에 가능하면 최적화된 선형 대수 라이브러리를 쓰기 때문입니다(NumPy Developers, n.d.-d). 몇 배 빠른지는 컴퓨터와 크기에 따라 다르므로 직접 재 보십시오.
+두 방식 모두 원리상 60 × 50 × 80 = 240,000번의 곱셈을 합니다. `a @ b`가 빠른 까닭은 반복이 컴파일된 코드 안에서 일어나고(Harris et al., 2020), NumPy가 행렬 곱에 가능하면 최적화된 선형 대수 라이브러리를 쓰기 때문입니다(NumPy Developers, n.d.-d). 몇 배 빠른지는 컴퓨터와 크기에 따라 다르므로, 끝에 `print(f"{loop_time / numpy_time:.1f}x")`를 추가해 직접 재 보십시오.
 
 마지막 세 줄은 `float32`와 `float64`를 비교합니다. 바이트는 절반이고 값은 거의 같지만 완전히 같지는 않습니다. 부동소수점 결과는 `==`가 아니라 `np.allclose`로 비교하십시오.
 
 ### 속도의 대가로 메모리를 쓰기
 
-브로드캐스팅은 반복문을 없애지만, 계산 중간의 배열이 입력이나 출력보다 훨씬 클 수 있습니다(NumPy Developers, n.d.-f). 다음 프로그램은 공간의 점 2,000개 각각에 대해 가장 가까운 다른 점의 인덱스를 찾습니다. 첫 번째 함수는 모든 쌍을 한꺼번에 비교합니다. 두 번째 함수는 한 번에 점 200개씩 처리합니다. 계산은 여전히 배열 산술이고, 바깥에 짧은 Python 반복문이 있습니다. `nearest.py`로 저장합니다.
+브로드캐스팅은 반복문을 없애지만, 계산 중간의 배열이 입력이나 출력보다 훨씬 클 수 있습니다(NumPy Developers, n.d.-f). 다음 프로그램은 공간의 점 2,000개 각각에 대해 가장 가까운 다른 점의 인덱스를 찾습니다. 첫 번째 함수는 모든 쌍을 한꺼번에 비교합니다. 두 번째 함수는 한 번에 점 200개씩 처리합니다. 계산은 여전히 배열 산술이고, 바깥에 짧은 Python 반복문이 있습니다. `np.inf`는 다른 어떤 수보다 큰 무한대이고, `argmin(axis=1)`은 행마다 가장 작은 값의 인덱스를 구합니다. `nearest.py`로 저장합니다.
 
 ```python
 import tracemalloc
@@ -501,7 +501,7 @@ True
 True
 ```
 
-결과는 완전히 같습니다. `difference` 배열은 약 91.55 MB에서 9.16 MB로 줄어듭니다. 여기서 `*arguments`는 받은 인자를 개수에 상관없이 `function`에 넘깁니다. 이렇게 데이터를 나누어 처리하는 방법은, 한 번에 메모리에 담을 수 없는 데이터 세트로 학습할 때도 씁니다.
+결과는 완전히 같습니다. `difference` 배열은 약 91.55 MB에서 9.16 MB로 줄어듭니다. 여기서 `*arguments`는 받은 인자를 개수에 상관없이 `function`에 넘깁니다. 이렇게 데이터를 나누어 처리하는 방법은, 한 번에 메모리에 담을 수 없는 데이터셋로 학습할 때도 씁니다.
 
 ## 자주 하는 실수
 
@@ -526,8 +526,8 @@ True
 ## 연습 문제
 
 1. ★ 모양이 (10000, 784)인 배열은 `float32`일 때 몇 바이트이고 몇 MB입니까? `float64`일 때는 얼마입니까?
-2. ★★ 어떤 프로그램이 읽기에 2초, 준비에 6초, 계산에 2초를 씁니다. 준비가 3배 빨라지면 전체의 속도 향상은 얼마입니까? 읽기만 빨라질 때의 한계는 얼마입니까?
-3. ★★ 다음 함수를 NumPy를 써서 반복문 없이 다시 작성하고, `a = [1.0, 2.0, 3.0]`, `b = [1.0, 0.0, 5.0]`에서 두 함수의 값이 같은지 확인하십시오.
+2. ★★ 어떤 프로그램이 읽기에 2초, 준비에 6초, 계산에 2초를 씁니다. 준비가 3배 빨라지면 전체의 속도 향상비는 얼마입니까? 읽기만 빨라질 때의 한계는 얼마입니까?
+3. ★★ 다음 함수를 NumPy를 써서 반복문 없이 다시 작성하고, `a = np.array([1.0, 2.0, 3.0])`, `b = np.array([1.0, 0.0, 5.0])`에서 두 함수의 값이 같은지 확인하십시오.
 
    ```text
    def mean_squared_error(a, b):
@@ -552,7 +552,7 @@ True
 <details markdown="1">
 <summary>풀이 2</summary>
 
-새 시간은 2 + 6/3 + 2 = 6초이므로 속도 향상은 10/6, 약 1.67입니다. 읽기의 비율은 0.2이므로, 읽는 시간이 아예 없어져도 속도 향상은 10/8 = 1.25에 그칩니다.
+새 시간은 2 + 6/3 + 2 = 6초이므로 속도 향상비는 10/6, 약 1.67입니다. 읽기의 비율은 0.2이므로, 읽는 시간이 아예 없어져도 속도 향상비는 10/8 = 1.25에 그칩니다.
 
 </details>
 
@@ -605,15 +605,15 @@ numbers = array.tolist()
 print(sum(numbers) == array.sum())
 list_time = min(timeit.repeat(lambda: sum(numbers), repeat=3, number=5))
 numpy_time = min(timeit.repeat(lambda: array.sum(), repeat=3, number=5))
-print(list_time > numpy_time)
 ```
 
 **예상 출력**
 
 ```text
 True
-True
 ```
+
+NumPy가 여러분의 컴퓨터에서 몇 배 빠른지 보려면 `list_time / numpy_time`을 출력하십시오.
 
 </details>
 
@@ -629,7 +629,7 @@ True
 - Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature*, *585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2 · https://www.nature.com/articles/s41586-020-2649-2
   - Supports: 벡터화와 NumPy 내부에서의 반복("NumPy arrays" 절과 Fig. 1d).
 - Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/C14-SharedMemory/performance_basics.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260609015619/https://diveintosystems.org/book/C14-SharedMemory/performance_basics.html)
-  - Supports: 속도 향상과 암달의 법칙(Sec. 14.4.1).
+  - Supports: 속도 향상비와 암달의 법칙(Sec. 14.4.1).
 - NumPy Developers. (n.d.-a). *NumPy 2.5 manual: Memory management in NumPy*. https://numpy.org/doc/2.5/reference/c-api/data_memory.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261025020808/https://numpy.org/doc/2.5/reference/c-api/data_memory.html)
   - Supports: NumPy의 데이터 할당이 `tracemalloc`에 추적된다는 점("Example of memory tracing with np.lib.tracemalloc_domain" 절).
 - NumPy Developers. (n.d.-b). *NumPy 2.5 manual: numpy.ndarray.nbytes*. https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.nbytes.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261025020807/https://numpy.org/doc/2.5/reference/generated/numpy.ndarray.nbytes.html)
@@ -655,6 +655,6 @@ True
 - [02-05 NumPy 배열](05-numpy-arrays.md)
 - [02-06 디버깅과 테스트](06-debugging-and-testing.md)
 - [01-03 병렬 처리와 가속기](../01-computing/03-parallelism-and-accelerators.md)
-- 03-02 벡터와 행렬
+- [03-02 벡터와 행렬](../03-mathematics/02-vectors-and-matrices.md)
 
-[← 02-07 파일과 문자 인코딩](07-files-and-text-encoding.md) · [02부](README.md) · 03-01 표기법과 함수 →
+[← 02-07 파일과 문자 인코딩](07-files-and-text-encoding.md) · [02부](README.md) · [03-01 표기법과 함수 →](../03-mathematics/01-notation-and-functions.md)
