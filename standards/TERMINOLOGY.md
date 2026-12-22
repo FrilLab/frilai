@@ -89,6 +89,23 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
+| bug | bug | 버그 | | 오류 (the wider word) | 02-06 | |
+| exception | exception | 예외 | | | 02-06 | Programming sense. |
+| traceback | traceback | 트레이스백 | | 역추적 | 02-06 | |
+| debugger | debugger | 디버거 | | | 02-06 | |
+| breakpoint | breakpoint | 중단점 | | 브레이크포인트 | 02-06 | |
+| assertion | assertion | 단언 | | 어서션 | 02-06 | The `assert` statement is 단언문 or `assert` 문. |
+| unit-test | unit test | 단위 테스트 | | 유닛 테스트 | 02-06 | |
+| test-case | test case | 테스트 케이스 | | | 02-06 | |
+| byte | byte | 바이트 | | | 02-07 | |
+| text-file | text file | 텍스트 파일 | | | 02-07 | |
+| binary-file | binary file | 이진 파일 | | 바이너리 파일 | 02-07 | |
+| code-point | code point | 코드 포인트 | | 코드점 | 02-07 | |
+| character-encoding | character encoding | 문자 인코딩 | | 부호화 | 02-07 | |
+| utf-8 | UTF-8 | UTF-8 | UTF (Unicode Transformation Format) | | 02-07 | |
+| csv | comma-separated values | CSV | CSV (comma-separated values) | | 02-07 | |
+| json | JavaScript Object Notation | JSON | JSON (JavaScript Object Notation) | | 02-07 | |
+| unicode-normalization | Unicode normalization | 유니코드 정규화 | | | 02-07 | NFC composed, NFD decomposed. Distinct from scaling data, also called 정규화. |
 
 ### Part 03: Mathematics for AI
 

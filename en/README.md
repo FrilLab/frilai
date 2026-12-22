@@ -26,6 +26,8 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 - [02-01 Python basics](02-programming/01-python-basics.md): Run scripts and use values, variables, conditions, loops and functions.
 - [02-02 Python data structures](02-programming/02-python-data-structures.md): Keep many values in lists, tuples, dictionaries and sets, and see when two names share one object.
+- [02-06 Debugging and testing](02-programming/06-debugging-and-testing.md): Read tracebacks, use the debugger and write tests with `unittest`.
+- [02-07 Files and text encoding](02-programming/07-files-and-text-encoding.md): Save and load text, CSV, JSON and binary files, and normalize Hangul.
 
 ### Part 03: Mathematics for AI
 
