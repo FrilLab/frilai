@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/00-orientation/01-what-is-ai.md)
 
-[목차](README.md) · 다음: 00-02 기계는 어떻게 학습하는가 →
+[목차](README.md) · [다음: 00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)
 
 ## 학습 목표
 
@@ -223,4 +223,4 @@
 - 00-02 기계는 어떻게 학습하는가
 - 00-04 AI의 지형
 
-[목차](README.md) · 다음: 00-02 기계는 어떻게 학습하는가 →
+[목차](README.md) · [다음: 00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)

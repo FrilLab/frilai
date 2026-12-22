@@ -2,7 +2,7 @@
 
 [한국어](../../ko/00-orientation/01-what-is-ai.md) · **English**
 
-[Part index](README.md) · Next: 00-02 How does a machine learn? →
+[Part index](README.md) · [Next: 00-02 How does a machine learn? →](02-how-machines-learn.md)
 
 ## Learning objectives
 
@@ -223,4 +223,4 @@ Do not paste real contracts with personal data into a tool that you are not allo
 - 00-02 How does a machine learn?
 - 00-04 The AI landscape
 
-[Part index](README.md) · Next: 00-02 How does a machine learn? →
+[Part index](README.md) · [Next: 00-02 How does a machine learn? →](02-how-machines-learn.md)
