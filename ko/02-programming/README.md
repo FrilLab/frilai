@@ -13,6 +13,6 @@
 | 02-03 | [모듈과 실행 환경](03-modules-and-environments.md) |
 | 02-04 | [알고리즘과 복잡도](04-algorithms-and-complexity.md) |
 | 02-05 | [NumPy 배열](05-numpy-arrays.md) |
-| 02-06 | 디버깅과 테스트 |
-| 02-07 | 파일과 문자 인코딩 |
+| 02-06 | [디버깅과 테스트](06-debugging-and-testing.md) |
+| 02-07 | [파일과 문자 인코딩](07-files-and-text-encoding.md) |
 | 02-08 | 성능 기초 |
