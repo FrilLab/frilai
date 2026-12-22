@@ -556,7 +556,7 @@ The loop tries every possible divisor, which is simple but slow for large number
 - [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
 - [00-03 A first learning algorithm](../00-orientation/03-first-learning-algorithm.md)
 - [02-02 Python data structures](02-python-data-structures.md)
-- 02-03 Modules and environments
+- [02-03 Modules and environments](03-modules-and-environments.md)
 - 02-06 Debugging and testing
 
 [← 00-03 A first learning algorithm](../00-orientation/03-first-learning-algorithm.md) · [Part 02](README.md) · [02-02 Python data structures →](02-python-data-structures.md)

@@ -89,6 +89,27 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
+| module | module | 모듈 |  |  | 02-03 |  |
+| package | package | 패키지 |  | 꾸러미 | 02-03 | Import package or distribution package; say which. |
+| virtual-environment | virtual environment | 가상 환경 | venv (virtual environment) |  | 02-03 |  |
+| version-pinning | version pinning | 버전 고정 |  |  | 02-03 |  |
+| checksum | checksum | 체크섬 |  | 해시 (hash) | 02-03 | Also called a hash. |
+| algorithm | algorithm | 알고리즘 |  |  | 02-04 |  |
+| time-complexity | time complexity | 시간 복잡도 |  |  | 02-04 |  |
+| big-o-notation | big-O notation | 빅오 표기법 |  | 대문자 O 표기법 | 02-04 |  |
+| linear-search | linear search | 선형 탐색 |  | 순차 탐색 | 02-04 |  |
+| binary-search | binary search | 이진 탐색 |  | 이분 탐색 | 02-04 |  |
+| recursion | recursion | 재귀 |  |  | 02-04 |  |
+| hash-function | hash function | 해시 함수 |  |  | 02-04 |  |
+| hash-table | hash table | 해시 테이블 |  | 해시 표 | 02-04 |  |
+| array | array | 배열 | ndarray (N-dimensional array) |  | 02-05 | NumPy sense. |
+| shape | shape | 모양 |  | 형상 | 02-05 |  |
+| axis | axis | 축 |  |  | 02-05 |  |
+| data-type | data type | 데이터 자료형 | dtype (data type) | dtype | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
+| view | view | 뷰 |  |  | 02-05 | Array sharing data. |
+| reduction | reduction | 축약 |  | 리덕션 | 02-05 |  |
+| broadcasting | broadcasting | 브로드캐스팅 |  |  | 02-05 |  |
+| vectorization | vectorization | 벡터화 |  |  | 02-05 |  |
 
 ### Part 03: Mathematics for AI
 

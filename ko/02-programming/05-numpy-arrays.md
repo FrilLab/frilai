@@ -50,7 +50,7 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**2.** 아래 내용을 그 폴더에 `requirements-numpy.txt`로 저장합니다. 버전을 고정하고, PyPI가 Python 3.12–3.14용으로 게시한 파일 가운데 64비트 Windows(x86_64), macOS(arm64와 x86_64), 일반적인 Linux(x86_64와 arm64)용 파일의 SHA-256 해시를 적은 것입니다(Python Package Index, n.d.). 그대로 복사하십시오. 줄 끝의 `\`는 다음 줄로 이어진다는 뜻입니다.
+**2.** 아래 내용을 그 폴더에 `requirements-numpy.txt`로 저장합니다. 버전을 고정하고, PyPI가 Python 3.12–3.14용으로 게시한 파일 가운데 64비트 Windows(x86_64), macOS(arm64와 x86_64), 일반적인 Linux(x86_64와 arm64)용 파일의 SHA-256(Secure Hash Algorithm, 256-bit) 해시를 적은 것입니다(Python Package Index, n.d.). 그대로 복사하십시오. 줄 끝의 `\`는 다음 줄로 이어진다는 뜻입니다.
 
 ```text
 numpy==2.5.5 \
@@ -121,7 +121,7 @@ print(np.__version__)
 ### 배열, 모양, 자료형
 
 > **정의 (Definition): 배열**
-> NumPy 배열(`ndarray`)은 자료형이 모두 같은 값을 격자로 담은 것입니다. **모양(shape)** 은 각 차원의 항목 수를 담은 튜플입니다. 각 차원을 **축(axis)** 이라고 하며 0부터 번호를 매깁니다(NumPy Developers, n.d.-a).
+> NumPy 배열(`ndarray`)은 자료형이 모두 같은 값을 격자로 담은 것입니다. **모양**(shape)은 각 차원의 항목 수를 담은 튜플입니다. 각 차원을 **축**(axis)이라고 하며 0부터 번호를 매깁니다(NumPy Developers, n.d.-a).
 
 아래 내용을 `arrays.py`로 저장합니다. `np`는 NumPy를 줄여 부르는 관례적인 이름입니다.
 
@@ -348,7 +348,7 @@ $$
 
 말로 하면, 열 j의 값은 그 열의 합입니다. 축 1을 따라 더하면 열 번호에 대해 더해서 행마다 값 하나가 남습니다.
 
-열을 **표준화(standardization)** 한다는 것은 평균을 빼고 표준 편차로 나누는 것입니다. 표준 편차는 평균에서 떨어진 거리를 제곱해 평균한 값의 제곱근입니다.
+열을 **표준화**(standardization) 한다는 것은 평균을 빼고 표준 편차로 나누는 것입니다. 표준 편차는 평균에서 떨어진 거리를 제곱해 평균한 값의 제곱근입니다.
 
 $$
 z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}

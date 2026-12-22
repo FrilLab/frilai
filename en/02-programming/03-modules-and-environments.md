@@ -109,7 +109,7 @@ if __name__ == "__main__":
 
 Now save this as `use_geometry.py` **in the same folder**.
 
-<!-- ci: skip: imports geometry.py, which the reader saves from the previous block; blocks run one at a time without saved files -->
+<!-- ci: skip: imports geometry.py, which the reader saves from the previous block, and each block runs alone without saved files -->
 ```python
 import geometry
 

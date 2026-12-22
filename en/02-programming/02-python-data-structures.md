@@ -2,7 +2,7 @@
 
 [한국어](../../ko/02-programming/02-python-data-structures.md) · **English**
 
-[← 02-01 Python basics](01-python-basics.md) · [Part 02](README.md) · 02-03 Modules and environments →
+[← 02-01 Python basics](01-python-basics.md) · [Part 02](README.md) · [02-03 Modules and environments →](03-modules-and-environments.md)
 
 ## Learning objectives
 
@@ -622,9 +622,9 @@ print(add_fixed("pear"))
 ## Related chapters
 
 - [02-01 Python basics](01-python-basics.md)
-- 02-03 Modules and environments
-- 02-04 Algorithms and complexity
-- 02-05 NumPy arrays
+- [02-03 Modules and environments](03-modules-and-environments.md)
+- [02-04 Algorithms and complexity](04-algorithms-and-complexity.md)
+- [02-05 NumPy arrays](05-numpy-arrays.md)
 - 02-07 Files and text encoding
 
-[← 02-01 Python basics](01-python-basics.md) · [Part 02](README.md) · 02-03 Modules and environments →
+[← 02-01 Python basics](01-python-basics.md) · [Part 02](README.md) · [02-03 Modules and environments →](03-modules-and-environments.md)

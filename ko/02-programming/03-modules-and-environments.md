@@ -55,7 +55,7 @@
 > **정의 (Definition): 모듈**
 > 모듈(module)은 Python의 정의와 문을 담은 파일입니다. 모듈의 이름은 파일 이름에서 `.py`를 뺀 것입니다(Python Software Foundation, n.d.-a).
 
-**표준 라이브러리(standard library)** 는 Python과 함께 제공되는 모듈의 모음입니다. `import` 문을 쓰면 모듈에 있는 이름을 내 파일에서 사용할 수 있습니다. 아래 내용을 `imports.py`로 저장합니다.
+**표준 라이브러리**(standard library)는 Python과 함께 제공되는 모듈의 모음입니다. `import` 문을 쓰면 모듈에 있는 이름을 내 파일에서 사용할 수 있습니다. 아래 내용을 `imports.py`로 저장합니다.
 
 ```python
 import math  # 모듈 전체
@@ -80,7 +80,7 @@ print(first.randint(1, 100) == second.randint(1, 100))
 True
 ```
 
-마지막 줄은 머신러닝에서 필요하게 될 습관을 보여 줍니다. 같은 **시드(seed)** 를 준 난수 생성기 두 개는 같은 Python 버전에서 같은 수를 만듭니다.
+마지막 줄은 머신러닝에서 필요하게 될 습관을 보여 줍니다. 같은 **시드**(seed)를 준 난수 생성기 두 개는 같은 Python 버전에서 같은 수를 만듭니다.
 
 `import math`를 한 다음 `math.sqrt`처럼 쓰는 방식을 권합니다. 읽는 사람이 `sqrt`가 어디에서 왔는지 알 수 있습니다. `from math import *`는 눈에 보이지 않는 이름들을 끌어오므로 피하십시오(Python Software Foundation, n.d.-a).
 
@@ -109,7 +109,7 @@ if __name__ == "__main__":
 
 이제 아래 내용을 **같은 폴더**에 `use_geometry.py`로 저장합니다.
 
-<!-- ci: skip: imports geometry.py, which the reader saves from the previous block; blocks run one at a time without saved files -->
+<!-- ci: skip: imports geometry.py, which the reader saves from the previous block, and each block runs alone without saved files -->
 ```python
 import geometry
 
@@ -138,7 +138,7 @@ __main__
 
 ### 패키지
 
-**패키지(package)** 라는 말은 두 가지 뜻으로 쓰이며, 둘 다 일상적으로 사용합니다.
+**패키지**(package)라는 말은 두 가지 뜻으로 쓰이며, 둘 다 일상적으로 사용합니다.
 
 > **정의 (Definition): 패키지**
 > 1. *가져오기 패키지(import package)* 는 `email.message`처럼 점으로 연결한 이름 아래 다른 모듈들을 묶는 모듈입니다(Python Software Foundation, n.d.-a).
@@ -163,7 +163,7 @@ flowchart TD
 
 ### 버전 고정과 해시
 
-**요구 사항 파일(requirements file)** 은 프로젝트에 필요한 패키지를 한 줄에 하나씩 적은 파일입니다. 정확한 버전을 적는 것을 **버전 고정(version pinning)** 이라고 합니다.
+**요구 사항 파일**(requirements file)은 프로젝트에 필요한 패키지를 한 줄에 하나씩 적은 파일입니다. 정확한 버전을 적는 것을 **버전 고정**(version pinning)이라고 합니다.
 
 ```text
 numpy==2.5.5
@@ -171,7 +171,7 @@ numpy==2.5.5
 
 `==`를 쓰면 이 파일로 설치하는 모든 사람이 같은 버전을 받습니다. `numpy>=2.0,<3.0` 같은 줄은 범위 안의 어떤 버전이든 허용하므로, 두 사람이 서로 다른 버전을 받을 수 있습니다.
 
-버전 번호는 어떤 배포판인지를 가리킬 뿐, 받은 파일이 올바른 파일이라는 증거는 아닙니다. 그 확인을 해 주는 것이 **체크섬(checksum)**, 곧 **해시(hash)** 입니다. 파일의 바이트로부터 계산한 짧은 지문이며, 여기서는 SHA-256(Secure Hash Algorithm, 256-bit) 방식을 씁니다. pip은 내려받은 파일이 적어 둔 해시와 일치해야만 설치하도록 할 수 있습니다(The pip developers, n.d.). 02-05장에서 실제 패키지로 해 봅니다.
+버전 번호는 어떤 배포판인지를 가리킬 뿐, 받은 파일이 올바른 파일이라는 증거는 아닙니다. 그 확인을 해 주는 것이 **체크섬**(checksum), 곧 **해시**(hash)입니다. 파일의 바이트로부터 계산한 짧은 지문이며, 여기서는 SHA-256(Secure Hash Algorithm, 256-bit) 방식을 씁니다. pip은 내려받은 파일이 적어 둔 해시와 일치해야만 설치하도록 할 수 있습니다(The pip developers, n.d.). 02-05장에서 실제 패키지로 해 봅니다.
 
 ## 단계별 설명
 

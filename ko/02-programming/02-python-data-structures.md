@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/02-programming/02-python-data-structures.md)
 
-[← 02-01 파이썬 기초](01-python-basics.md) · [02부](README.md) · 02-03 모듈과 실행 환경 →
+[← 02-01 파이썬 기초](01-python-basics.md) · [02부](README.md) · [02-03 모듈과 실행 환경 →](03-modules-and-environments.md)
 
 ## 학습 목표
 
@@ -622,9 +622,9 @@ print(add_fixed("pear"))
 ## 관련 장
 
 - [02-01 파이썬 기초](01-python-basics.md)
-- 02-03 모듈과 실행 환경
-- 02-04 알고리즘과 복잡도
-- 02-05 NumPy 배열
+- [02-03 모듈과 실행 환경](03-modules-and-environments.md)
+- [02-04 알고리즘과 복잡도](04-algorithms-and-complexity.md)
+- [02-05 NumPy 배열](05-numpy-arrays.md)
 - 02-07 파일과 문자 인코딩
 
-[← 02-01 파이썬 기초](01-python-basics.md) · [02부](README.md) · 02-03 모듈과 실행 환경 →
+[← 02-01 파이썬 기초](01-python-basics.md) · [02부](README.md) · [02-03 모듈과 실행 환경 →](03-modules-and-environments.md)

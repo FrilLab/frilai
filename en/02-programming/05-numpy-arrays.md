@@ -50,7 +50,7 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**2.** Save the following as `requirements-numpy.txt` in that folder. It pins the version and lists the SHA-256 hash of each file that PyPI publishes for Python 3.12 to 3.14 on 64-bit Windows (x86_64), macOS (arm64 and x86_64) and common Linux (x86_64 and arm64) (Python Package Index, n.d.). Copy it exactly; a `\` at the end of a line means the line continues.
+**2.** Save the following as `requirements-numpy.txt` in that folder. It pins the version and lists the SHA-256 (Secure Hash Algorithm, 256-bit) hash of each file that PyPI publishes for Python 3.12 to 3.14 on 64-bit Windows (x86_64), macOS (arm64 and x86_64) and common Linux (x86_64 and arm64) (Python Package Index, n.d.). Copy it exactly; a `\` at the end of a line means the line continues.
 
 ```text
 numpy==2.5.5 \
