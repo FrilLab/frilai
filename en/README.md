@@ -5,13 +5,13 @@
 [← Project home](../README.md)
 
 > [!NOTE]
-> Only 00-02 has a draft; its code is verified on macOS only. Chapter titles below are listed without links until the chapter exists.
+> 00-01 and 00-02 are drafts; the code in 00-02 is verified on macOS only. Chapter titles below are listed without links until the chapter exists.
 
-## Next to be written: the pilot
+## The pilot
 
 | ID | Chapter | What you will do | Status |
 |---|---|---|---|
-| 00-01 | What is artificial intelligence? | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | planned |
+| 00-01 | [What is artificial intelligence?](00-orientation/01-what-is-ai.md) | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | draft |
 | 00-02 | [How does a machine learn?](00-orientation/02-how-machines-learn.md) | Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data. | draft |
 | 00-03 | A first learning algorithm | Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs. | planned |
 

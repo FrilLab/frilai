@@ -28,6 +28,17 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | artificial-intelligence | artificial intelligence | 인공지능 | AI (artificial intelligence) | | 00-01 | |
 | machine-learning | machine learning | 머신러닝 | ML (machine learning) | 기계 학습 (acceptable in formal definitions) | 00-01 | |
 | deep-learning | deep learning | 딥러닝 | DL (deep learning) | 심층 학습 | 00-01 | |
+| ai-system | AI system | AI 시스템 | | 인공지능 시스템 | 00-01 | |
+| model | model | 모델 | | 모형 | 00-01 | |
+| training | training | 학습 | | 훈련 | 00-01 | 학습 also renders "learning"; add the English at first use when the difference matters. |
+| general-purpose-ai | general-purpose AI | 범용 AI | | 범용 인공지능 (easily confused with AGI) | 00-01 | |
+| hallucination | hallucination | 환각 | | | 00-01 | |
+| benchmark | benchmark | 벤치마크 | | | 00-01 | |
+| knowledge-base | knowledge base | 지식 베이스 | | | 00-01 | |
+| logistic-regression | logistic regression | 로지스틱 회귀 | | | 05-03 | |
+| perceptron | perceptron | 퍼셉트론 | | | 06-01 | |
+| backpropagation | back-propagation | 역전파 | | | 06-02 | |
+| transformer | Transformer | 트랜스포머 | | 변환기 (not used) | 09-04 | |
 | neural-network | neural network | 신경망 | NN (neural network) | 뉴럴 네트워크 | 06-01 | |
 | loss-function | loss function | 손실 함수 | | 비용 함수 (only when the source says "cost") | 00-02 | |
 | gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
@@ -38,7 +49,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | generalization | generalization | 일반화 | | | 00-02 | |
 | example | example | 예시 | | 샘플, 예제 (예제 also means an exercise) | 00-02 | |
 | label | label | 레이블 | | 라벨, 정답 | 00-02 | Also "response" in statistics. 라벨 is used for evidence labels. |
-| model | model | 모델 | | | 00-01 | |
 | prediction | prediction | 예측 | | | 00-02 | |
 | constant-predictor | constant predictor | 상수 예측기 | | | 00-02 | |
 | training-data | training data | 학습 데이터 | | 훈련 데이터 | 00-02 | |

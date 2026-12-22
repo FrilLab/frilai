@@ -4,18 +4,18 @@ The chapter list lives only in [CURRICULUM.md](CURRICULUM.md). This file covers 
 
 | Phase | Goal | State |
 |---|---|---|
-| 0 Foundation | Curriculum, standards, chapter template | in progress |
-| 1 Pilot | Chapters 00-01, 00-02, 00-03 in both languages | not started |
+| 0 Foundation | Curriculum, standards, chapter template | done |
+| 1 Pilot | Chapters 00-01, 00-02, 00-03 in both languages | in progress |
 | 2 and later | Core parts 00–18, in prerequisite order | not planned in detail |
 | After v1 | Optional tracks 20–26 | reserved |
 
 ## Phase 0: Foundation
 
 Exit criteria:
-- [ ] Foundation pull request reviewed by agents other than its author ([Review](standards/REVIEW.md)).
-- [ ] Open decisions below recorded.
-- [ ] Small, prioritized backlog of issues with dependencies, owners and acceptance criteria.
-- [ ] Maintainer approval before merge.
+- [x] Foundation pull request reviewed by agents other than its author ([Review](standards/REVIEW.md)).
+- [x] Open decisions below recorded.
+- [x] Small, prioritized backlog of issues with dependencies, owners and acceptance criteria.
+- [x] Maintainer approval before merge.
 
 ## Phase 1: Pilot
 

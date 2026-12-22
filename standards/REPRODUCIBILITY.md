@@ -50,7 +50,10 @@ No package manifest is used. This table records only combinations that were actu
 |---|---|---|---|---|---|
 | macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.14.5 | 2.5.5 | 2.16.0 | `smoke_test.py` below, as written, in a clean venv with the documented pip commands: `smoke test passed`. Run in Forge's review. | 2026-12-22 |
 | macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.15.0 | 2.5.5 | 2.16.0 | `smoke_test.py` below, as written, in a clean venv with the documented pip commands: `smoke test passed`. Run in Forge's review. Outside the supported window. | 2026-12-22 |
-| Linux x86_64 | — | — | — | not yet tested | — |
+| Linux x86_64: Debian 13 container, **emulated on Apple M2 arm64**, `python:3.12-slim` (platform manifest `sha256:c0f2c86b…`) | 3.12.16 | 2.5.5 | 2.16.0+cpu | `smoke_test.py` below, as written, in a clean venv with the documented Linux pip commands: `smoke test passed`. Native x86_64 hardware not yet tested. Run in Forge's review. | 2026-12-22 |
+| Linux x86_64: Debian 13 container, **emulated on Apple M2 arm64**, `python:3.14-slim` (platform manifest `sha256:8548aabd…`) | 3.14.11 | 2.5.5 | 2.16.0+cpu | `smoke_test.py` below, as written, in a clean venv with the documented Linux pip commands: `smoke test passed`. Native x86_64 hardware not yet tested. Run in Forge's review. | 2026-12-22 |
+| Linux arm64: Debian 13 container, native on Apple M2, `python:3.12-slim` (platform manifest `sha256:94f81d83…`) | 3.12.16 | 2.5.5 | 2.16.0+cpu | `smoke_test.py` below, as written, in a clean venv with the documented Linux pip commands: `smoke test passed`. Level 3 platform. Run in Forge's review. | 2026-12-22 |
+| Linux arm64: Debian 13 container, native on Apple M2, `python:3.14-slim` (platform manifest `sha256:078a9749…`) | 3.14.11 | 2.5.5 | 2.16.0+cpu | `smoke_test.py` below, as written, in a clean venv with the documented Linux pip commands: `smoke test passed`. Level 3 platform. Run in Forge's review. | 2026-12-22 |
 | Windows 11 x86_64 | — | — | — | not yet tested | — |
 
 ### Setup
@@ -84,7 +87,9 @@ python -m pip install "numpy>=2.0,<3.0"
 python -m pip install "torch>=2.4,<3.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
-The macOS `pip` commands were run in Forge's review (table above). The Linux and Windows commands are **unverified**: they have not been run as written.
+The macOS `pip` commands were run in Forge's review (table above). The Linux commands were run as written in Debian 13 containers (including emulated x86_64) on 2026-12-22; native x86_64 hardware remains untested. The Windows commands are **unverified**: they have not been run as written, and Windows 11 remains untested.
+
+Some minimal Ubuntu installs need `sudo apt install python3-venv` before `python3 -m venv` (Forge's observation, not reproduced in a recorded run; not seen in `python:*-slim`).
 
 If PowerShell blocks `Activate.ps1`, run `.venv\Scripts\python.exe` directly in place of `python`, or allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 

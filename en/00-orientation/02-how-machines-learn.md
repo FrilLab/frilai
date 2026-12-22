@@ -2,7 +2,7 @@
 
 [한국어](../../ko/00-orientation/02-how-machines-learn.md) · **English**
 
-← 00-01 · [Part index](README.md) · 00-03 →
+[← 00-01](01-what-is-ai.md) · [Part index](README.md) · 00-03 →
 
 ## Learning objectives
 
@@ -423,7 +423,7 @@ To try it, replace `total = total + error * error` with `total = total + abs(err
 
 ## References
 
-- Debian Project. (n.d.). *apt-secure(8)*, Debian trixie manual pages. https://manpages.debian.org/trixie/apt/apt-secure.8.en.html
+- Debian Project. (n.d.). *apt-secure(8)*, Debian trixie manual pages. https://manpages.debian.org/trixie/apt/apt-secure.8.en.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261209023116/https://manpages.debian.org/trixie/apt/apt-secure.8.en.html)
   - Supports: APT checks a signed archive index and package checksums (it does not review signatures at package level).
   - Verified: 2026-12-22, drafting AI agent, against the trixie page. Independent check pending.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
@@ -454,4 +454,4 @@ To try it, replace `total = total + error * error` with `total = total + abs(err
 - 00-03 A first learning algorithm
 - 05-02 Linear regression (the full derivation of the update rule that 00-03 introduces)
 
-← 00-01 · [Part index](README.md) · 00-03 →
+[← 00-01](01-what-is-ai.md) · [Part index](README.md) · 00-03 →
