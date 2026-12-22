@@ -12,7 +12,7 @@ FrilAI is a free, bilingual (Korean/English), community-driven textbook that tea
 | Principle | What it means |
 |---|---|
 | From first principles | Build it with the Python standard library and NumPy before using a framework. |
-| Runs on consumer hardware | The core path targets CPU-only machines. Larger-scale work is an explicit extension. |
+| Runs on consumer hardware | The CPU graduation route (the default starting route) and the Language models path target CPU-only machines. Larger-scale work is an explicit extension. |
 | Honest evidence | Claims are sourced or labeled; measured results record how they were measured. |
 | Evaluation from the start | A baseline and held-out data appear with the first learner. |
 | Two equal languages | Korean and English have the same objectives, code, math, exercises and conclusions. |
@@ -44,5 +44,9 @@ FrilAI is a free, bilingual (Korean/English), community-driven textbook that tea
 
 | Content | License |
 |---|---|
-| Code | [MIT](LICENSE) |
-| Prose and figures | **Pending a maintainer decision.** Recommended: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| Code, including code inside Markdown fenced code blocks | MIT ([LICENSE](LICENSE)) |
+| Prose, figures and diagrams (including Mermaid diagrams) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Third-party material keeps the license stated with it. Suggested attribution for CC BY 4.0 content:
+
+> "FrilAI" by FrilLab and contributors, https://github.com/FrilLab/frilai, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: <none, or describe them>.

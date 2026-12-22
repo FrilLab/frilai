@@ -42,8 +42,13 @@ Exit criteria:
 
 | Decision | Current state |
 |---|---|
-| License for prose and figures | **Pending.** Recommended CC BY 4.0; code stays MIT. |
-| Korean register | **Pending.** Drafts use 합니다체 (recommended). |
-| Does maintainer approval count as the human bilingual check? | **Pending.** |
 | Responsible human for originality, evidence, both languages and reproducibility | **To be named** by the maintainer, before merge. |
-| Glossary terms marked † in [Terminology](standards/TERMINOLOGY.md) | **Pending.** |
+| Glossary terms marked † in [Terminology](standards/TERMINOLOGY.md) | Contested; awaiting maintainer confirmation. |
+
+## Decided (2026-12-22)
+
+| Decision | Outcome |
+|---|---|
+| License | Code MIT ([LICENSE](LICENSE)); prose, figures and diagrams [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Korean register | 합니다체 for body text ([Editorial](standards/EDITORIAL.md#voice)) |
+| Human bilingual check | The maintainer's merge approval counts as that check ([Review](standards/REVIEW.md#who-reviews)) |

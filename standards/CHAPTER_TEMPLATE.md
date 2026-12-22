@@ -11,7 +11,7 @@ Headings are fixed and appear in this order. **Required** sections are in every 
 | — | `# <Title>` | `# <제목>` | Required | Title, language line, navigation |
 | 1 | `## Learning objectives` | `## 학습 목표` | Required | 3–6 verifiable "you will be able to…" items |
 | 2 | `## Prerequisites` | `## 선수 지식` | Required | Chapter IDs, matching the registry; "none" for 00-01 |
-| 3 | `## Compute and environment` | `## 실행 환경과 계산 자원` | Required if there is code | Tier (plus any [chapter-scoped library](REPRODUCIBILITY.md#dependency-tiers) and its pinned version), CPU/GPU, RAM, disk, time, OS notes, downloads |
+| 3 | `## Compute and environment` | `## 실행 환경과 계산 자원` | Required if there is code | Tier (plus any [chapter-scoped libraries](REPRODUCIBILITY.md#dependency-tiers) and their pinned versions), CPU/GPU, RAM, disk, time, OS notes, downloads |
 | 4 | `## Motivation and intuition` | `## 동기와 직관` | Required | Why it matters |
 | 5 | `## Key terms` | `## 핵심 용어` | Required if new terms | Glossary terms with first-use form |
 | 6 | `## Concepts and definitions` | `## 개념과 정의` | Required | Labeled definitions and simplifications |

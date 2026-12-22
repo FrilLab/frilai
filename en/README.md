@@ -52,7 +52,7 @@ The shortest route to the core graduation project (18-01). It needs no chapter f
 - **00**: 00-01, 00-02, 00-03
 - **02**: 02-01, 02-02, 02-03, 02-05, 02-06, 02-07
 - **03**: 03-01, 03-02, 03-03, 03-05, 03-07, 03-08, 03-09, 03-10, 03-11
-- **04**: 04-01, 04-02, 04-04
+- **04**: 04-01, 04-02, 04-03
 - **05**: 05-01, 05-02, 05-03, 05-04, 05-05
 - **06**: 06-01, 06-02, 06-03
 - **14**: 14-01
@@ -63,7 +63,7 @@ The shortest route to the core graduation project (18-01). It needs no chapter f
 
 | Path | Route |
 |---|---|
-| CPU graduation | The route above, ending at 18-01 |
+| CPU graduation (**default starting route**) | The route above, ending at 18-01 |
 | Language models | 00 → 02–05 (01 and 03 as needed) → 06 → 08 → 09 → 10 → 12 → 14 → 15, with 05-04 and 16 for evaluation |
 | Vision first | 00 → 02–06 → 07 → 11 (07-07 also needs 09-04; 11-07 also needs 07-07 and 10-03) |
 | Systems | Language models path, with 01 in depth and 14 |

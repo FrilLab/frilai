@@ -41,4 +41,12 @@ Open an issue with the scope, prerequisites, why it does not fit an existing cha
 ## Review and license
 
 - Pull requests are reviewed against [Review](standards/REVIEW.md). You cannot approve your own work.
-- Code is [MIT](LICENSE). The license for prose and figures is **not yet decided** (recommended: CC BY 4.0). You may be asked to confirm the chosen license before your text is merged.
+- Contributions are accepted under both licenses, according to what they are:
+
+| Content | License |
+|---|---|
+| Code, including code inside Markdown fenced code blocks | MIT ([LICENSE](LICENSE)) |
+| Everything else: prose, figures and diagrams (including Mermaid diagrams) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+- By submitting a contribution you agree to license it this way. Submit only material you have the right to license; mark third-party material with its own license.
+- Suggested attribution: "FrilAI" by FrilLab and contributors, https://github.com/FrilLab/frilai, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), with a note of any changes.

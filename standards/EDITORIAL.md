@@ -5,11 +5,11 @@
 | Rule | Detail |
 |---|---|
 | Address the reader | "you" in English. |
-| Korean register | 합니다체 in body text. **Pending maintainer decision** (alternative: 한다체). |
+| Korean register | 합니다체 in body text (본문은 합니다체로 씁니다). Headings, table cells and short list items may use noun forms (제목, 표의 셀, 짧은 목록 항목은 명사형으로 써도 됩니다). |
 | Plain style | Define a term before using it. One new idea per section. Short sentences, active voice. |
 | No hype or anthropomorphism | Write "the model outputs", not "the model thinks". |
 | Date volatile claims | For example "as of 2026-12". |
-| Vendor neutral | Applies to services and lock-in: do not require a hosted service, account or paid product; name one only when necessary, with an open alternative. The teaching libraries the book chose (Python, NumPy, PyTorch and [chapter-scoped mappings](REPRODUCIBILITY.md#dependency-tiers)) may be required. |
+| Vendor neutral | Applies to services and lock-in: do not require a hosted service, account or paid product; name one only when necessary, with an open alternative. The teaching libraries the book chose (Python, NumPy, PyTorch and [chapter-scoped libraries](REPRODUCIBILITY.md#dependency-tiers)) may be required. |
 
 ## Bilingual equivalence
 

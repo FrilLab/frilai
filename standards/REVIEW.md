@@ -4,8 +4,8 @@
 
 - No agent or contributor approves material they authored or materially changed.
 - Every merge needs **both** sign-off from an independent agent and maintainer approval. The independent agent is never the author. A reviewer does not sign off a section they materially wrote; another reviewer covers it.
-- **Responsible human:** to be named by the maintainer before merge.
-- **Human bilingual check: pending decision.** Whether maintainer approval counts as that check is not yet decided. Until it is, state in the pull request whether a human bilingual check happened.
+- **Responsible human:** every pull request names a responsible human before merge. (Status note for the Phase 0 foundation draft only: still to be named by the maintainer.)
+- **Human bilingual check:** the maintainer's merge approval counts as the human Korean/English bilingual check.
 - If the reviewed commit changes, recheck the affected gates.
 
 Record every sign-off in the pull request:

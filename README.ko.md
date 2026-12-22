@@ -12,7 +12,7 @@ FrilAI는 AI 모델을 직접 이해하고, 구현하고, 학습시키고, 평�
 | 원칙 | 의미 |
 |---|---|
 | 기본 원리부터 | 프레임워크를 쓰기 전에 Python 표준 라이브러리와 NumPy로 직접 만듭니다. |
-| 일반 소비자용 하드웨어에서 실행 | 핵심 경로는 CPU만 있는 컴퓨터를 기준으로 합니다. 더 큰 규모의 작업은 명시적인 확장 과정입니다. |
+| 일반 소비자용 하드웨어에서 실행 | CPU 졸업 경로(초보자 기본 권장 경로)와 언어 모델 경로는 CPU만 있는 컴퓨터를 기준으로 합니다. 더 큰 규모의 작업은 명시적인 확장 과정입니다. |
 | 정직한 근거 | 주장에는 출처나 라벨을 붙이고, 측정 결과에는 측정 방법을 기록합니다. |
 | 처음부터 평가 | 첫 번째 학습 모델부터 기준 모델(baseline)과 평가용으로 따로 둔 데이터(held-out data)를 사용합니다. |
 | 대등한 두 언어 | 한국어판과 영어판은 학습 목표, 코드, 수식, 연습 문제, 결론이 같습니다. |
@@ -44,5 +44,9 @@ FrilAI는 AI 모델을 직접 이해하고, 구현하고, 학습시키고, 평�
 
 | 대상 | 라이선스 |
 |---|---|
-| 코드 | [MIT](LICENSE) |
-| 본문과 그림 | **메인테이너의 결정을 기다리는 중입니다.** 권장안: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| 코드(Markdown 펜스 코드 블록 안의 코드 포함) | MIT([LICENSE](LICENSE)) |
+| 본문, 그림, 다이어그램(Mermaid 다이어그램 포함) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+제3자 자료에는 해당 자료에 명시된 라이선스가 적용됩니다. CC BY 4.0 콘텐츠의 권장 저작자 표시 문구는 다음과 같습니다.
+
+> "FrilAI" by FrilLab and contributors, https://github.com/FrilLab/frilai, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: <none, or describe them>.

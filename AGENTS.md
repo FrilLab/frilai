@@ -15,16 +15,17 @@ These rules apply to any AI agent, and to people using AI tools on this reposito
 - Do the assigned task only. No mass chapter generation and no placeholder files.
 - Do not add build systems, package manifests, CI or applications unless the maintainer asks.
 - Do not change `LICENSE`.
-- Do not decide open questions (license, Korean register, contested terms). Keep them visibly open.
+- Do not decide open questions (the responsible human, contested † terms). Keep them visibly open.
 
 ## Bilingual equivalence
 
 - Change `ko/` and `en/` together.
 - Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record.
-- Do not claim a human bilingual check that did not happen.
+- Do not claim a human bilingual check that did not happen. The maintainer's merge approval counts as that check.
 
 ## Rights
 
+- Code, including code inside Markdown fenced code blocks, is MIT ([LICENSE](LICENSE)). Prose, figures and diagrams (including Mermaid diagrams) are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contributions are accepted under both.
 - Prefer original prose and diagrams.
 - For third-party material record creator, source, license or permission, changes and attribution. A citation is not permission to reuse.
 - Review code, weights, tokenizer and data separately, each at a specific revision: terms for access, training, modification, redistribution and use. Check research-only, noncommercial and gated terms against the actual exercise.

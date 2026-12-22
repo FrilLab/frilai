@@ -44,6 +44,7 @@ flowchart TD
   P06 --> P13["13 RL"]
   P05 --> P14["14 Inference and Systems"]
   P05 --> P15["15 Applications"]
+  P06 --> P09
   P04 --> P18["18 Capstones"]
   P05 --> P18
   P06 --> P18
@@ -80,7 +81,7 @@ flowchart TD
   T20 -.-> T26
 ```
 
-**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. The capstones (18) each have different prerequisites. Tracks 20 to 26 are reserved.
+**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. Computing (01) opens from 00 and feeds training (12) and inference (14). Evaluation (16) and research (17) can start after 05, and parts of 16 also draw on 10; both feed the capstones (18), which each have different prerequisites. Tracks 20 to 26 are reserved.
 
 ## CPU graduation route (to 18-01)
 
@@ -89,7 +90,7 @@ The shortest route to the core graduation project. It needs no chapter from part
 - **00**: 00-01, 00-02, 00-03
 - **02**: 02-01, 02-02, 02-03, 02-05, 02-06, 02-07
 - **03**: 03-01, 03-02, 03-03, 03-05, 03-07, 03-08, 03-09, 03-10, 03-11
-- **04**: 04-01, 04-02, 04-04
+- **04**: 04-01, 04-02, 04-03
 - **05**: 05-01, 05-02, 05-03, 05-04, 05-05
 - **06**: 06-01, 06-02, 06-03
 - **14**: 14-01
@@ -103,14 +104,14 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 00 | 01, 02, 03 (03 works well alongside 02) | none |
 | 05 | 16-01, 17-01, 17-03 | none |
 | 06 | 07-01–07-06, 08-01–08-08, 13-01–13-06 | 07-07 also needs 09-04; 13-07 also needs 12-05 |
-| 10 | 12-01–12-10, 14-01–14-07 | 12-02 (and so 12-03 onward) also needs 08-03; 12-07, 12-09, 12-10, 14-02 and 14-03 need chapters from 01; 14-04 needs 06-09; 14-05 needs 09-07 |
+| 10 | 12-01–12-10, 14-01–14-07 | 12-02 (and so 12-03–12-09) also needs 08-03; 12-07, 12-09, 12-10, 14-02 and 14-03 need chapters from 01; 14-04 needs 06-09; 14-05 needs 09-07 (and so 02-04) |
 | 07 and 10 | 11-01–11-08 | 11-04 also needs 06-09; 11-05 also needs 03-06 |
 
 ## Suggested paths
 
 | Path | Route |
 |---|---|
-| CPU graduation | The route above, ending at 18-01 |
+| CPU graduation (**default starting route**) | The route above, ending at 18-01 |
 | Language models | 00 → 02–05 (01 and 03 as needed) → 06 → 08 → 09 → 10 → 12 → 14 → 15, with 05-04 and 16 for evaluation |
 | Vision first | 00 → 02–06 → 07 → 11 (07-07 also needs 09-04; 11-07 also needs 07-07 and 10-03) |
 | Systems | Language models path, with 01 in depth and 14; later tracks 20, 22, 26 |
@@ -173,8 +174,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 |---|---|---|---|---|---|---|---|---|
 | 04-01 | data-collection | Data collection | 데이터 수집 | Sources, sampling, consent, licensing at collection time. | 02-02 | planned | — | — |
 | 04-02 | data-cleaning | Data cleaning | 데이터 정제 | Deterministic checks and cleaning: types, ranges, Unicode normalization, finding missing values and outliers, grouping duplicates. Nothing is fitted here. | 02-07, 04-01 | planned | — | — |
-| 04-03 | feature-engineering | Feature engineering | 특성 공학 | Fitted steps after the split: imputation, outlier thresholds, encoding, scaling, constructed features; fitted on training data only. | 04-04 | planned | — | — |
-| 04-04 | splits-and-leakage | Splits and leakage | 데이터 분할과 누수 | Train/validation/test, cross-validation, group and temporal splits (duplicate groups stay together), leakage patterns; split before any fitted cleaning or preprocessing. | 02-05, 04-01 | planned | — | — |
+| 04-03 | splits-and-leakage | Splits and leakage | 데이터 분할과 누수 | Train/validation/test, cross-validation, group and temporal splits (duplicate groups stay together), leakage patterns; split before any fitted cleaning or preprocessing. | 02-05, 04-01, 04-02 | planned | — | — |
+| 04-04 | feature-engineering | Feature engineering | 특성 공학 | Fitted steps after the split: imputation, outlier thresholds, encoding, scaling, constructed features; fitted on training data only. | 04-02, 04-03 | planned | — | — |
 | 04-05 | bias-and-representativeness | Bias and representativeness | 편향과 대표성 | Sampling, label and measurement bias; data slices. | 04-01 | planned | — | — |
 | 04-06 | documentation-and-provenance | Documentation and provenance | 문서화와 출처 관리 | Datasheets and data cards, lineage, dataset versioning. | 04-01 | planned | — | — |
 | 04-07 | korean-and-multilingual-data | Korean and multilingual data | 한국어와 다국어 데이터 | Script, spacing (eojeol), encodings, available corpora and their licenses. | 02-07, 04-01 | planned | — | — |
@@ -184,10 +185,10 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 05-01 | problem-framing | Problem framing | 문제 정의 | Supervised and unsupervised learning, regression and classification, baselines. | 00-03, 02-05, 03-08, 04-02, 04-04 | planned | — | — |
+| 05-01 | problem-framing | Problem framing | 문제 정의 | Supervised and unsupervised learning, regression and classification, baselines. | 00-03, 02-05, 03-08, 04-02, 04-03 | planned | — | — |
 | 05-02 | linear-regression | Linear regression | 선형 회귀 | Residuals, closed form (assumes full column rank; otherwise a stable least-squares solver) and gradient descent, from scratch in NumPy; full derivation of the 00-03 update rule. | 03-02, 03-03, 03-05, 03-11, 05-01 | planned | — | — |
 | 05-03 | logistic-regression | Logistic regression | 로지스틱 회귀 | Logits, sigmoid, cross-entropy computed stably from logits, from scratch. | 03-07, 03-09, 03-10, 05-02 | planned | — | — |
-| 05-04 | evaluation-fundamentals | Evaluation fundamentals | 평가의 기초 | Metrics, confusion matrix, class prevalence, calibration (intro), thresholds, error bars, error analysis. | 03-08, 04-04, 05-03 | planned | — | — |
+| 05-04 | evaluation-fundamentals | Evaluation fundamentals | 평가의 기초 | Metrics, confusion matrix, class prevalence, calibration (intro), thresholds, error bars, error analysis. | 03-08, 04-03, 05-03 | planned | — | — |
 | 05-05 | generalization-and-regularization | Generalization and regularization | 일반화와 정규화(regularization) | Bias–variance, over- and underfitting, L1/L2. | 05-04 | planned | — | — |
 | 05-06 | neighbors-trees-ensembles | Neighbors, trees and ensembles | 최근접 이웃, 트리, 앙상블 | kNN, decision trees, random forests, boosting. | 05-05 | planned | — | — |
 | 05-07 | kernels-and-svm | Kernels and SVMs | 커널과 SVM | Margins, kernels, SVM. | 03-03, 05-05 | planned | — | — |
@@ -276,7 +277,7 @@ The shortest route to the core graduation project. It needs no chapter from part
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
 | 12-01 | training-regimes | Training regimes | 학습 방식 | From scratch vs continued pretraining vs fine-tuning vs inference only. | 10-03 | planned | — | — |
-| 12-02 | tokenizer-training | Tokenizer training | 토크나이저 학습 | Training a BPE or Unigram tokenizer, including Korean; fit on the training corpus only. | 04-04, 08-03 | planned | — | — |
+| 12-02 | tokenizer-training | Tokenizer training | 토크나이저 학습 | Training a BPE or Unigram tokenizer, including Korean; fit on the training corpus only. | 04-03, 08-03 | planned | — | — |
 | 12-03 | pretraining | Pretraining | 사전 학습 | Data pipeline, duplicates and contamination, objective, monitoring; small-scale pretraining. | 10-05, 12-01, 12-02 | planned | — | — |
 | 12-04 | fine-tuning | Fine-tuning | 미세 조정 | Full fine-tuning, catastrophic forgetting. | 12-03 | planned | — | — |
 | 12-05 | instruction-tuning | Instruction tuning | 지시 튜닝 | Supervised fine-tuning data formats, chat templates, data quality. | 12-04 | planned | — | — |
@@ -352,9 +353,9 @@ Each capstone can start as soon as its own prerequisites are done. Smaller build
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 18-01 | core-graduation-project | Core graduation project | 핵심 졸업 프로젝트 | On CPU: train a small model, evaluate it against a baseline, analyze failures, serve it locally. | 04-04, 05-04, 06-03, 15-05 | planned | — | — |
+| 18-01 | core-graduation-project | Core graduation project | 핵심 졸업 프로젝트 | On CPU: train a small model, evaluate it against a baseline, analyze failures, serve it locally. | 04-03, 05-04, 06-03, 15-05 | planned | — | — |
 | 18-02 | bilingual-mini-lm | Bilingual mini language model | 이중 언어 미니 언어 모델 | From random initialization: tokenizer, Transformer, pretraining, 3-seed ablation. | 12-02, 12-03, 12-08, 16-03, 17-03 | planned | — | — |
-| 18-03 | fine-tune-open-model | Fine-tune an open model | 공개 모델 미세 조정 | Fine-tune an openly licensed model with PEFT and evaluate it (`T2 + peft`). | 12-06, 16-01, 16-08 | planned | — | — |
+| 18-03 | fine-tune-open-model | Fine-tune an open model | 공개 모델 미세 조정 | Fine-tune an openly licensed model with PEFT and evaluate it (`T2 + transformers, peft`). | 12-06, 16-01, 16-08 | planned | — | — |
 | 18-04 | local-document-assistant | Local document assistant | 로컬 문서 도우미 | Offline: quantized inference, retrieval and evaluation. | 14-03, 14-06, 15-03, 16-01 | planned | — | — |
 
 ## Optional tracks (reserved, post-v1)

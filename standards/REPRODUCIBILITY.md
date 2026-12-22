@@ -11,7 +11,12 @@ Every chapter with code declares one tier and imports nothing from a higher tier
 | T2 | T1 + PyTorch (CPU by default) |
 | T3 | T2 + a scoped local runtime (`tokenizers`, `sentencepiece`, `llama.cpp` CLI) |
 
-**Chapter-scoped library mapping.** When mapping to a library is the objective, one chapter may add it on top of its tier, written for example `T1 + scikit-learn` (05-10) or `T2 + peft` (18-03). The chapter pins the version in its Compute and environment section and in its Verification Record. The library does not become part of the tier for any other chapter.
+**Chapter-scoped libraries.** When a named library, or a small coupled set, is part of the chapter's stated objective, that chapter may add it on top of its tier, written for example `T1 + scikit-learn` (05-10) or `T2 + transformers, peft` (18-03).
+
+- Declare every package the chapter imports directly, and pin each in its Compute and environment section.
+- Record the pinned and the resolved transitive versions in the Verification Record.
+- Load models safely: safetensors weights, `trust_remote_code=False`, a pinned revision.
+- The libraries do not become part of the tier for any other chapter.
 
 ## Version policy
 
@@ -43,8 +48,8 @@ No package manifest is used. This table records only combinations that were actu
 
 | Platform | Python | NumPy | PyTorch | What was run | Date |
 |---|---|---|---|---|---|
-| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.15.0 | 2.5.5 | 2.16.0 | Full install from PyPI in a temporary environment and a NumPy↔PyTorch smoke test, as reported by a review (not the script below). Outside the supported window. | 2026-12-22 |
-| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.14.5 | 2.5.5 | 2.16.0 | **Dry run only**, PyTorch from the CPU index: resolved to binary wheels; nothing installed or executed. Reported by a review. | 2026-12-22 |
+| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.14.5 | 2.5.5 | 2.16.0 | `smoke_test.py` below, as written, in a clean venv with the documented pip commands: `smoke test passed`. Run in Forge's review. | 2026-12-22 |
+| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.15.0 | 2.5.5 | 2.16.0 | `smoke_test.py` below, as written, in a clean venv with the documented pip commands: `smoke test passed`. Run in Forge's review. Outside the supported window. | 2026-12-22 |
 | Linux x86_64 | — | — | — | not yet tested | — |
 | Windows 11 x86_64 | — | — | — | not yet tested | — |
 
@@ -79,7 +84,7 @@ python -m pip install "numpy>=2.0,<3.0"
 python -m pip install "torch>=2.4,<3.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
-**Unverified:** these setup commands have not been run as written.
+The macOS `pip` commands were run in Forge's review (table above). The Linux and Windows commands are **unverified**: they have not been run as written.
 
 If PowerShell blocks `Activate.ps1`, run `.venv\Scripts\python.exe` directly in place of `python`, or allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
@@ -110,10 +115,11 @@ print("torch", torch.__version__)
 print("smoke test passed")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: to be recorded · **OS**: to be recorded
-> - **Hardware**: CPU only · **Seed and determinism**: `Seed: none (deterministic)`
+> **Verification Record** · `status: verified` · `2026-12-22` (run in Forge's review; macOS only)
+> - **Env**: Python `3.14.5` and `3.15.0` (separate venvs), NumPy `2.5.5`, PyTorch `2.16.0` · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2, 8 GB RAM` · **Seed and determinism**: `Seed: none (deterministic)`
 > - **Command**: `python smoke_test.py`
+> - **Observed**: `smoke test passed` (both versions)
 > - **Acceptable variation**: version lines differ; the assertions and the last line do not
 
 ## Hardware budget
@@ -206,7 +212,12 @@ M0, M1 and M2 are strictly sequential. M3–M6 follow the prerequisite graph in 
 3. **Gradient descent (00-03).** On a documented fixture with a stated learning rate, training loss decreases at each step; the finite-difference slope matches the update's slope within a stated tolerance; held-out loss is reported beside the 00-02 baseline on the same inputs. Beating the baseline is not required.
 4. **Numerics (B03).** At smooth points, analytic and numerical gradients differ by less than 1e-6 (float64). The ReLU derivative at 0 is a documented convention, tested separately (a centered difference gives 0.5 there). Softmax of `[1000.0, 1001.0]` has no `nan` or `inf`.
 
-**Diffusion check (M4, proposed).** With fixed data and seeds, compare 2,000 generated 2D points with 2,000 held-out real points by the symmetric mean nearest-neighbor distance. Pass when, on each of 3 seeds, it is at most 1.5 times the same distance between two independent real samples of that size.
+**Diffusion check (M4, proposed and unmeasured).** Fix the 2D data distribution, the training set and the seeds. Draw two disjoint held-out real samples, A and B, of 2,000 points each, and generate 2,000 points G. Report all of the following on each of 3 seeds.
+
+1. **Distribution distance.** Sliced 2-Wasserstein distance: project both point sets onto the same 128 seeded random unit directions; on each direction, take the root mean square difference of the sorted projections; report the root mean square over directions. Compare d(G, A) with the real-to-real baseline d(B, A).
+2. **Anti-memorization.** For each point in G and in B, find the Euclidean (L2) distance to its nearest training point. Exact copies of training points fail. Report both distributions; G sitting markedly closer to the training set than B does indicates memorization.
+
+No pass threshold is set yet. Before the check is used, calibrate the limits for both parts from measurements: they must accept independent real samples and reject deliberately broken generators (collapsed or dropped modes, shrunken variance, copied training points).
 
 ## Safe artifacts
 
