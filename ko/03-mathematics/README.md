@@ -10,9 +10,9 @@
 |---|---|
 | 03-01 | [표기법과 함수](01-notation-and-functions.md) |
 | 03-02 | [벡터와 행렬](02-vectors-and-matrices.md) |
-| 03-03 | 행렬 분해 |
-| 03-04 | 텐서 |
-| 03-05 | 도함수와 기울기 |
+| 03-03 | [행렬 분해](03-matrix-decompositions.md) |
+| 03-04 | [텐서](04-tensors.md) |
+| 03-05 | [도함수와 기울기](05-derivatives-and-gradients.md) |
 | 03-06 | 다변수 미적분 |
 | 03-07 | 확률 |
 | 03-08 | 통계 |

@@ -37,6 +37,8 @@
 - [02-03 모듈과 실행 환경](02-programming/03-modules-and-environments.md): 모듈을 가져오고 직접 만들며, 가상 환경으로 프로젝트의 패키지를 분리합니다.
 - [02-04 알고리즘과 복잡도](02-programming/04-algorithms-and-complexity.md): 연산 횟수를 세고 빅오 표기법을 사용하며, 탐색, 정렬, 재귀, 해싱을 알아봅니다.
 - [02-05 NumPy 배열](02-programming/05-numpy-arrays.md): NumPy를 설치하고 배열의 모양, 축약, 브로드캐스팅, 벡터화를 다룹니다.
+- [02-06 디버깅과 테스트](02-programming/06-debugging-and-testing.md): 트레이스백을 읽고 디버거를 사용하며 `unittest`로 테스트를 작성합니다.
+- [02-07 파일과 문자 인코딩](02-programming/07-files-and-text-encoding.md): 텍스트, CSV, JSON, 이진 파일을 저장하고 불러오며 한글을 정규화합니다.
 
 ### 03부: AI를 위한 수학
 
@@ -44,6 +46,9 @@
 
 - [03-01 표기법과 함수](03-mathematics/01-notation-and-functions.md): 집합, 함수, 합, 로그를 읽고 이 책의 기호를 찾아봅니다.
 - [03-02 벡터와 행렬](03-mathematics/02-vectors-and-matrices.md): 벡터와 행렬을 계산하고, 평면에서 어떤 일을 하는지 살펴봅니다.
+- [03-03 행렬 분해](03-mathematics/03-matrix-decompositions.md): 작은 행렬에서 랭크, 사영, 최소제곱법, 고유벡터, 특잇값 분해를 다룹니다.
+- [03-04 텐서](03-mathematics/04-tensors.md): 축이 몇 개든 다룰 수 있는 배열, 축약, einsum 표기를 익힙니다.
+- [03-05 도함수와 기울기](03-mathematics/05-derivatives-and-gradients.md): 연쇄 법칙으로 미분하고, 기울기를 만들어 수치로 확인합니다.
 
 ### 04부: 데이터와 데이터셋
 
