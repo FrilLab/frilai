@@ -40,6 +40,11 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 ### Part 03: Mathematics for AI
 
+[Part index](03-mathematics/README.md)
+
+- [03-01 Notation and functions](03-mathematics/01-notation-and-functions.md): Read sets, functions, sums and logarithms, and look up the book's symbols.
+- [03-02 Vectors and matrices](03-mathematics/02-vectors-and-matrices.md): Compute with vectors and matrices, and see what they do in the plane.
+
 ### Part 04: Data and Datasets
 
 ### Part 05: Classical Machine Learning

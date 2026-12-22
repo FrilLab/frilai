@@ -40,6 +40,11 @@
 
 ### 03부: AI를 위한 수학
 
+[03부 목차](03-mathematics/README.md)
+
+- [03-01 표기법과 함수](03-mathematics/01-notation-and-functions.md): 집합, 함수, 합, 로그를 읽고 이 책의 기호를 찾아봅니다.
+- [03-02 벡터와 행렬](03-mathematics/02-vectors-and-matrices.md): 벡터와 행렬을 계산하고, 평면에서 어떤 일을 하는지 살펴봅니다.
+
 ### 04부: 데이터와 데이터셋
 
 ### 05부: 고전 머신러닝

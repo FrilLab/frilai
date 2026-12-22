@@ -34,6 +34,7 @@ flowchart TD
   P00["00 Orientation"] --> P01["01 Computing"]
   P00 --> P02["02 Programming"]
   P00 --> P03["03 Mathematics"]
+  P02 -.->|"03-02, 03-07"| P03
   P02 --> P04["04 Data"]
   P02 --> P05["05 Classical ML"]
   P03 --> P05
@@ -81,7 +82,7 @@ flowchart TD
   T20 -.-> T26
 ```
 
-**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. Computing (01) opens from 00 and feeds training (12) and inference (14). Evaluation (16) and research (17) can start after 05, and parts of 16 also draw on 10; both feed the capstones (18), which each have different prerequisites. Tracks 20 to 26 are reserved.
+**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. Mathematics (03) opens from 00, and from 03-02 on it also draws on programming (02). From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. Computing (01) opens from 00 and feeds training (12) and inference (14). Evaluation (16) and research (17) can start after 05, and parts of 16 also draw on 10; both feed the capstones (18), which each have different prerequisites. Tracks 20 to 26 are reserved.
 
 ## CPU graduation route (to 18-01)
 
@@ -101,7 +102,7 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | After completing | Can run alongside each other | Exceptions |
 |---|---|---|
-| 00 | 01, 02, 03 (03 works well alongside 02) | none |
+| 00 | 01, 02, 03 (02 and 03 can run side by side) | 03-02 to 03-11 need 02-02 |
 | 05 | 16-01, 17-01, 17-03 | none |
 | 06 | 07-01–07-06, 08-01–08-08, 13-01–13-06 | 07-07 also needs 09-04; 13-07 also needs 12-05 |
 | 10 | 12-01–12-10, 14-01–14-07 | 12-02 (and so 12-03–12-09) also needs 08-03; 12-07, 12-09, 12-10, 14-02 and 14-03 need chapters from 01; 14-04 needs 06-09; 14-05 needs 09-07 (and so 02-04) |
@@ -156,13 +157,13 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01 | planned | — | — |
-| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 03-01 | planned | — | — |
+| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01, 00-02 | draft | — | — |
+| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 02-02, 03-01 | draft | — | — |
 | 03-03 | matrix-decompositions | Matrix decompositions | 행렬 분해 | Rank, eigendecomposition, SVD, projections, least squares. | 03-02 | planned | — | — |
 | 03-04 | tensors | Tensors | 텐서 | N-dimensional arrays, shapes, contractions, einsum notation. | 03-02 | planned | — | — |
 | 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | planned | — | — |
 | 03-06 | multivariable-calculus | Multivariable calculus | 다변수 미적분 | Jacobians, Hessians, Taylor approximation, basic matrix calculus. | 03-05 | planned | — | — |
-| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 03-01 | planned | — | — |
+| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 02-02, 03-01 | planned | — | — |
 | 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | planned | — | — |
 | 03-09 | information-theory | Information theory | 정보 이론 | Entropy, cross-entropy, KL divergence, mutual information. | 03-07 | planned | — | — |
 | 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | planned | — | — |
