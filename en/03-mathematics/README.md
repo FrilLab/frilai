@@ -13,9 +13,9 @@ This part builds the mathematics that the rest of the book uses, starting from h
 | 03-03 | [Matrix decompositions](03-matrix-decompositions.md) |
 | 03-04 | [Tensors](04-tensors.md) |
 | 03-05 | [Derivatives and gradients](05-derivatives-and-gradients.md) |
-| 03-06 | Multivariable calculus |
-| 03-07 | Probability |
-| 03-08 | Statistics |
+| 03-06 | [Multivariable calculus](06-multivariable-calculus.md) |
+| 03-07 | [Probability](07-probability.md) |
+| 03-08 | [Statistics](08-statistics.md) |
 | 03-09 | Information theory |
 | 03-10 | [Numerical stability](10-numerical-stability.md) |
 | 03-11 | [Optimization](11-optimization.md) |

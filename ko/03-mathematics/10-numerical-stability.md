@@ -18,7 +18,7 @@
 
 - [03-05 도함수와 기울기](05-derivatives-and-gradients.md)
 
-코드는 [02-01](../02-programming/01-python-basics.md)과 [02-02](../02-programming/02-python-data-structures.md)의 Python을 사용합니다. 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
+코드는 [02-01](../02-programming/01-python-basics.md)과 [02-02](../02-programming/02-python-data-structures.md)의 Python을 사용합니다.
 
 ## 실행 환경과 계산 자원
 
@@ -26,7 +26,11 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 35분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램은 Python 3.10 이상에서 실행됩니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다. 이 절차는 3.12–3.14 버전을 설치합니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다.
+
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -119,12 +123,12 @@ $$
 
 유한 차분의 오차는 두 부분으로 이루어집니다(Baydin et al., 2018, Sec. 2.1).
 
-- **절단 오차**(truncation error). $h$가 0이 아니어서 생깁니다. $h$를 줄이면 함께 줄어듭니다. 전진 차분에서는 $h$에, 중심 차분에서는 $h^2$에 비례합니다.
+- **절단 오차**(truncation error). $h$가 0이 아니어서 생깁니다. $h$를 줄이면 함께 줄어듭니다. 전진 차분에서는 $h$에, 중앙 차분에서는 $h^2$에 비례합니다.
 - **반올림 오차**. $f(x + h)$와 $f(x - h)$를 약 16자리로 저장해서 생깁니다. 가까운 두 수를 빼면 옳은 자릿수가 조금만 남고, 작은 $h$로 나누면 틀린 부분이 커집니다. $h$가 작아질수록 커집니다.
 
-> **가정 (Assumption):** $x$, $f$와 그 도함수들의 크기가 모두 1 정도이고, $u \approx 10^{-16}$이 반올림의 상대 단위라고 합니다. 그러면 오차는 전진 차분에서 대략 $h + u / h$, 중심 차분에서 대략 $h^2 + u / h$입니다.
+> **가정 (Assumption):** $x$, $f$와 그 도함수들의 크기가 모두 1 정도이고, $u \approx 10^{-16}$이 반올림의 상대 단위라고 합니다. 그러면 오차는 전진 차분에서 대략 $h + u / h$, 중앙 차분에서 대략 $h^2 + u / h$입니다.
 
-두 부분은 전진 차분에서 $h \approx \sqrt{u} \approx 10^{-8}$, 중심 차분에서 $h \approx u^{1/3} \approx 5 \times 10^{-6}$ 근처에서 균형을 이룹니다. 이는 자릿수 수준의 어림이며 정확한 최적값이 아닙니다. $x$나 $f$의 크기가 1과 많이 다르면 여러 $h$를 시험합니다.
+두 부분은 전진 차분에서 $h \approx \sqrt{u} \approx 10^{-8}$, 중앙 차분에서 $h \approx u^{1/3} \approx 5 \times 10^{-6}$ 근처에서 균형을 이룹니다. 이는 자릿수 수준의 어림이며 정확한 최적값이 아닙니다. $x$나 $f$의 크기가 1과 많이 다르면 여러 $h$를 시험합니다.
 
 > **단순화 (Simplification):** 이 차수를 테일러 전개에서 유도하지 않습니다. 테일러 근사는 03-06 다변수 미적분에서 다룹니다.
 
@@ -344,7 +348,7 @@ h 1e-12 check False
 check of wrong formula False
 ```
 
-어림한 대로 전진 차분의 오차는 $h = 10^{-8}$ 근처에서, 중심 차분의 오차는 $h = 10^{-6}$ 근처에서 가장 작습니다. 더 작은 간격은 오히려 나쁩니다. 기울기 확인에서 간격 $10^{-1}$은 절단 오차 때문에, $10^{-12}$는 반올림 오차 때문에 실패합니다.
+어림한 대로 전진 차분의 오차는 $h = 10^{-8}$ 근처에서, 중앙 차분의 오차는 $h = 10^{-6}$ 근처에서 가장 작습니다. 더 작은 간격은 오히려 나쁩니다. 기울기 확인에서 간격 $10^{-1}$은 절단 오차 때문에, $10^{-12}$는 반올림 오차 때문에 실패합니다.
 
 확인은 한 점에서 두 계산을 정해 둔 허용 오차 안에서 비교하는 일입니다. 통과는 증거이지 증명이 아닙니다.
 
@@ -458,7 +462,7 @@ from logits 1000.0
 ## 참고 문헌
 
 - Baydin, A. G., Pearlmutter, B. A., Radul, A. A., and Siskind, J. M. (2018). Automatic differentiation in machine learning: A survey. *Journal of Machine Learning Research, 18*(153), 1–43. https://jmlr.org/papers/v18/17-468.html
-  - Supports: 간격에 따른 유한 차분의 절단 오차와 반올림 오차, 중심 차분의 차수(Sec. 2.1, Eqs. 1–2, Fig. 3).
+  - Supports: 간격에 따른 유한 차분의 절단 오차와 반올림 오차, 중앙 차분의 차수(Sec. 2.1, Eqs. 1–2, Fig. 3).
 - Blanchard, P., Higham, D. J., and Higham, N. J. (2021). Accurately computing the log-sum-exp and softmax functions. *IMA Journal of Numerical Analysis, 41*(4), 2311–2330. https://doi.org/10.1093/imanum/draa038 · open version (MIMS EPrint 2019.16): https://eprints.maths.manchester.ac.uk/2728/1/paper.pdf
   - Supports: log-sum-exp와 소프트맥스의 정의와 기울기 관계(Sec. 1), 수 형식의 한계와 오버플로 문턱(Tables 1.1, 1.2), 조건수(Sec. 2), 이동 알고리즘(Sec. 4). 위치는 공개판 기준.
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html))

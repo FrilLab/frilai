@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/03-mathematics/05-derivatives-and-gradients.md)
 
-[← 03-04 텐서](04-tensors.md) · [03부](README.md) · 03-06 다변수 미적분 →
+[← 03-04 텐서](04-tensors.md) · [03부](README.md) · [03-06 다변수 미적분 →](06-multivariable-calculus.md)
 
 ## 학습 목표
 
@@ -18,15 +18,17 @@
 
 - [03-02 벡터와 행렬](02-vectors-and-matrices.md)
 
-코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
-
 ## 실행 환경과 계산 자원
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 40분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다.
+
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -48,7 +50,7 @@
 
 ### 도함수
 
-직선 $y = 3x + 1$의 기울어진 정도(slope)는 3입니다. 오른쪽으로 1 갈 때마다 $y$가 3 커집니다. 곡선은 점마다 그 정도가 다릅니다. 점 $x$에서 이를 재려면, 작은 거리 $h$만큼 떨어진 둘째 점을 잡고 두 점을 잇는 직선의 것을 계산합니다.
+직선 $y = 3x + 1$의 기울어진 정도(slope)는 3입니다. 오른쪽으로 1 갈 때마다 $y$가 3 커집니다. 곡선은 점마다 그 정도가 다릅니다. 점 $x$에서 이를 재려면, 작은 거리 $h$만큼 떨어진 둘째 점을 잡고 두 점을 잇는 직선의 기울어진 정도를 계산합니다.
 
 $$
 \frac{f(x + h) - f(x)}{h}
@@ -325,18 +327,16 @@ theta [0.0, 0.0] loss 2.0 gradient [-6.0, -2.0] check True
 theta [0.6, 0.2] loss 0.32 gradient [0.8, 0.8] check True
 ```
 
-이 프로그램에는 처음 보는 Python 문법이 있을 수 있습니다.
+이 프로그램에는 [02-02 파이썬 자료 구조](../02-programming/02-python-data-structures.md)에서 다루지 않은 Python 문법이 있습니다.
 
 | 코드 | 뜻 |
 |---|---|
 | `forward(cube, 2.0, h)` | 함수를 다른 함수에 넘기면, 그 함수 안에서 `f`라는 이름으로 호출함 |
-| `h=1e-5` | 호출할 때 `h`를 주지 않으면 쓰는 값. `1e-5`는 $10^{-5}$ |
+| `1e-5` | 수 $10^{-5}$ |
 | `list(point)` | 리스트의 복사본 |
-| `[... for value in values]` | 반복문으로 만드는 리스트 |
 | `zip(u, v)` | 두 리스트를 나란히 훑음 |
 | `all(...)` | 모든 항목이 참이면 참 |
 | `sum(...)` | 모든 항목을 더함 |
-| `directions.items()` | 표 `directions`의 (이름, 값) 쌍 |
 | `abs(x)` | 절댓값 |
 
 `h 1e-15` 줄은 참값 12 대신 10.66을 출력합니다. 반올림 오차가 결과를 지배한 것입니다.
@@ -436,7 +436,7 @@ print(central(abs, 0.0, 0.001))
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
   - Supports: 극한으로서의 도함수와 합, 곱, 연쇄 법칙(Sec. 5.1), 편도함수, 행벡터로 쓴 기울기, 다변수 연쇄 법칙(Sec. 5.2), 음의 기울기 방향의 경사 하강법과 걸음 크기의 영향(Sec. 7.1). 무료 PDF, 2024-01-15 초안.
-- NIST. (2026). *Digital library of mathematical functions* (Release 1.2.9, Sec. 4.7). National Institute of Standards and Technology. https://dlmf.nist.gov/4.7 (accessed 2026-12-22; [archived copy of Release 1.2.8](https://web.archive.org/web/20261215152825/https://dlmf.nist.gov/4.7))
+- NIST. (2026). *Digital library of mathematical functions* (Release 1.2.9, Sec. 4.7). National Institute of Standards and Technology. https://dlmf.nist.gov/4.7 (접속일 2026-12-22; [Release 1.2.8 보존 사본](https://web.archive.org/web/20261215152825/https://dlmf.nist.gov/4.7))
   - Supports: 자연로그와 지수함수의 도함수(Eqs. 4.7.1, 4.7.7).
 
 ## 관련 장
@@ -444,8 +444,8 @@ print(central(abs, 0.0, 0.001))
 - [00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md)
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 - [03-03 행렬 분해](03-matrix-decompositions.md)
-- 03-06 다변수 미적분
+- [03-06 다변수 미적분](06-multivariable-calculus.md)
 - 03-10 수치 안정성
 - 03-11 최적화
 
-[← 03-04 텐서](04-tensors.md) · [03부](README.md) · 03-06 다변수 미적분 →
+[← 03-04 텐서](04-tensors.md) · [03부](README.md) · [03-06 다변수 미적분 →](06-multivariable-calculus.md)

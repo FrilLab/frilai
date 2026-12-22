@@ -17,7 +17,7 @@
 
 - [03-05 도함수와 기울기](05-derivatives-and-gradients.md)
 
-이 장은 [00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md)에서 맞춘 직선으로 돌아갑니다. 코드는 [02-01](../02-programming/01-python-basics.md)과 [02-02](../02-programming/02-python-data-structures.md)의 Python을 사용합니다. 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
+이 장은 [00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md)에서 맞춘 직선으로 돌아갑니다. 코드는 [02-01](../02-programming/01-python-basics.md)과 [02-02](../02-programming/02-python-data-structures.md)의 Python을 사용합니다.
 
 ## 실행 환경과 계산 자원
 
@@ -25,7 +25,11 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 40분, 연습 문제는 별도. 프로그램은 몇 초 안에 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램은 Python 3.10 이상에서 실행됩니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다. 이 절차는 3.12–3.14 버전을 설치합니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다.
+
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -327,7 +331,7 @@ beta 0.7 first step with loss below 1e-6: 46
 
 여기서는 모멘텀이 더 적은 걸음을 필요로 합니다. 이는 이 함수와 이 $\beta$ 값에 대한 관찰이며 일반적인 약속이 아닙니다. $\beta$나 보폭이 나쁘면 모멘텀이 더 느리거나 불안정해질 수 있습니다.
 
-마지막 블록은 SGD를 실행합니다. `random.seed`로 순서를 고정하고, 예시를 고를 때 `random.random()`만 사용합니다. Python은 이후 버전에서도 같은 seed에 대해 `random()`이 같은 순서를 내는 것을 보장합니다(Python Software Foundation, n.d.). 둘째 데이터는 00-03 연습 문제 6의 학습 점 네 개이며 한 직선 위에 있지 않습니다.
+마지막 블록은 SGD를 실행합니다. `random.seed`로 순서를 고정하고, 예시를 고를 때 `random.random()`만 사용합니다. Python은 이후 버전에서도 같은 시드에 대해 `random()`이 같은 순서를 내는 것을 보장합니다(Python Software Foundation, n.d.). 둘째 데이터는 00-03 연습 문제 6의 학습 점 네 개이며 한 직선 위에 있지 않습니다.
 
 <!-- ci: continues -->
 ```python
@@ -391,7 +395,7 @@ noisy, decaying rate, steps 20000 distance 4.4e-03
 - 잡음이 있는 데이터에서 상수 학습률로는 걸음을 늘려도 점이 확실히 더 가까워지지 않습니다. 답 주변의 영역 안에서 계속 움직입니다.
 - 학습률을 줄여 가면, 이 실행에서는 걸음이 늘수록 거리가 줄어듭니다.
 
-이는 seed 하나로 한 번씩 실행한 것입니다. 정리는 모든 무작위 선택에 대한 평균에 관한 것이므로, 한 번의 실행은 그보다 크거나 작을 수 있습니다.
+이는 시드 하나로 한 번씩 실행한 것입니다. 정리는 모든 무작위 선택에 대한 평균에 관한 것이므로, 한 번의 실행은 그보다 크거나 작을 수 있습니다.
 
 이 프로그램에는 처음 보는 Python 문법이 있을 수 있습니다.
 
@@ -412,7 +416,7 @@ noisy, decaying rate, steps 20000 distance 4.4e-03
 | 손실이 커지거나 `inf`, `nan`이 됨 | 보폭이 너무 큼 | 줄이기. 10배 작은 값 시험 |
 | 학습이 매우 느림 | 보폭이 너무 작거나 나쁜 조건의 문제 | 더 큰 보폭, 입력의 크기 조정, 모멘텀 시험 |
 | SGD 손실이 더 줄지 않고 흔들림 | 상수 보폭의 잡음 바닥값 | 보폭을 점점 줄이거나 미니배치를 키우기 |
-| 두 실행의 결과가 다름 | seed를 고정하지 않았거나 출발점이 다름 | seed를 정하고 기록 |
+| 두 실행의 결과가 다름 | 시드를 고정하지 않았거나 출발점이 다름 | 시드를 정하고 기록 |
 | "경사 하강법은 전체 최솟값을 찾는다"는 생각 | 볼록성을 말없이 가정함 | 함수가 볼록한지 밝히기 |
 | 정리가 어긋난 것처럼 보임 | 가정이 성립하지 않거나, 평균의 한계를 한 번의 실행과 비교 | 가정을 하나씩 확인 |
 
@@ -432,7 +436,7 @@ noisy, decaying rate, steps 20000 distance 4.4e-03
 3. ★★ 학습 점 $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 6)$에서 평균 제곱 오차의 헤세 행렬은 행이 $(7, 3)$과 $(3, 2)$입니다. $L$, $\mu$, 그리고 경사 하강법이 수렴하는 학습률의 상한을 구하십시오.
 4. ★★ 00-03 데이터에서 $(w, b) = (0, 0)$부터 $\gamma = 0.08$, $\beta = 0.5$로 모멘텀 두 걸음을 손으로 계산하십시오. 속도는 0에서 시작합니다.
 5. ★★ 볼록하고 $L$-매끄러운 함수에서 $\lVert \mathbf{x}_0 - \mathbf{x}^{\ast} \rVert^2 = 2$입니다. $\gamma = 0.08 \le 1 / L$일 때, 정리로 초과분이 0.01 이하임을 보장하려면 몇 걸음이 필요합니까?
-6. ★★★ 잡음 있는 데이터에서 seed 0–19로 SGD를 실행해 $(1.6, 1.1)$까지 거리의 제곱의 평균을 돌려주는 함수를 `optimization.py`에 추가하십시오. 학습률 0.02와 0.005를 2000걸음과 8000걸음에서 비교하십시오. 무엇이 보입니까?
+6. ★★★ 잡음 있는 데이터에서 시드 0–19로 SGD를 실행해 $(1.6, 1.1)$까지 거리의 제곱의 평균을 돌려주는 함수를 `optimization.py`에 추가하십시오. 학습률 0.02와 0.005를 2000걸음과 8000걸음에서 비교하십시오. 무엇이 보입니까?
 
 ## 풀이
 
@@ -514,7 +518,7 @@ rate 0.005 steps 8000 mean squared distance 2.6e-04
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html)) · https://www.deeplearningbook.org/contents/optimization.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261121041640/https://www.deeplearningbook.org/contents/optimization.html))
   - Supports: 헤세 행렬의 조건수와 느린 경사 하강법(Sec. 4.3.1), SGD, 미니배치, 줄어드는 보폭(Sec. 8.3.1), 모멘텀(Sec. 8.3.2).
 - Python Software Foundation. (n.d.). *Python 3.14 documentation: random — Generate pseudo-random numbers*. https://docs.python.org/3.14/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261217211621/https://docs.python.org/3.14/library/random.html))
-  - Supports: 같은 seed에 대해 `random()`이 같은 순서를 계속 낸다는 것("Notes on Reproducibility" 절).
+  - Supports: 같은 시드에 대해 `random()`이 같은 순서를 계속 낸다는 것("Notes on Reproducibility" 절).
 
 ## 관련 장
 

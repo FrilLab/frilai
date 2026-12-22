@@ -18,7 +18,7 @@ After this chapter you will be able to:
 
 - [03-02 Vectors and matrices](02-vectors-and-matrices.md)
 
-You need the formula for the roots of a quadratic equation, $\lambda^2 + p\lambda + q = 0$. To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
+You need the formula for the roots of a quadratic equation, $\lambda^2 + p\lambda + q = 0$.
 
 ## Compute and environment
 
@@ -26,7 +26,11 @@ You need the formula for the roots of a quadratic equation, $\lambda^2 + p\lambd
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
+The program needs Python 3.10 or later.
+
+## Before you start
+
+To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -168,7 +172,7 @@ $$
 
 Each $\mathbf{u}_i \mathbf{v}_i^\top$ is a column times a row, a matrix of rank 1. Keeping only the first $k$ terms gives the closest matrix of rank at most $k$, in the sense of the next paragraph (the Eckart–Young theorem, Deisenroth et al., 2020, Sec. 4.6).
 
-The error, measured as the largest stretch of the difference, is $\sigma_{k+1}$. Small singular values therefore mark parts that can be dropped. This is the idea behind compressing data and behind low-rank methods for large models.
+For $k < r$, the error, measured as the largest stretch of the difference, is $\sigma_{k+1}$. Small singular values therefore mark parts that can be dropped. This is the idea behind compressing data and behind low-rank methods for large models.
 
 ## Step by step
 
@@ -367,15 +371,12 @@ second piece [[1.5, -1.5], [-0.5, 0.5]]
 sum of pieces [[3.0, 0.0], [4.0, 5.0]]
 ```
 
-Some Python in this program is new since 03-02.
+Some Python in this program goes beyond [02-02 Python data structures](../02-programming/02-python-data-structures.md).
 
 | Code | Meaning |
 |---|---|
-| `[u_j * v_j for u_j, v_j in zip(u, v)]` | A list built by a loop: one item for each pair |
 | `sum(...)` | Add up all the items |
 | `zip(*matrix)` | `*` passes each row as a separate argument, so `zip` walks down the columns |
-| `row[:]` | A copy of the list `row` |
-| `continue`, `break` | Go to the next round of the loop; leave the loop |
 | `(a, b), (c, d) = matrix` | Name the four entries of a matrix with two rows |
 | `math.hypot(s, t)` | $\sqrt{s^2 + t^2}$ |
 

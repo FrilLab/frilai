@@ -97,6 +97,30 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | speedup | speedup | 속도 향상비 | | | 01-03 | |
 | amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+| latency | latency | 지연 시간 | | | 01-04 | |
+| bandwidth | bandwidth | 대역폭 | | | 01-04 | |
+| floating-point-operation | floating-point operation | 부동소수점 연산 | FLOP (floating-point operation) | | 01-04 | |
+| arithmetic-intensity | arithmetic intensity | 연산 강도 | | 산술 강도 | 01-04 | |
+| memory-bound | memory-bound | 메모리 바운드 | | | 01-04 | |
+| compute-bound | compute-bound | 연산 바운드 | | | 01-04 | |
+| roofline-model | roofline model | 루프라인 모델 | | | 01-04 | |
+| shell | shell | 셸 | | 쉘 | 01-05 | |
+| command | command | 명령 | | | 01-05 | |
+| file-system | file system | 파일 시스템 | | | 01-05 | |
+| directory | directory | 디렉터리 | | 디렉토리; 폴더 (folder, also used) | 01-05 | |
+| path | path | 경로 | | | 01-05 | |
+| absolute-path | absolute path | 절대 경로 | | | 01-05 | |
+| relative-path | relative path | 상대 경로 | | | 01-05 | |
+| working-directory | working directory | 작업 디렉터리 | | | 01-05 | |
+| redirection | redirection | 리디렉션 | | | 01-05 | |
+| pipe | pipe | 파이프 | | | 01-05 | |
+| environment-variable | environment variable | 환경 변수 | | | 01-05 | |
+| version-control | version control | 버전 관리 | | | 01-06 | |
+| repository | repository | 저장소 | | 리포지토리 | 01-06 | |
+| commit | commit | 커밋 | | | 01-06 | |
+| working-tree | working tree | 작업 트리 | | | 01-06 | |
+| staging-area | staging area | 스테이징 영역 | | | 01-06 | |
+| branch | branch | 브랜치 | | | 01-06 | |
 
 ### Part 02: Programming Fundamentals
 
@@ -120,11 +144,50 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
+| module | module | 모듈 |  |  | 02-03 |  |
+| package | package | 패키지 |  | 꾸러미 | 02-03 | Import package or distribution package; say which. |
+| virtual-environment | virtual environment | 가상 환경 | venv (virtual environment) |  | 02-03 |  |
+| version-pinning | version pinning | 버전 고정 |  |  | 02-03 |  |
+| checksum | checksum | 체크섬 |  | 해시 (hash) | 02-03 | Also called a hash. |
+| algorithm | algorithm | 알고리즘 |  |  | 02-04 |  |
+| time-complexity | time complexity | 시간 복잡도 |  |  | 02-04 |  |
+| big-o-notation | big-O notation | 빅오 표기법 |  | 대문자 O 표기법 | 02-04 |  |
+| linear-search | linear search | 선형 탐색 |  | 순차 탐색 | 02-04 |  |
+| binary-search | binary search | 이진 탐색 |  | 이분 탐색 | 02-04 |  |
+| recursion | recursion | 재귀 |  |  | 02-04 |  |
+| hash-function | hash function | 해시 함수 |  |  | 02-04 |  |
+| hash-table | hash table | 해시 테이블 |  | 해시 표 | 02-04 |  |
+| array | array | 배열 | ndarray (N-dimensional array) |  | 02-05 | NumPy sense. |
+| shape | shape | 모양 |  | 형상 | 02-05 |  |
+| axis | axis | 축 |  |  | 02-05 |  |
+| data-type | data type | 데이터 자료형 | dtype (data type) | 데이터 타입 | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
+| view | view | 뷰 |  |  | 02-05 | Array sharing data. |
+| reduction | reduction | 축약 |  | 리덕션 | 02-05 |  |
+| broadcasting | broadcasting | 브로드캐스팅 |  |  | 02-05 |  |
+| vectorization | vectorization | 벡터화 |  |  | 02-05 |  |
+| bug | bug | 버그 | | 오류 (the wider word) | 02-06 | |
+| exception | exception | 예외 | | | 02-06 | Programming sense. |
+| traceback | traceback | 트레이스백 | | 역추적 | 02-06 | |
+| debugger | debugger | 디버거 | | | 02-06 | |
+| breakpoint | breakpoint | 중단점 | | 브레이크포인트 | 02-06 | |
+| assertion | assertion | 단언 | | 어서션 | 02-06 | The `assert` statement is 단언문 or `assert` 문. |
+| unit-test | unit test | 단위 테스트 | | 유닛 테스트 | 02-06 | |
+| test-case | test case | 테스트 케이스 | | | 02-06 | |
+| byte | byte | 바이트 | | | 02-07 | |
+| text-file | text file | 텍스트 파일 | | | 02-07 | |
+| binary-file | binary file | 이진 파일 | | 바이너리 파일 | 02-07 | |
+| code-point | code point | 코드 포인트 | | 코드점 | 02-07 | |
+| character-encoding | character encoding | 문자 인코딩 | | 부호화 | 02-07 | |
+| utf-8 | UTF-8 | UTF-8 | UTF (Unicode Transformation Format) | | 02-07 | |
+| csv | comma-separated values | CSV | CSV (comma-separated values) | | 02-07 | |
+| json | JavaScript Object Notation | JSON | JSON (JavaScript Object Notation) | | 02-07 | |
+| unicode-normalization | Unicode normalization | 유니코드 정규화 | | | 02-07 | NFC composed, NFD decomposed. Distinct from scaling data, also called 정규화. |
 
 ### Part 03: Mathematics for AI
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
+| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
 | codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |
@@ -136,7 +199,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
-| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
 | stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
 | linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
@@ -151,7 +213,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
-| axis | axis | 축 | | | 03-04 | |
 | contraction | contraction | 축약 | | | 03-04 | |
 | einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
 | derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
@@ -170,6 +231,27 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | convergence | convergence | 수렴 | | | 03-11 | diverge 발산. |
 | minibatch | minibatch | 미니배치 | | | 03-11 | |
 | momentum | momentum | 모멘텀 | | 관성 | 03-11 | |
+| jacobian | Jacobian | 야코비 행렬 | | 자코비안 | 03-06 | Matrix of first partial derivatives. |
+| hessian | Hessian | 헤세 행렬 | | 헤시안 | 03-06 | Matrix of second partial derivatives. |
+| taylor-approximation | Taylor approximation | 테일러 근사 | | | 03-06 | |
+| random-variable | random variable | 확률 변수 | | 랜덤 변수 | 03-07 | |
+| probability-distribution | probability distribution | 확률 분포 | | | 03-07 | |
+| conditional-probability | conditional probability | 조건부 확률 | | | 03-07 | |
+| independence | independence | 독립 | | | 03-07 | Of events or random variables. Not linear independence (선형 독립, 03-03). |
+| bayes-rule | Bayes' rule | 베이즈 정리 | | 베이즈 규칙 | 03-07 | Also "Bayes' theorem". |
+| base-rate | base rate | 기저율 | | 기본 비율 | 03-07 | |
+| expected-value | expected value | 기댓값 | | 기대치 | 03-07 | |
+| variance | variance | 분산 | | | 03-07 | |
+| population | population | 모집단 | | | 03-08 | |
+| statistical-sample | sample | 표본 | | 샘플 | 03-08 | The observed part of a population. One item is an example (예시). |
+| estimator | estimator | 추정량 | | | 03-08 | The value for one sample is the estimate (추정값). |
+| standard-error | standard error | 표준 오차 | | | 03-08 | |
+| likelihood | likelihood | 가능도 | | 우도 | 03-08 | |
+| maximum-likelihood-estimation | maximum likelihood estimation | 최대 가능도 추정 | MLE (maximum likelihood estimation) | 최대우도추정 | 03-08 | |
+| confidence-interval | confidence interval | 신뢰 구간 | | | 03-08 | |
+| null-hypothesis | null hypothesis | 귀무가설 | | 영가설 | 03-08 | |
+| p-value | p-value | p값 | | 유의 확률 | 03-08 | |
+| bootstrap | bootstrap | 부트스트랩 | | | 03-08 | |
 
 ### Part 04: Data and Datasets
 

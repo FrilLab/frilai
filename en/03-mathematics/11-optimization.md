@@ -17,7 +17,7 @@ After this chapter you will be able to:
 
 - [03-05 Derivatives and gradients](05-derivatives-and-gradients.md)
 
-This chapter returns to the line fitted in [00-03 A first learning algorithm](../00-orientation/03-first-learning-algorithm.md). The code uses the Python of [02-01](../02-programming/01-python-basics.md) and [02-02](../02-programming/02-python-data-structures.md). To run it, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
+This chapter returns to the line fitted in [00-03 A first learning algorithm](../00-orientation/03-first-learning-algorithm.md). The code uses the Python of [02-01](../02-programming/01-python-basics.md) and [02-02](../02-programming/02-python-data-structures.md).
 
 ## Compute and environment
 
@@ -25,7 +25,11 @@ This chapter returns to the line fitted in [00-03 A first learning algorithm](..
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes within seconds | None after Python is installed |
 
-The program runs on Python 3.10 or later. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed), which install a release from 3.12 to 3.14.
+The program needs Python 3.10 or later.
+
+## Before you start
+
+To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
