@@ -9,7 +9,7 @@
 After this chapter you will be able to:
 
 - say the order and shape of an array and count its entries
-- pick out entries and slices, and sum along a chosen axis
+- pick out entries and slices, and sum along a chosen axis (one direction of the array)
 - compute a contraction of two arrays over a shared index
 - read and write einsum notation for common operations
 - say how reshaping differs from transposing
@@ -18,15 +18,17 @@ After this chapter you will be able to:
 
 - [03-02 Vectors and matrices](02-vectors-and-matrices.md)
 
-To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
-
 ## Compute and environment
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 30 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
+The program needs Python 3.10 or later.
+
+## Before you start
+
+To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -272,7 +274,7 @@ position 8 value 9
 error: size mismatch for k
 ```
 
-Some Python in this program may be new.
+Some Python in this program goes beyond [02-02 Python data structures](../02-programming/02-python-data-structures.md).
 
 | Code | Meaning |
 |---|---|
@@ -281,9 +283,8 @@ Some Python in this program may be new.
 | `(len(t),) + shape(t[0])` | Join two tuples |
 | `def entry(out_index):` inside `einsum` | A function defined inside another one can use its variables |
 | `build(sizes, entry)` | A function can be passed to another function, which then calls it |
-| `[... for letter in summed]` | A list built by a loop |
 | `dict(zip(output, out_index))` | A table from each output letter to its index |
-| `range(*...)`, `itertools.product(*ranges)` | `*` passes the items of a list as separate arguments |
+| `itertools.product(*ranges)` | `*` passes the items of a list as separate arguments |
 | `sizes.setdefault(letter, size)` | Return the stored size of the letter, storing `size` first if there is none |
 | `raise ValueError(...)` | Stop with an error message |
 | `try:` and `except ValueError as error:` | If the indented lines raise this error, run the lines under `except` instead of stopping |
@@ -382,7 +383,7 @@ False
 ## References
 
 - Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362. https://doi.org/10.1038/s41586-020-2649-2 · https://arxiv.org/abs/2006.10256
-  - Supports: shape and axes of an array, and row-major or column-major storage order (the section on NumPy arrays; arXiv v1).
+  - Supports: shape and axes of an array, and row-major or column-major storage order (section "NumPy arrays").
 - Kolda, T. G., and Bader, B. W. (2009). Tensor decompositions and applications. *SIAM Review*, 51(3), 455–500. https://doi.org/10.1137/07070111X · https://www.kolda.net/publication/TensorReview.pdf
   - Supports: a tensor as a multidimensional array and its difference from tensors in physics (Sec. 1); order (Sec. 2); multiplication of a tensor by a matrix along one axis (Sec. 2.5).
 - NumPy Developers. (2025). *numpy.einsum* (NumPy 2.4 manual). https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261102183234/https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html))

@@ -18,15 +18,17 @@ After this chapter you will be able to:
 
 - [03-02 Vectors and matrices](02-vectors-and-matrices.md)
 
-To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
-
 ## Compute and environment
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
+The program needs Python 3.10 or later.
+
+## Before you start
+
+To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -325,18 +327,16 @@ theta [0.0, 0.0] loss 2.0 gradient [-6.0, -2.0] check True
 theta [0.6, 0.2] loss 0.32 gradient [0.8, 0.8] check True
 ```
 
-Some Python in this program may be new.
+Some Python in this program goes beyond [02-02 Python data structures](../02-programming/02-python-data-structures.md).
 
 | Code | Meaning |
 |---|---|
 | `forward(cube, 2.0, h)` | A function is passed to another function, which calls it as `f` |
-| `h=1e-5` | The value used when the caller gives no `h`; `1e-5` means $10^{-5}$ |
+| `1e-5` | The number $10^{-5}$ |
 | `list(point)` | A copy of the list |
-| `[... for value in values]` | A list built by a loop |
 | `zip(u, v)` | Walk two lists side by side |
 | `all(...)` | True if every item is true |
 | `sum(...)` | Add up all the items |
-| `directions.items()` | The pairs of name and value in the table `directions` |
 | `abs(x)` | The absolute value |
 
 The line with `h 1e-15` prints 10.66 where the true value is 12: rounding has taken over.

@@ -9,7 +9,7 @@
 이 장을 마치면 다음을 할 수 있습니다.
 
 - 배열의 차수와 모양을 말하고 원소의 수 세기
-- 원소와 슬라이스를 골라내고, 고른 축을 따라 합하기
+- 원소와 슬라이스를 골라내고, 고른 축(axis, 배열의 한 방향)을 따라 합하기
 - 첨자를 공유하는 두 배열의 축약 계산하기
 - 자주 쓰는 연산을 einsum 표기로 읽고 쓰기
 - 모양 바꾸기(reshape)와 전치의 차이 말하기
@@ -18,15 +18,17 @@
 
 - [03-02 벡터와 행렬](02-vectors-and-matrices.md)
 
-코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
-
 ## 실행 환경과 계산 자원
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다.
+
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -272,7 +274,7 @@ position 8 value 9
 error: size mismatch for k
 ```
 
-이 프로그램에는 처음 보는 Python 문법이 있을 수 있습니다.
+이 프로그램에는 [02-02 파이썬 자료 구조](../02-programming/02-python-data-structures.md)에서 다루지 않은 Python 문법이 있습니다.
 
 | 코드 | 뜻 |
 |---|---|
@@ -281,9 +283,8 @@ error: size mismatch for k
 | `(len(t),) + shape(t[0])` | 튜플 두 개를 이어 붙임 |
 | `einsum` 안의 `def entry(out_index):` | 함수 안에서 정의한 함수는 바깥 함수의 변수를 쓸 수 있음 |
 | `build(sizes, entry)` | 함수를 다른 함수에 넘기면 그 함수가 대신 호출함 |
-| `[... for letter in summed]` | 반복문으로 만드는 리스트 |
 | `dict(zip(output, out_index))` | 결과의 문자마다 첨자를 대응시킨 표 |
-| `range(*...)`, `itertools.product(*ranges)` | `*`는 리스트의 항목을 하나씩 따로 인자로 넘김 |
+| `itertools.product(*ranges)` | `*`는 리스트의 항목을 하나씩 따로 인자로 넘김 |
 | `sizes.setdefault(letter, size)` | 문자의 저장된 크기를 돌려주며, 없으면 `size`를 먼저 저장함 |
 | `raise ValueError(...)` | 오류 메시지를 내며 멈춤 |
 | `try:`와 `except ValueError as error:` | 들여 쓴 줄에서 이 오류가 나면 멈추지 않고 `except` 아래를 실행함 |
@@ -382,10 +383,10 @@ False
 ## 참고 문헌
 
 - Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362. https://doi.org/10.1038/s41586-020-2649-2 · https://arxiv.org/abs/2006.10256
-  - Supports: 배열의 모양과 축, 행 우선 또는 열 우선 저장 순서(NumPy 배열을 다룬 절, arXiv v1).
+  - Supports: 배열의 모양과 축, 행 우선 또는 열 우선 저장 순서("NumPy arrays" 절).
 - Kolda, T. G., and Bader, B. W. (2009). Tensor decompositions and applications. *SIAM Review*, 51(3), 455–500. https://doi.org/10.1137/07070111X · https://www.kolda.net/publication/TensorReview.pdf
   - Supports: 다차원 배열로서의 텐서와 물리학의 텐서와의 차이(Sec. 1), 차수(Sec. 2), 한 축을 따른 텐서와 행렬의 곱(Sec. 2.5).
-- NumPy Developers. (2025). *numpy.einsum* (NumPy 2.4 manual). https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261102183234/https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html))
+- NumPy Developers. (2025). *numpy.einsum* (NumPy 2.4 manual). https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html (접속일 2026-12-22; [보존 사본](https://web.archive.org/web/20261102183234/https://numpy.org/doc/2.4/reference/generated/numpy.einsum.html))
   - Supports: 결과를 명시하는 첨자 문자열과, 어떤 문자에 대해 더하는지.
 
 ## 관련 장

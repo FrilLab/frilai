@@ -112,6 +112,7 @@ GitHub removes a backslash in front of ASCII punctuation before the math rendere
 | Vector (column by default) | bold lowercase | $\mathbf{x} \in \mathbb{R}^d$ |
 | Matrix | bold uppercase | $\mathbf{W}$ |
 | Higher-order tensor | bold uppercase with stated shape | $\mathbf{X}$ with shape $(n, c, h, w)$ |
+| Natural numbers | start at 1 | $\mathbb{N} = \lbrace 1, 2, 3, \ldots \rbrace$ |
 | Dataset | calligraphic | $\mathcal{D} = \lbrace (\mathbf{x}^{(i)}, y^{(i)}) \rbrace_{i=1}^{n}$ |
 | Example index | parenthesized superscript | $\mathbf{x}^{(i)}$ |
 | Sizes | examples, features, classes, sequence length | $n$, $d$, $k$, $T$ |

@@ -16,9 +16,8 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
+- [02-02 Python data structures](../02-programming/02-python-data-structures.md)
 - [03-01 Notation and functions](01-notation-and-functions.md)
-
-To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
 
 ## Compute and environment
 
@@ -26,7 +25,9 @@ To run the code, use the setup in [00-02 How does a machine learn?](../00-orient
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes within a few seconds | None after Python is installed |
 
-The program needs Python 3.10 or later. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
+## Before you start
+
+To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -366,7 +367,7 @@ Two agreeing flags raise the probability from about 15% to about 77%. The assump
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
   - Supports: sample space, events and random variables (Sec. 6.1.2); discrete and continuous distributions (Sec. 6.2); sum rule, product rule, Bayes' theorem and the names of its parts (Sec. 6.3); expected value, variance, sums of random variables and independence (Sec. 6.4). Free PDF, draft of 2024-01-15.
-- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.12 documentation). https://docs.python.org/3.12/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261218004033/https://docs.python.org/3.12/library/random.html))
+- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.14 documentation). https://docs.python.org/3.14/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261217211621/https://docs.python.org/3.14/library/random.html))
   - Supports: the range of `random.random()` and the reproducibility of its sequence for a fixed seed (sections "Real-valued distributions" and "Notes on Reproducibility").
 
 ## Related chapters

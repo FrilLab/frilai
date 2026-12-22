@@ -16,9 +16,8 @@
 
 ## 선수 지식
 
+- [02-02 파이썬 자료 구조](../02-programming/02-python-data-structures.md)
 - [03-01 표기법과 함수](01-notation-and-functions.md)
-
-코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
 
 ## 실행 환경과 계산 자원
 
@@ -26,7 +25,9 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 40분, 연습 문제는 별도. 프로그램은 몇 초 안에 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.10 이상이 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -366,7 +367,7 @@ print(once, twice, round(float(twice), 4))
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
   - Supports: 표본 공간, 사건, 확률 변수(Sec. 6.1.2), 이산 분포와 연속 분포(Sec. 6.2), 합의 규칙, 곱의 규칙, 베이즈 정리와 각 부분의 이름(Sec. 6.3), 기댓값, 분산, 확률 변수의 합, 독립(Sec. 6.4). 무료 PDF, 2024-01-15 초안.
-- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.12 documentation). https://docs.python.org/3.12/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261218004033/https://docs.python.org/3.12/library/random.html))
+- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.14 documentation). https://docs.python.org/3.14/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261217211621/https://docs.python.org/3.14/library/random.html))
   - Supports: `random.random()`의 범위와, 고정한 시드에서 그 수열이 재현된다는 점("Real-valued distributions" 절과 "Notes on Reproducibility" 절).
 
 ## 관련 장

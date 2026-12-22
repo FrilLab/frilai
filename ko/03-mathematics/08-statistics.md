@@ -19,15 +19,15 @@
 - [03-05 도함수와 기울기](05-derivatives-and-gradients.md)
 - [03-07 확률](07-probability.md)
 
-코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.
-
 ## 실행 환경과 계산 자원
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 40분, 연습 문제는 별도. 프로그램은 몇 초 안에 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.10 이상이 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
+## 시작하기 전에
+
+코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 절차를 따릅니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -390,7 +390,7 @@ $\hat{p} = 0.7$이고 표준 오차는 $\sqrt{0.7 \times 0.3 / 10}$, 약 0.145�
 <details markdown="1">
 <summary>풀이 4</summary>
 
-표준 오차는 $1/\sqrt{n}$에 비례해 줄므로, 절반으로 만들려면 값이 4배, 약 400개 필요합니다.
+표준 오차는 $1/\sqrt{n}$에 비례해 줄어드므로, 절반으로 만들려면 값이 4배, 약 400개 필요합니다.
 
 </details>
 
@@ -432,7 +432,7 @@ bootstrap interval of the median (13.5, 17.5)
   - Supports: p값과 신뢰 구간의 뜻과 흔한 오해. 겹치는 구간과 모형의 모든 가정의 역할 포함(단일 p값, p값의 비교와 예측, 신뢰 구간의 오해를 다룬 절).
 - NIST/SEMATECH. (n.d.). *e-Handbook of statistical methods*. National Institute of Standards and Technology. https://doi.org/10.18434/M32189 (accessed 2026-12-22)
   - Supports: 신뢰 수준은 여러 표본에 걸친 방법의 성질이라는 점([Sec. 1.3.5.2](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm), [archived copy](https://web.archive.org/web/20261220141118/https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm)), 비율의 윌슨 구간([Sec. 7.2.4.1](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm), [archived copy](https://web.archive.org/web/20261218102834/https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)), 귀무가설, 검정 통계량, 기각([Sec. 7.1.3](https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm), [archived copy](https://web.archive.org/web/20261213083345/https://itl.nist.gov/div898/handbook/prc/section1/prc13.htm)), 복원 추출과 정렬한 결과에서 구간의 한계를 얻는 방법([Sec. 1.3.3.4](https://www.itl.nist.gov/div898/handbook/eda/section3/bootplot.htm), [archived copy](https://web.archive.org/web/20261107003710/https://www.itl.nist.gov/div898/handbook/eda/section3/bootplot.htm)).
-- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.12 documentation). https://docs.python.org/3.12/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261218004033/https://docs.python.org/3.12/library/random.html))
+- Python Software Foundation. (2026). *random — Generate pseudo-random numbers* (Python 3.14 documentation). https://docs.python.org/3.14/library/random.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261217211621/https://docs.python.org/3.14/library/random.html))
   - Supports: 고정한 시드에서 `random.random()`이 재현된다는 점("Notes on Reproducibility" 절).
 - Wasserstein, R. L., and Lazar, N. A. (2016). The ASA statement on p-values: context, process, and purpose. *The American Statistician*, 70(2), 129–133. https://doi.org/10.1080/00031305.2016.1154108 · https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf
   - Supports: p값에 관한 여섯 가지 원칙. 가설의 확률이나 효과의 크기를 재지 않는다는 점과 완전한 보고의 필요 포함.

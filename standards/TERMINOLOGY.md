@@ -53,7 +53,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | terminal | terminal | 터미널 | | | 00-02 | |
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
-| function | function | 함수 | | | 00-02 | Programming sense. |
+| function | function | 함수 | | | 00-02 | Programming sense (00-02); the mathematical sense is defined in 03-01. |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
 | parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
 | weight | weight | 가중치 | | | 00-03 | |
@@ -97,6 +97,30 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | speedup | speedup | 속도 향상비 | | | 01-03 | |
 | amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+| latency | latency | 지연 시간 | | | 01-04 | |
+| bandwidth | bandwidth | 대역폭 | | | 01-04 | |
+| floating-point-operation | floating-point operation | 부동소수점 연산 | FLOP (floating-point operation) | | 01-04 | |
+| arithmetic-intensity | arithmetic intensity | 연산 강도 | | 산술 강도 | 01-04 | |
+| memory-bound | memory-bound | 메모리 바운드 | | | 01-04 | |
+| compute-bound | compute-bound | 연산 바운드 | | | 01-04 | |
+| roofline-model | roofline model | 루프라인 모델 | | | 01-04 | |
+| shell | shell | 셸 | | 쉘 | 01-05 | |
+| command | command | 명령 | | | 01-05 | |
+| file-system | file system | 파일 시스템 | | | 01-05 | |
+| directory | directory | 디렉터리 | | 디렉토리; 폴더 (folder, also used) | 01-05 | |
+| path | path | 경로 | | | 01-05 | |
+| absolute-path | absolute path | 절대 경로 | | | 01-05 | |
+| relative-path | relative path | 상대 경로 | | | 01-05 | |
+| working-directory | working directory | 작업 디렉터리 | | | 01-05 | |
+| redirection | redirection | 리디렉션 | | | 01-05 | |
+| pipe | pipe | 파이프 | | | 01-05 | |
+| environment-variable | environment variable | 환경 변수 | | | 01-05 | |
+| version-control | version control | 버전 관리 | | | 01-06 | |
+| repository | repository | 저장소 | | 리포지토리 | 01-06 | |
+| commit | commit | 커밋 | | | 01-06 | |
+| working-tree | working tree | 작업 트리 | | | 01-06 | |
+| staging-area | staging area | 스테이징 영역 | | | 01-06 | |
+| branch | branch | 브랜치 | | | 01-06 | |
 
 ### Part 02: Programming Fundamentals
 
@@ -116,16 +140,55 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | tuple | tuple | 튜플 | |  | 02-02 |  |
 | dictionary | dictionary | 딕셔너리 | | 사전 | 02-02 |  |
 | key | key | 키 | |  | 02-02 | Dictionary sense. |
-| set | set | 집합 | | 세트 | 02-02 |  |
+| set | set | 집합 | | 세트 | 02-02 | Python type (02-02); mathematical sense in 03-01. |
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
+| module | module | 모듈 |  |  | 02-03 |  |
+| package | package | 패키지 |  | 꾸러미 | 02-03 | Import package or distribution package; say which. |
+| virtual-environment | virtual environment | 가상 환경 | venv (virtual environment) |  | 02-03 |  |
+| version-pinning | version pinning | 버전 고정 |  |  | 02-03 |  |
+| checksum | checksum | 체크섬 |  | 해시 (hash) | 02-03 | Also called a hash. |
+| algorithm | algorithm | 알고리즘 |  |  | 02-04 |  |
+| time-complexity | time complexity | 시간 복잡도 |  |  | 02-04 |  |
+| big-o-notation | big-O notation | 빅오 표기법 |  | 대문자 O 표기법 | 02-04 |  |
+| linear-search | linear search | 선형 탐색 |  | 순차 탐색 | 02-04 |  |
+| binary-search | binary search | 이진 탐색 |  | 이분 탐색 | 02-04 |  |
+| recursion | recursion | 재귀 |  |  | 02-04 |  |
+| hash-function | hash function | 해시 함수 |  |  | 02-04 |  |
+| hash-table | hash table | 해시 테이블 |  | 해시 표 | 02-04 |  |
+| array | array | 배열 | ndarray (N-dimensional array) |  | 02-05 | NumPy sense. |
+| shape | shape | 모양 |  | 형상 | 02-05 |  |
+| axis | axis | 축 |  |  | 02-05 |  |
+| data-type | data type | 데이터 자료형 | dtype (data type) | 데이터 타입 | 02-05 | NumPy sense; 자료형 for Python types (02-01). |
+| view | view | 뷰 |  |  | 02-05 | Array sharing data. |
+| reduction | reduction | 축약 |  | 리덕션 | 02-05 |  |
+| broadcasting | broadcasting | 브로드캐스팅 |  |  | 02-05 |  |
+| vectorization | vectorization | 벡터화 |  |  | 02-05 |  |
+| bug | bug | 버그 | | 오류 (the wider word) | 02-06 | |
+| exception | exception | 예외 | | | 02-06 | Programming sense. |
+| traceback | traceback | 트레이스백 | | 역추적 | 02-06 | |
+| debugger | debugger | 디버거 | | | 02-06 | |
+| breakpoint | breakpoint | 중단점 | | 브레이크포인트 | 02-06 | |
+| assertion | assertion | 단언 | | 어서션 | 02-06 | The `assert` statement is 단언문 or `assert` 문. |
+| unit-test | unit test | 단위 테스트 | | 유닛 테스트 | 02-06 | |
+| test-case | test case | 테스트 케이스 | | | 02-06 | |
+| byte | byte | 바이트 | | | 02-07 | |
+| text-file | text file | 텍스트 파일 | | | 02-07 | |
+| binary-file | binary file | 이진 파일 | | 바이너리 파일 | 02-07 | |
+| code-point | code point | 코드 포인트 | | 코드점 | 02-07 | |
+| character-encoding | character encoding | 문자 인코딩 | | 부호화 | 02-07 | |
+| utf-8 | UTF-8 | UTF-8 | UTF (Unicode Transformation Format) | | 02-07 | |
+| csv | comma-separated values | CSV | CSV (comma-separated values) | | 02-07 | |
+| json | JavaScript Object Notation | JSON | JSON (JavaScript Object Notation) | | 02-07 | |
+| unicode-normalization | Unicode normalization | 유니코드 정규화 | | | 02-07 | NFC composed, NFD decomposed. Distinct from scaling data, also called 정규화. |
 
 ### Part 03: Mathematics for AI
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
-| set | set | 집합 | | | 03-01 | |
+| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
+| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
 | codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |
@@ -137,8 +200,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
-| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
-| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
 | linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
 | matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
@@ -152,7 +213,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
-| axis | axis | 축 | | | 03-04 | |
 | contraction | contraction | 축약 | | | 03-04 | |
 | einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
 | derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
