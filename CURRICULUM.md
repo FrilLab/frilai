@@ -162,9 +162,9 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 03-03 | matrix-decompositions | Matrix decompositions | 행렬 분해 | Rank, eigendecomposition, SVD, projections, least squares. | 03-02 | draft | 2026-12-22 | — |
 | 03-04 | tensors | Tensors | 텐서 | N-dimensional arrays, shapes, contractions, einsum notation. | 03-02 | draft | 2026-12-22 | — |
 | 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | draft | 2026-12-22 | — |
-| 03-06 | multivariable-calculus | Multivariable calculus | 다변수 미적분 | Jacobians, Hessians, Taylor approximation, basic matrix calculus. | 03-05 | planned | — | — |
-| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 02-02, 03-01 | planned | — | — |
-| 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | planned | — | — |
+| 03-06 | multivariable-calculus | Multivariable calculus | 다변수 미적분 | Jacobians, Hessians, Taylor approximation, basic matrix calculus. | 03-05 | draft | 2026-12-22 | — |
+| 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 02-02, 03-01 | draft | 2026-12-22 | — |
+| 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | draft | 2026-12-22 | — |
 | 03-09 | information-theory | Information theory | 정보 이론 | Entropy, cross-entropy, KL divergence, mutual information. | 03-07 | planned | — | — |
 | 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | planned | — | — |
 | 03-11 | optimization | Optimization | 최적화 | Convexity, gradient descent, SGD, momentum, convergence assumptions. | 03-05 | planned | — | — |

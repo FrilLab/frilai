@@ -13,9 +13,9 @@
 | 03-03 | [행렬 분해](03-matrix-decompositions.md) |
 | 03-04 | [텐서](04-tensors.md) |
 | 03-05 | [도함수와 기울기](05-derivatives-and-gradients.md) |
-| 03-06 | 다변수 미적분 |
-| 03-07 | 확률 |
-| 03-08 | 통계 |
+| 03-06 | [다변수 미적분](06-multivariable-calculus.md) |
+| 03-07 | [확률](07-probability.md) |
+| 03-08 | [통계](08-statistics.md) |
 | 03-09 | 정보 이론 |
 | 03-10 | 수치 안정성 |
 | 03-11 | 최적화 |

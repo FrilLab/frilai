@@ -52,6 +52,9 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [03-03 Matrix decompositions](03-mathematics/03-matrix-decompositions.md): Use rank, projections, least squares, eigenvectors and the singular value decomposition on small matrices.
 - [03-04 Tensors](03-mathematics/04-tensors.md): Work with arrays of any number of axes, contractions and einsum notation.
 - [03-05 Derivatives and gradients](03-mathematics/05-derivatives-and-gradients.md): Differentiate with the chain rule, build a gradient and check it numerically.
+- [03-06 Multivariable calculus](03-mathematics/06-multivariable-calculus.md): Work with Jacobians, Hessians and Taylor approximations, and check them numerically.
+- [03-07 Probability](03-mathematics/07-probability.md): Compute with events and random variables, and use Bayes' rule with base rates.
+- [03-08 Statistics](03-mathematics/08-statistics.md): Estimate from samples, read confidence intervals and p-values correctly, and use the bootstrap.
 
 ### Part 04: Data and Datasets
 

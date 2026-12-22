@@ -52,6 +52,9 @@
 - [03-03 행렬 분해](03-mathematics/03-matrix-decompositions.md): 작은 행렬에서 랭크, 사영, 최소제곱법, 고유벡터, 특잇값 분해를 다룹니다.
 - [03-04 텐서](03-mathematics/04-tensors.md): 축이 몇 개든 다룰 수 있는 배열, 축약, einsum 표기를 익힙니다.
 - [03-05 도함수와 기울기](03-mathematics/05-derivatives-and-gradients.md): 연쇄 법칙으로 미분하고, 기울기를 만들어 수치로 확인합니다.
+- [03-06 다변수 미적분](03-mathematics/06-multivariable-calculus.md): 야코비 행렬, 헤세 행렬, 테일러 근사를 다루고 수치로 확인합니다.
+- [03-07 확률](03-mathematics/07-probability.md): 사건과 확률 변수를 계산하고, 기저율과 함께 베이즈 정리를 씁니다.
+- [03-08 통계](03-mathematics/08-statistics.md): 표본에서 추정하고, 신뢰 구간과 p값을 바르게 읽고, 부트스트랩을 씁니다.
 
 ### 04부: 데이터와 데이터셋
 
