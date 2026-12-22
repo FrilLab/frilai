@@ -27,6 +27,9 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [01-01 How computers work](01-computing/01-how-computers-work.md): See how the CPU, memory, storage and the operating system run a program.
 - [01-02 Number representation](01-computing/02-number-representation.md): See how integers and floating-point numbers are stored as bits, and preview fp16, bf16 and int8.
 - [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md): Learn when SIMD, several cores, GPUs and NPUs help, and when they do not.
+- [01-04 Memory and bandwidth](01-computing/04-memory-and-bandwidth.md): Estimate whether memory or arithmetic limits a calculation.
+- [01-05 Command line and file systems](01-computing/05-command-line-and-filesystems.md): Work with files, paths and environment variables in a shell on macOS, Linux and Windows.
+- [01-06 Version control](01-computing/06-version-control.md): Install Git, record changes and lay out a project that others can run.
 
 ### Part 02: Programming Fundamentals
 
@@ -34,10 +37,21 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 - [02-01 Python basics](02-programming/01-python-basics.md): Run scripts and use values, variables, conditions, loops and functions.
 - [02-02 Python data structures](02-programming/02-python-data-structures.md): Keep many values in lists, tuples, dictionaries and sets, and see when two names share one object.
+- [02-03 Modules and environments](02-programming/03-modules-and-environments.md): Import modules, write your own, and isolate a project's packages in a virtual environment.
+- [02-04 Algorithms and complexity](02-programming/04-algorithms-and-complexity.md): Count operations, use big-O notation, and study searching, sorting, recursion and hashing.
+- [02-05 NumPy arrays](02-programming/05-numpy-arrays.md): Install NumPy and work with array shapes, reductions, broadcasting and vectorization.
 - [02-06 Debugging and testing](02-programming/06-debugging-and-testing.md): Read tracebacks, use the debugger and write tests with `unittest`.
 - [02-07 Files and text encoding](02-programming/07-files-and-text-encoding.md): Save and load text, CSV, JSON and binary files, and normalize Hangul.
 
 ### Part 03: Mathematics for AI
+
+[Part index](03-mathematics/README.md)
+
+- [03-01 Notation and functions](03-mathematics/01-notation-and-functions.md): Read sets, functions, sums and logarithms, and look up the book's symbols.
+- [03-02 Vectors and matrices](03-mathematics/02-vectors-and-matrices.md): Compute with vectors and matrices, and see what they do in the plane.
+- [03-03 Matrix decompositions](03-mathematics/03-matrix-decompositions.md): Use rank, projections, least squares, eigenvectors and the singular value decomposition on small matrices.
+- [03-04 Tensors](03-mathematics/04-tensors.md): Work with arrays of any number of axes, contractions and einsum notation.
+- [03-05 Derivatives and gradients](03-mathematics/05-derivatives-and-gradients.md): Differentiate with the chain rule, build a gradient and check it numerically.
 
 ### Part 04: Data and Datasets
 

@@ -10,9 +10,9 @@ This part teaches the Python you need for the rest of the book, starting from ru
 |---|---|
 | 02-01 | [Python basics](01-python-basics.md) |
 | 02-02 | [Python data structures](02-python-data-structures.md) |
-| 02-03 | Modules and environments |
-| 02-04 | Algorithms and complexity |
-| 02-05 | NumPy arrays |
+| 02-03 | [Modules and environments](03-modules-and-environments.md) |
+| 02-04 | [Algorithms and complexity](04-algorithms-and-complexity.md) |
+| 02-05 | [NumPy arrays](05-numpy-arrays.md) |
 | 02-06 | [Debugging and testing](06-debugging-and-testing.md) |
 | 02-07 | [Files and text encoding](07-files-and-text-encoding.md) |
 | 02-08 | Performance basics |

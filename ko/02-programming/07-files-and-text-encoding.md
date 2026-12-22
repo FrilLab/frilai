@@ -10,7 +10,7 @@
 
 - 인코딩과 줄 끝 문자를 명시해 텍스트 파일을 쓰고 읽기
 - 문자, 코드 포인트, 바이트를 구별하고 UTF-8로 인코딩하고 디코딩하기
-- 기록을 CSV와 JSON으로 저장하고 불러오기
+- 기록을 CSV(comma-separated values)와 JSON(JavaScript Object Notation)으로 저장하고 불러오기
 - 이진 파일 쓰고 읽기
 - 똑같아 보이는 한글 문자열 두 개가 왜 다를 수 있는지 설명하고 정규화하기
 
@@ -78,7 +78,7 @@ cherry
 
 `rstrip("\n")`은 줄 끝의 줄바꿈 문자를 없앱니다. 모드 `"w"`는 파일을 새로 만들며, 이미 있으면 **내용을 지웁니다**. `"a"`는 끝에 덧붙이고, `"r"`은 읽습니다.
 
-02-02에서 배운 `enumerate`는 `enumerate(items, start=1)`처럼 다른 수부터 셀 수도 있습니다.
+[02-02](02-python-data-structures.md)에서 배운 `enumerate`는 `enumerate(items, start=1)`처럼 다른 수부터 셀 수도 있습니다.
 
 두 인자는 습관처럼 적어야 합니다.
 
@@ -108,7 +108,7 @@ windows.txt b'a\r\nb\r\n'
 > **정의 (Definition): 코드 포인트**
 > 코드 포인트(code point)는 유니코드 표준이 문자나 그 밖의 텍스트 단위에 사용하는 번호입니다. 0부터 16진수 10FFFF까지이며 `U+D55C`처럼 씁니다(Unicode Consortium, 2024).
 
-Python 문자열은 코드 포인트의 나열입니다(Python Software Foundation, n.d.-c). `ord`는 문자의 코드 포인트를 알려 주고 `chr`는 그 반대입니다. 아래 내용을 `code_points.py`로 저장합니다. 첫 줄들은 어느 운영 체제에서나 한글 출력이 같게 동작하도록 합니다(Python Software Foundation, n.d.-d).
+Python 문자열은 코드 포인트의 나열입니다(Python Software Foundation, n.d.-c). `ord`는 문자의 코드 포인트를 알려 주고 `chr`는 그 반대입니다. 아래 내용을 `code_points.py`로 저장합니다. 위의 `import` 줄과 `reconfigure` 줄은 어느 운영 체제에서나 한글 출력이 같게 동작하도록 합니다(Python Software Foundation, n.d.-d).
 
 ```python
 import sys
@@ -132,12 +132,14 @@ A 65 U+0041
 한 A
 ```
 
+문자열 안에서 `\u` 뒤에 16진수 네 자리, 또는 `\U` 뒤에 여덟 자리를 쓰면 그 코드 포인트의 문자를 나타냅니다. `"\uac00"`은 `가`입니다.
+
 `f"{number:04X}"`는 수를 16진수로, 최소 네 자리로 씁니다.
 
 ### UTF-8
 
 > **정의 (Definition): 문자 인코딩과 UTF-8**
-> 문자 인코딩(character encoding)은 코드 포인트를 바이트로, 바이트를 다시 코드 포인트로 바꾸는 규칙입니다. UTF-8은 코드 포인트 하나에 1바이트에서 4바이트를 쓰는 인코딩이며, 0부터 127까지의 코드 포인트는 ASCII(American Standard Code for Information Interchange)와 같은 1바이트로 인코딩합니다(Yergeau, 2003).
+> 문자 인코딩(character encoding)은 코드 포인트를 바이트로, 바이트를 다시 코드 포인트로 바꾸는 규칙입니다. UTF-8(UTF는 Unicode Transformation Format의 약자)은 코드 포인트 하나에 1바이트에서 4바이트를 쓰는 인코딩이며, 0부터 127까지의 코드 포인트는 ASCII(American Standard Code for Information Interchange)와 같은 1바이트로 인코딩합니다(Yergeau, 2003).
 
 | 코드 포인트 | 바이트 수 | 예 |
 |---|---|---|
@@ -407,7 +409,7 @@ print(len({unicodedata.normalize("NFC", w) for w in words}))
 1
 ```
 
-`ㄱ`(U+3131)처럼 홀로 쓰는 글자는 호환용 자모(compatibility jamo)라는 세 번째 종류입니다. NFC와 NFD는 이것을 그대로 둡니다. NFKC와 NFKD는 호환용 문자까지 바꾸는데(Unicode Consortium, 2026), 원하는 것보다 많이 바뀔 수 있으므로 목적이 분명할 때만 사용하십시오.
+`ㄱ`(U+3131)처럼 홀로 쓰는 글자는 호환용 자모(compatibility jamo)라는 세 번째 종류입니다. NFC와 NFD는 이것을 그대로 둡니다. NFKC와 NFKD(Normalization Form KC, KD이며 K는 호환을 뜻합니다)는 호환용 문자까지 바꾸는데(Unicode Consortium, 2026), 원하는 것보다 많이 바뀔 수 있으므로 목적이 분명할 때만 사용하십시오.
 
 ## 수학적 기초
 

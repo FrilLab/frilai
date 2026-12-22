@@ -16,7 +16,7 @@
 
 ## 선수 지식
 
-- [02-01 파이썬 기초](01-python-basics.md)
+- [02-02 파이썬 자료 구조](02-python-data-structures.md)
 
 ## 실행 환경과 계산 자원
 
@@ -103,7 +103,7 @@ ZeroDivisionError: division by zero
 | `TypeError` | 자료형이 맞지 않는 값. 예: `"3" + 1` |
 | `ValueError` | 자료형은 맞지만 쓸 수 없는 값. 예: `int("abc")` |
 | `IndexError` | 모음의 범위를 벗어난 위치 |
-| `KeyError` | 딕셔너리에 없는 키 |
+| `KeyError` | 딕셔너리([02-02](02-python-data-structures.md) 참고)에 없는 키 |
 | `ZeroDivisionError` | 0으로 나눔 |
 
 ### 예상한 예외 처리하기
@@ -263,7 +263,7 @@ Quitting pdb will kill the process. Quit anyway? [y/n] y
 > **정의 (Definition): 단언**
 > 단언(assertion)은 이 지점에서 어떤 조건이 반드시 참이어야 한다고 적는 문입니다. Python에서 `assert 조건, 메시지`는 조건이 거짓이면 `AssertionError`를 일으킵니다(Python Software Foundation, n.d.-e).
 
-단언은 조용히 지나갈 틀린 답을 원인 가까이에서 눈에 띄는 실패로 바꿉니다. 아래 내용을 `check.py`로 저장합니다.
+단언은 조용히 지나갈 틀린 답을 원인 가까이에서 눈에 띄는 실패로 바꿉니다. 다음 프로그램에서 `return [`로 시작하는 줄은 리스트 컴프리헨션([02-02](02-python-data-structures.md))이며, 각 값을 `total`로 나눈 새 리스트를 만듭니다. 아래 내용을 `check.py`로 저장합니다.
 
 <!-- ci: expect-error=AssertionError -->
 ```python
@@ -286,7 +286,7 @@ AssertionError: the values must add up to more than zero
 
 ## 단계별 설명
 
-**중앙값**(median)은 정렬한 리스트의 가운데 값입니다. 값의 개수가 짝수이면 가운데 두 값의 평균입니다. 다음은 첫 번째 시도입니다. `median.py`로 저장합니다.
+**중앙값**(median)은 정렬한 리스트의 가운데 값입니다. 내장 함수 `sorted`는 항목을 오름차순으로 늘어놓은 새 리스트를 반환합니다. 값의 개수가 짝수이면 가운데 두 값의 평균입니다. 다음은 첫 번째 시도입니다. `median.py`로 저장합니다.
 
 ```python
 def median(values):
@@ -387,7 +387,7 @@ pass test_known_value
 FAIL test_lengths_must_match - no error for lists of different length
 ```
 
-여기서 `zip`은 두 리스트의 항목을 짝짓고, `test.__name__`은 함수의 이름이며, `assert False`는 항상 실패합니다. `zip`은 짧은 쪽이 끝나면 아무 말 없이 멈춥니다(Python Software Foundation, n.d.-g). 세 번째 테스트가 바로 그 점을 찾아냈습니다. 한 줄을 더하면 고칠 수 있습니다.
+`except AssertionError as error:`의 `as error`는 예외에 `error`라는 이름을 붙여, 프로그램이 그 메시지를 출력할 수 있게 합니다. 여기서 `zip`은 두 리스트의 항목을 짝짓고, `test.__name__`은 함수의 이름이며, `assert False`는 항상 실패합니다. `zip`은 짧은 쪽이 끝나면 아무 말 없이 멈춥니다(Python Software Foundation, n.d.-g). 세 번째 테스트가 바로 그 점을 찾아냈습니다. 한 줄을 더하면 고칠 수 있습니다.
 
 ```python
 def mean_squared_error(predictions, labels):
@@ -451,9 +451,9 @@ if __name__ == "__main__":
 
 구성 요소는 다음과 같습니다.
 
-- `class ... (unittest.TestCase):`는 관련 있는 테스트를 묶습니다. 지금은 `class`를 "이름을 붙인 함수 묶음"으로, `self`를 그 함수들에 반드시 필요한 첫 번째 매개변수로 읽으면 됩니다.
+- `class TestMeanSquaredError(unittest.TestCase):`는 관련 있는 테스트를 묶습니다. 이 클래스는 `unittest.TestCase`를 상속합니다. 즉 `assertEqual`처럼 `TestCase`가 할 수 있는 일을 모두 물려받습니다. 지금은 `class`를 "이름을 붙인 함수 묶음"으로, `self`를 그 함수들에 반드시 필요한 첫 번째 매개변수로 읽으면 됩니다.
 - `with self.assertRaises(ValueError):`는 아래에 들여 쓴 줄에서 `ValueError`가 나야만 통과합니다.
-- 이름이 `test`로 시작하는 메서드가 테스트입니다(Python Software Foundation, n.d.-h).
+- 메서드는 클래스 안에 정의한 함수입니다. 이름이 `test`로 시작하는 메서드가 테스트입니다(Python Software Foundation, n.d.-h).
 - `assertEqual`, `assertAlmostEqual`, `assertRaises`는 비교하고 결과를 알립니다. `assertAlmostEqual`은 기본적으로 두 값의 차이를 소수점 아래 7자리에서 반올림해 확인합니다.
 - `if __name__ == "__main__":`은 "이 파일을 직접 실행할 때만"이라는 뜻입니다.
 
@@ -499,7 +499,7 @@ result = unittest.TextTestRunner(stream=report).run(suite)
 
 print("ran:", result.testsRun)
 for test, _ in result.failures:  # 단언이 거짓이었습니다
-    print("failure:", test.id().split(".")[-1])
+    print("failure:", test.id().split(".")[-1])  # 마지막 점 뒤의 부분
 for test, _ in result.errors:  # 다른 예외가 일어났습니다
     print("error:", test.id().split(".")[-1])
 print("all passed:", result.wasSuccessful())
@@ -514,13 +514,13 @@ error: test_empty_list
 all passed: False
 ```
 
-`io.StringIO()`는 메모리에만 있는 텍스트 파일이며, `_`는 쓰지 않는 값에 흔히 붙이는 이름입니다.
+`test.id()`는 테스트의 전체 이름을 점으로 이어서 반환하며, `split(".")[-1]`은 그 마지막 부분인 메서드 이름만 남깁니다. `io.StringIO()`는 메모리에만 있는 텍스트 파일이며, `_`는 쓰지 않는 값에 흔히 붙이는 이름입니다.
 
 **실패**(failure)는 코드가 실행되었지만 답이 틀렸다는 뜻입니다. **오류**(error)는 테스트가 예상하지 않은 예외가 났다는 뜻입니다. 여기서는 `ValueError` 대신 `IndexError`가 났습니다.
 
 큰 프로젝트에서는 테스트를 이름이 `test`로 시작하는 별도의 파일에 두고, `python3 -m unittest`가 그 파일들을 찾아 실행하게 합니다(Python Software Foundation, n.d.-h).
 
-> **단순화 (Simplification):** 테스트를 통과했다는 것은 시험해 본 입력에서 맞다는 뜻이지, 모든 입력에서 맞다는 뜻은 아닙니다. 프로그램이 깨지기 쉬운 입력을 고르십시오. 빈 리스트, 항목 하나, 음수, 짝수 길이와 홀수 길이 같은 것들입니다.
+> **참고:** 테스트를 통과했다는 것은 시험해 본 입력에서 맞다는 뜻이지, 모든 입력에서 맞다는 뜻은 아닙니다. 프로그램이 깨지기 쉬운 입력을 고르십시오. 빈 리스트, 항목 하나, 음수, 짝수 길이와 홀수 길이 같은 것들입니다.
 
 ## 자주 하는 실수
 
@@ -546,7 +546,16 @@ all passed: False
 
 1. ★ 트레이스백이 `KeyError: 'age'`로 끝났습니다. 어떤 종류의 객체를 사용했을 가능성이 크며, 무엇이 잘못되었습니까?
 2. ★★ `a / b`를 반환하되 `b`가 0이면 `None`을 반환하는 함수 `safe_ratio(a, b)`를 `try`와 `except`를 사용해 작성하십시오.
-3. ★★ 다음 함수는 리스트의 짝수 개수를 세려는 것이지만 `[2, 4, 5]`에 대해 2가 아니라 1을 반환합니다. 버그를 찾아 고치십시오. `def count_even(values): count = 0; for v in values: if v % 2 == 0: count = 1; return count`
+3. ★★ 다음 함수는 리스트의 짝수 개수를 세려는 것이지만 `[2, 4, 5]`에 대해 2가 아니라 1을 반환합니다. 버그를 찾아 고치십시오.
+
+   ```text
+   def count_even(values):
+       count = 0
+       for v in values:
+           if v % 2 == 0:
+               count = 1
+       return count
+   ```
 4. ★★ 연습 문제 3에서 고친 `count_even`을 확인하는 `assert` 문 세 개를 작성하십시오. 빈 리스트도 포함하십시오.
 5. ★★★ 고친 `median`에 대해 홀수 길이, 짝수 길이, 값 하나를 확인하는 `unittest.TestCase`를 작성하십시오. 테스트 개수와 모두 통과했는지만 출력되도록 실행하십시오.
 

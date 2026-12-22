@@ -381,6 +381,6 @@ SSD만 내용을 보관합니다. 프로그램은 저장 장치에 보관된 명
 - [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)
 - [01-02 수의 표현](02-number-representation.md)
 - [01-03 병렬 처리와 가속기](03-parallelism-and-accelerators.md)
-- 01-04 메모리와 대역폭
+- [01-04 메모리와 대역폭](04-memory-and-bandwidth.md)
 
 ← 00-05 이 책을 사용하는 방법 · [01부](README.md) · [01-02 수의 표현 →](02-number-representation.md)

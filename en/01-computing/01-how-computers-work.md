@@ -381,6 +381,6 @@ Then use `("LOAD", 6)` at address 0, `("SUB", 5)` at address 1 and keep `("STORE
 - [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
 - [01-02 Number representation](02-number-representation.md)
 - [01-03 Parallelism and accelerators](03-parallelism-and-accelerators.md)
-- 01-04 Memory and bandwidth
+- [01-04 Memory and bandwidth](04-memory-and-bandwidth.md)
 
 ← 00-05 How to use this book · [Part 01](README.md) · [01-02 Number representation →](02-number-representation.md)

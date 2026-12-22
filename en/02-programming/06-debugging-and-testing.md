@@ -16,7 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
-- [02-01 Python basics](01-python-basics.md)
+- [02-02 Python data structures](02-python-data-structures.md)
 
 ## Compute and environment
 
@@ -103,7 +103,7 @@ These are the exception types you will meet most often (Python Software Foundati
 | `TypeError` | A value of the wrong type, such as `"3" + 1` |
 | `ValueError` | The right type but an unusable value, such as `int("abc")` |
 | `IndexError` | A position outside a sequence |
-| `KeyError` | A key that a dictionary does not have |
+| `KeyError` | A key that a dictionary (see [02-02](02-python-data-structures.md)) does not have |
 | `ZeroDivisionError` | Division by zero |
 
 ### Handling an expected exception
@@ -263,7 +263,7 @@ The arrow `->` marks the line that runs **next**, not one that has already run.
 > **Definition: assertion**
 > An assertion is a statement that a condition must be true at this point. In Python, `assert condition, message` raises `AssertionError` when the condition is false (Python Software Foundation, n.d.-e).
 
-An assertion turns a silent wrong answer into a loud failure near its cause. Save this as `check.py`.
+An assertion turns a silent wrong answer into a loud failure near its cause. In the next program, the line that starts with `return [` is a list comprehension ([02-02](02-python-data-structures.md)): it builds a new list by dividing each value by `total`. Save this as `check.py`.
 
 <!-- ci: expect-error=AssertionError -->
 ```python
@@ -286,7 +286,7 @@ AssertionError: the values must add up to more than zero
 
 ## Step by step
 
-The **median** is the middle value of a sorted list. When the number of values is even, it is the average of the two middle ones. Here is an attempt. Save it as `median.py`.
+The **median** is the middle value of a sorted list. The built-in `sorted` returns a new list with the items in ascending order. When the number of values is even, it is the average of the two middle ones. Here is an attempt. Save it as `median.py`.
 
 ```python
 def median(values):
@@ -387,7 +387,7 @@ pass test_known_value
 FAIL test_lengths_must_match - no error for lists of different length
 ```
 
-Here `zip` pairs the items of two lists, `test.__name__` is the name of a function, and `assert False` always fails. `zip` stops at the end of the shorter one without complaint (Python Software Foundation, n.d.-g). The third test found exactly that. The repair is one line:
+In `except AssertionError as error:`, the words `as error` give the exception the name `error`, so that the program can print its message. Here `zip` pairs the items of two lists, `test.__name__` is the name of a function, and `assert False` always fails. `zip` stops at the end of the shorter one without complaint (Python Software Foundation, n.d.-g). The third test found exactly that. The repair is one line:
 
 ```python
 def mean_squared_error(predictions, labels):
@@ -451,9 +451,9 @@ if __name__ == "__main__":
 
 The pieces:
 
-- `class ... (unittest.TestCase):` groups related tests. For now, read `class` as "a named group of functions" and `self` as the first parameter every one of them needs.
+- `class TestMeanSquaredError(unittest.TestCase):` groups related tests. The class derives from `unittest.TestCase`, which means that it gets everything a `TestCase` can do, such as `assertEqual`. For now, read `class` as "a named group of functions" and `self` as the first parameter every one of them needs.
 - `with self.assertRaises(ValueError):` passes only if the indented lines below raise a `ValueError`.
-- A method whose name starts with `test` is a test (Python Software Foundation, n.d.-h).
+- A method is a function defined inside a class. A method whose name starts with `test` is a test (Python Software Foundation, n.d.-h).
 - `assertEqual`, `assertAlmostEqual` and `assertRaises` compare and report. `assertAlmostEqual` rounds the difference to 7 decimal places by default.
 - `if __name__ == "__main__":` means "only when this file is run directly".
 
@@ -499,7 +499,7 @@ result = unittest.TextTestRunner(stream=report).run(suite)
 
 print("ran:", result.testsRun)
 for test, _ in result.failures:  # an assertion was false
-    print("failure:", test.id().split(".")[-1])
+    print("failure:", test.id().split(".")[-1])  # the part after the last dot
 for test, _ in result.errors:  # another exception happened
     print("error:", test.id().split(".")[-1])
 print("all passed:", result.wasSuccessful())
@@ -514,13 +514,13 @@ error: test_empty_list
 all passed: False
 ```
 
-`io.StringIO()` is a text file that lives in memory, and `_` is the usual name for a value that is not used.
+`test.id()` returns the full name of a test, with its parts joined by dots, and `split(".")[-1]` keeps the last part, the method name. `io.StringIO()` is a text file that lives in memory, and `_` is the usual name for a value that is not used.
 
 A **failure** means the code ran and gave the wrong answer. An **error** means it raised an exception that the test did not expect: here `IndexError` instead of `ValueError`.
 
 In larger projects, tests live in their own files whose names start with `test`, and `python3 -m unittest` finds and runs them (Python Software Foundation, n.d.-h).
 
-> **Simplification:** Passing tests show that the program is right for the inputs you tried, not for all inputs. Choose inputs that are likely to break it: an empty list, one item, negative numbers, an even and an odd length.
+> **Note:** Passing tests show that the program is right for the inputs you tried, not for all inputs. Choose inputs that are likely to break it: an empty list, one item, negative numbers, an even and an odd length.
 
 ## Common mistakes
 
@@ -546,7 +546,16 @@ In larger projects, tests live in their own files whose names start with `test`,
 
 1. ★ A traceback ends with `KeyError: 'age'`. What kind of object was probably being used, and what went wrong?
 2. ★★ Write a function `safe_ratio(a, b)` that returns `a / b`, or `None` when `b` is zero. Use `try` and `except`.
-3. ★★ This function should count the even numbers in a list, but it returns 1 for `[2, 4, 5]` instead of 2. Find the bug and fix it: `def count_even(values): count = 0; for v in values: if v % 2 == 0: count = 1; return count`.
+3. ★★ This function should count the even numbers in a list, but it returns 1 for `[2, 4, 5]` instead of 2. Find the bug and fix it:
+
+   ```text
+   def count_even(values):
+       count = 0
+       for v in values:
+           if v % 2 == 0:
+               count = 1
+       return count
+   ```
 4. ★★ Write three `assert` statements that test `count_even` from exercise 3 after the fix, including an empty list.
 5. ★★★ Write a `unittest.TestCase` for the fixed `median` with a test for odd length, even length and a single value. Run it in a way that prints only the number of tests and whether they all passed.
 
