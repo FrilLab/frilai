@@ -81,7 +81,7 @@ CPU means central processing unit, the general processor in every computer. The 
 
 If you are new to the subject, take the default route. Chapters 00-04 and 00-05 are not on that list, because no chapter on the route depends on them; they help you find your way.
 
-Some parts can be studied side by side. For example, after part 00 you can work on parts 01, 02 and 03 together. The curriculum has the full table.
+Some parts can be studied side by side. For example, after part 00 you can work on parts 01, 02 and 03 together, except that chapters 03-02 to 03-11 need 02-02 first. The curriculum has the full table.
 
 ### Evidence labels
 
@@ -158,11 +158,12 @@ Larger topics, such as running a language model on a laptop, may need more. Trea
 **Question:** you want to read 03-09 (Information theory). What comes first?
 
 1. The curriculum says 03-09 needs 03-07 (Probability).
-2. 03-07 needs 03-01 (Notation and functions).
-3. 03-01 needs 00-01.
-4. 00-01 needs nothing.
+2. 03-07 needs 02-02 (Python data structures) and 03-01 (Notation and functions).
+3. 03-01 needs 00-01 and 00-02.
+4. 02-02 needs 02-01, which needs 00-03, then 00-02, then 00-01.
+5. 00-01 needs nothing.
 
-So the order is 00-01 → 03-01 → 03-07 → 03-09.
+So a valid order is 00-01 → 00-02 → 00-03 → 02-01 → 02-02 → 03-01 → 03-07 → 03-09.
 
 A chapter can have two direct prerequisites, and then the chain splits. 02-05 (NumPy arrays) needs 02-02 and 02-03. Both lead back to 02-01, which needs 00-03, then 00-02, then 00-01. A valid order is:
 
