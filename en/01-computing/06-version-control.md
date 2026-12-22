@@ -17,9 +17,7 @@ After this chapter you will be able to:
 ## Prerequisites
 
 - [01-05 Command line and file systems](05-command-line-and-filesystems.md)
-- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
-
-The programs use some Python that goes beyond 00-02. Part 02 teaches it. If you have not finished Part 02, you only need to run the programs and compare the output.
+- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md) (running a Python script, loops and functions)
 
 ## Compute and environment
 
@@ -360,6 +358,8 @@ my-project/
 This follows the advice to keep each project in its own directory, with source code, data and results apart, and a file that explains it (Wilson et al., 2017). The `README.md` should say which Python version to use and the exact commands to run. Commit the programs and the descriptions. Keep secrets, large data and results out.
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `with`, `lambda`, `hashlib` or `subprocess` yet.
 
 ### The layout and a checksum
 

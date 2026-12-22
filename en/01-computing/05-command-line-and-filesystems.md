@@ -19,8 +19,6 @@ After this chapter you will be able to:
 - [00-01 What is artificial intelligence?](../00-orientation/01-what-is-ai.md)
 - [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md), which shows [how to open a terminal and check Python](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python)
 
-The programs use some Python that goes beyond 00-02. Part 02 teaches it. If you have not finished Part 02, you only need to run the programs and compare the output.
-
 ## Compute and environment
 
 | Tier | Hardware | Time | Downloads |
@@ -286,6 +284,8 @@ Answer `y` when you are asked. `ls` or `Get-ChildItem` now shows only `fruit.txt
 The options `rm -r` and `Remove-Item -Recurse` delete a directory **and everything inside it**. This chapter does not need them.
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `import`, `with`, `pathlib` or `subprocess` yet.
 
 Python can do the same work on paths, files and variables, in the same way on every system. Save each program in your practice directory and run it with `python3 file.py` (on Windows, `py file.py`).
 

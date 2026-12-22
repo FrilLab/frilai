@@ -17,9 +17,7 @@ After this chapter you will be able to:
 ## Prerequisites
 
 - [01-03 Parallelism and accelerators](03-parallelism-and-accelerators.md)
-- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
-
-The programs use some Python that goes beyond 00-02. Part 02 teaches it. If you have not finished Part 02, you only need to run the programs and compare the output.
+- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md) (running a Python script, loops and functions)
 
 ## Compute and environment
 
@@ -170,6 +168,8 @@ A dot product multiplies two vectors element by element and adds up the results.
 > **Assumption:** Each input is read from memory once and each result is written once. For the matrix product this needs a program that works on blocks that stay in a cache. A simple program that rereads data from memory has a much lower intensity.
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `import`, `OrderedDict` or `f-string` yet.
 
 ### The roofline as a program
 
