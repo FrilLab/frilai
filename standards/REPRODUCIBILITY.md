@@ -159,15 +159,15 @@ GitHub Actions is the record that chapter code runs. Chapters hold no run record
 
 **What CI checks** (`.github/workflows/verify.yml` and `tools/check_book.py`):
 
-1. Every runnable block in `en/` and `ko/` runs on Ubuntu, macOS and Windows with Python 3.12 and 3.14, and its standard output is compared as above. NumPy and other packages are installed only when a chapter imports them, at pinned versions. Other Python versions are not tested by CI.
+1. Every runnable block in `en/` and `ko/` runs on Ubuntu, macOS and Windows with Python 3.12 and 3.14, and its standard output is compared as above. NumPy and other packages are installed only when a chapter imports them, at pinned versions. Other Python versions are not tested by CI. Note: GitHub Actions `windows-latest` is Windows Server, not Windows 11.
 2. Every chapter exists in both trees, code is identical apart from comments, and expected output is identical unless the block is marked `localized`.
 3. Relative links and anchors resolve.
 4. Syntax that GitHub Pages cannot render is absent ([Editorial](EDITORIAL.md#rendering-on-github-and-github-pages)).
 5. Process content is absent from chapters ([Editorial](EDITORIAL.md#learning-content-only)).
 6. Glossary IDs are unique.
-7. Inline math renders.
+7. Math renders on GitHub and GitHub Pages ([Editorial](EDITORIAL.md#math)): no quote mark directly touching `$`, no backslash before ASCII punctuation inside math except `\\` at the end of a display math line, no raw `|` inside math in a table cell, and no `$$` inside `<details>`.
 
-The workflow and the check tool are added in a separate pull request; until it is merged, these checks are not automated. Afterwards, run `tools/check_book.py` to check locally.
+Run `python3 tools/check_book.py` to check locally.
 
 Rules:
 
