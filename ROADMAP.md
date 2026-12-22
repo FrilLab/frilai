@@ -35,7 +35,7 @@ Exit criteria:
 ## Later
 
 - Each milestone M0–M6 in [Reproducibility](standards/REPRODUCIBILITY.md) records measured results before a topic is called CPU-ready.
-- Set up GitHub Pages (a GitHub Actions workflow with a static-site generator, with math and Mermaid rendering) once the core parts are published.
+- GitHub Pages is set up now ([`site/`](site/README.md): a GitHub Actions workflow with a static-site generator, with math and Mermaid rendering) and grows with each merged chapter.
 - Nothing is scheduled on optional tracks before core v1.
 
 ## Open decisions
