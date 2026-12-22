@@ -11,7 +11,7 @@ Headings are fixed and appear in this order. **Required** sections are in every 
 | — | `# <Title>` | `# <제목>` | Required | Title, language line, navigation |
 | 1 | `## Learning objectives` | `## 학습 목표` | Required | 3–6 verifiable "you will be able to…" items |
 | 2 | `## Prerequisites` | `## 선수 지식` | Required | Chapter IDs, matching the registry; "none" for 00-01 |
-| 3 | `## Compute and environment` | `## 실행 환경과 계산 자원` | Required if there is code | Tier, CPU/GPU, RAM, disk, time, OS notes, downloads |
+| 3 | `## Compute and environment` | `## 실행 환경과 계산 자원` | Required if there is code | Tier (plus any [chapter-scoped library](REPRODUCIBILITY.md#dependency-tiers) and its pinned version), CPU/GPU, RAM, disk, time, OS notes, downloads |
 | 4 | `## Motivation and intuition` | `## 동기와 직관` | Required | Why it matters |
 | 5 | `## Key terms` | `## 핵심 용어` | Required if new terms | Glossary terms with first-use form |
 | 6 | `## Concepts and definitions` | `## 개념과 정의` | Required | Labeled definitions and simplifications |
@@ -78,13 +78,12 @@ After this chapter you will be able to:
 # <comment>
 ```
 
-**Expected output**
-
-```text
-<output copied from a real run>
-```
-
 > **Verification Record** · `status: unverified` · `<YYYY-MM-DD>`
+> - **Env**: Python `<X.Y.Z>`, `<libraries and versions, or stdlib only>` · **OS**: `<OS version> (<arch>)`
+> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
+> - **Seed and determinism**: `<seed and settings>` or `Seed: none (deterministic)`
+> - **Command**: `python3 <script_name>.py`
+> - **Acceptable variation**: `<what may differ>`
 
 ## Practical implementation
 
@@ -123,7 +122,27 @@ After this chapter you will be able to:
 [← Previous](<previous>.md) · [Part index](README.md) · [Next →](<next>.md)
 ````
 
-An `unverified` block shows no observed output; remove **Expected output** until the code has been run.
+An `unverified` block shows no output. Field meanings: [Verification Record](REPRODUCIBILITY.md#verification-record).
+
+### Verified block (only after a real run)
+
+Replace the unverified record with this:
+
+````markdown
+**Expected output**
+
+```text
+<output copied from the run>
+```
+
+> **Verification Record** · `status: verified` · `<YYYY-MM-DD>`
+> - **Env**: Python `<X.Y.Z>`, `<libraries and versions, or stdlib only>` · **OS**: `<OS version> (<arch>)`
+> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
+> - **Seed and determinism**: `<seed and settings>` or `Seed: none (deterministic)`
+> - **Command**: `python3 <script_name>.py`
+> - **Observed**: `<key output lines, verbatim; wall time; peak memory>`
+> - **Acceptable variation**: `<what may differ>`
+````
 
 ## Skeleton: 한국어
 
@@ -174,13 +193,12 @@ An `unverified` block shows no observed output; remove **Expected output** until
 # <주석>
 ```
 
-**예상 출력**
-
-```text
-<실제 실행에서 복사한 출력>
-```
-
 > **Verification Record** · `status: unverified` · `<YYYY-MM-DD>`
+> - **Env**: Python `<X.Y.Z>`, `<libraries and versions, or stdlib only>` · **OS**: `<OS version> (<arch>)`
+> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
+> - **Seed and determinism**: `<seed and settings>` or `Seed: none (deterministic)`
+> - **Command**: `python3 <script_name>.py`
+> - **Acceptable variation**: `<what may differ>`
 
 ## 실전 구현
 
@@ -219,4 +237,24 @@ An `unverified` block shows no observed output; remove **Expected output** until
 [← 이전](<previous>.md) · [목차](README.md) · [다음 →](<next>.md)
 ````
 
-`unverified` 코드 블록에는 관찰한 출력을 싣지 않습니다. 코드를 실행하기 전까지 **예상 출력**을 빼 둡니다.
+`unverified` 블록에는 출력을 싣지 않습니다. 각 항목의 뜻은 [Verification Record](REPRODUCIBILITY.md#verification-record)를 참고합니다.
+
+### 검증된 블록 (실제로 실행한 뒤에만 사용)
+
+`unverified` 기록을 다음으로 바꿉니다.
+
+````markdown
+**예상 출력**
+
+```text
+<실행에서 복사한 출력>
+```
+
+> **Verification Record** · `status: verified` · `<YYYY-MM-DD>`
+> - **Env**: Python `<X.Y.Z>`, `<libraries and versions, or stdlib only>` · **OS**: `<OS version> (<arch>)`
+> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
+> - **Seed and determinism**: `<seed and settings>` or `Seed: none (deterministic)`
+> - **Command**: `python3 <script_name>.py`
+> - **Observed**: `<key output lines, verbatim; wall time; peak memory>`
+> - **Acceptable variation**: `<what may differ>`
+````

@@ -27,7 +27,7 @@ Chapter files carry no front matter. Language follows from the tree; glossary te
 
 ## Part prerequisite graph
 
-Solid arrows: the main dependency. Dashed arrows: needed only for the named chapters, or recommended. The chapter tables below are authoritative.
+Solid arrow: every chapter of the target part depends on the source part, directly or through other chapters. Dashed arrow: only some chapters do; the label names those that depend on it directly. Dashed arrows to the reserved tracks are branch points. The graph shows the main and most important conditional dependencies, not every one; the chapter tables below are authoritative.
 
 ```mermaid
 flowchart TD
@@ -39,36 +39,35 @@ flowchart TD
   P03 --> P05
   P04 --> P05
   P05 --> P06["06 Deep Learning"]
-  P06 --> P07["07 Vision"]
-  P06 --> P08["08 NLP"]
-  P08 --> P09["09 Transformers"]
-  P09 --> P10["10 Language Models"]
+  P08["08 NLP"] --> P09["09 Transformers"]
   P06 --> P11["11 Generative Models"]
-  P07 --> P11
-  P10 --> P12["12 Training"]
   P06 --> P13["13 RL"]
-  P10 --> P14["14 Inference and Systems"]
-  P10 --> P15["15 Applications"]
-  P05 --> P16["16 Evaluation and Responsibility"]
-  P05 --> P17["17 Research"]
-  P12 --> P18["18 Capstones"]
-  P15 --> P18
-  P01 -.-> P02
+  P05 --> P14["14 Inference and Systems"]
+  P05 --> P15["15 Applications"]
+  P04 --> P18["18 Capstones"]
+  P05 --> P18
+  P06 --> P18
+  P06 -.->|"07-02, 07-03, 07-04"| P07["07 Vision"]
+  P06 -.->|"08-05, 08-06"| P08
+  P09 -.->|"10-03, 10-05"| P10["10 Language Models"]
+  P07 -.->|"11-06, 11-07"| P11
+  P10 -.->|"12-01, 12-03"| P12["12 Training"]
+  P10 -.->|"14-02, 14-03"| P14
+  P10 -.->|"15-03, 15-04"| P15
+  P05 -.->|"16-01, 16-05"| P16["16 Evaluation and Responsibility"]
+  P05 -.->|"17-01, 17-02, 17-03"| P17["17 Research"]
+  P01 -.->|"12-07, 12-09, 12-10"| P12
+  P01 -.->|"14-02, 14-03"| P14
+  P14 -.->|"15-05"| P15
+  P08 -.->|"15-01"| P15
   P09 -.->|"07-07"| P07
   P10 -.->|"11-07"| P11
   P12 -.->|"13-07"| P13
-  P01 -.-> P12
-  P01 -.-> P14
-  P05 -.->|"14-01"| P14
-  P14 -.-> P15
-  P05 -.->|"15-05"| P15
-  P08 -.->|"15-01"| P15
   P10 -.->|"16-02, 16-07"| P16
-  P04 -.->|"18-01"| P18
-  P05 -.->|"18-01"| P18
-  P06 -.->|"18-01"| P18
+  P12 -.->|"18-02, 18-03"| P18
   P14 -.->|"18-04"| P18
-  P16 -.-> P18
+  P15 -.->|"18-01, 18-04"| P18
+  P16 -.->|"18-02, 18-03, 18-04"| P18
   P17 -.->|"18-02"| P18
   P02 -.-> T20["20 C/C++"]
   P02 -.-> T21["21 Rust"]
@@ -81,24 +80,40 @@ flowchart TD
   T20 -.-> T26
 ```
 
-**Text description of the graph:** Part 00 opens 01 (computing), 02 (programming) and 03 (mathematics). Parts 02 to 05 lead from programming through data to classical machine learning, and 06 (deep learning) builds on 05. From 06, one branch goes to vision (07), one to language (08, then 09, then 10) and one to reinforcement learning (13). Generative models (11) need 06 and 07. Training (12), inference (14) and applications (15) mostly build on 10. Evaluation (16) and research (17) can start after 05. Capstones (18) come last. Optional tracks 20 to 26 branch off after v1.
+**Text description of the graph:** Part 00 comes first. Programming (02), mathematics (03) and data (04) lead into classical machine learning (05), and deep learning (06) builds on 05. From 06, branches go to vision (07), language (08, 09, 10) and reinforcement learning (13). Generative models (11) draw on 06 and 07. Training (12), inference (14) and applications (15) use language models for many, but not all, of their chapters: 14-01 and 15-05 do not need them. The capstones (18) each have different prerequisites. Tracks 20 to 26 are reserved.
+
+## CPU graduation route (to 18-01)
+
+The shortest route to the core graduation project. It needs no chapter from parts 07–13. Every chapter listed is a direct or indirect prerequisite of 18-01.
+
+- **00**: 00-01, 00-02, 00-03
+- **02**: 02-01, 02-02, 02-03, 02-05, 02-06, 02-07
+- **03**: 03-01, 03-02, 03-03, 03-05, 03-07, 03-08, 03-09, 03-10, 03-11
+- **04**: 04-01, 04-02, 04-04
+- **05**: 05-01, 05-02, 05-03, 05-04, 05-05
+- **06**: 06-01, 06-02, 06-03
+- **14**: 14-01
+- **15**: 15-05
+- **18**: 18-01
 
 ## Study in parallel
 
-| Stage | Can run alongside each other |
-|---|---|
-| After 00 | 01, 02, 03 (03 works well alongside 02) |
-| After 05 | 16-01, 17-01, 17-03 |
-| After 06 | 07, 08, 13-01 to 13-06 |
-| After 10 | 11 (if 07 is done), 12, 14 |
+| After completing | Can run alongside each other | Exceptions |
+|---|---|---|
+| 00 | 01, 02, 03 (03 works well alongside 02) | none |
+| 05 | 16-01, 17-01, 17-03 | none |
+| 06 | 07-01–07-06, 08-01–08-08, 13-01–13-06 | 07-07 also needs 09-04; 13-07 also needs 12-05 |
+| 10 | 12-01–12-10, 14-01–14-07 | 12-02 (and so 12-03 onward) also needs 08-03; 12-07, 12-09, 12-10, 14-02 and 14-03 need chapters from 01; 14-04 needs 06-09; 14-05 needs 09-07 |
+| 07 and 10 | 11-01–11-08 | 11-04 also needs 06-09; 11-05 also needs 03-06 |
 
 ## Suggested paths
 
 | Path | Route |
 |---|---|
-| Core | 00 → 02–05 (01 and 03 as needed) → 06 → 08 → 09 → 10 → 12 → 14 → 15, with 05-04 and 16 for evaluation |
-| Vision first | 00 → 02–06 → 07 → 11 (07-07 and 11-07 also need 09 and 10) |
-| Systems | Core path, with 01 in depth and 14; later tracks 20, 22, 26 |
+| CPU graduation | The route above, ending at 18-01 |
+| Language models | 00 → 02–05 (01 and 03 as needed) → 06 → 08 → 09 → 10 → 12 → 14 → 15, with 05-04 and 16 for evaluation |
+| Vision first | 00 → 02–06 → 07 → 11 (07-07 also needs 09-04; 11-07 also needs 07-07 and 10-03) |
+| Systems | Language models path, with 01 in depth and 14; later tracks 20, 22, 26 |
 
 ## Parts and chapters
 
@@ -106,9 +121,9 @@ flowchart TD
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what current AI is and is not. *(pilot 1)* | none | planned | — | — |
-| 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, baseline, held-out evaluation, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | planned | — | — |
-| 00-03 | first-learning-algorithm | A first learning algorithm | 첫 번째 학습 알고리즘 | Fit `y = wx + b` by gradient descent in stdlib Python, guided line by line; the update rule is a labeled Simplification, checked with a finite-difference slope; ends with a held-out comparison against the 00-02 baseline. *(pilot 3)* | 00-02 | planned | — | — |
+| 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what today's AI systems can and cannot do. *(pilot 1)* | none | planned | — | — |
+| 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Starts with an on-ramp before the first runnable example: installing the Python interpreter, using the terminal, running a script, a loop, a function. Then a stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, a baseline declared in advance and evaluated on the same held-out inputs, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | planned | — | — |
+| 00-03 | first-learning-algorithm | A first learning algorithm | 첫 번째 학습 알고리즘 | Fit `y = wx + b` by gradient descent in stdlib Python, guided line by line; the update rule is a labeled Simplification, checked with a finite-difference slope (full derivation: 05-02); ends with a held-out comparison, on the same inputs, against the 00-02 baseline declared in advance. *(pilot 3)* | 00-02 | planned | — | — |
 | 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | planned | — | — |
 | 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | planned | — | — |
 
@@ -147,7 +162,7 @@ flowchart TD
 | 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | planned | — | — |
 | 03-06 | multivariable-calculus | Multivariable calculus | 다변수 미적분 | Jacobians, Hessians, Taylor approximation, basic matrix calculus. | 03-05 | planned | — | — |
 | 03-07 | probability | Probability | 확률 | Random variables, distributions, conditional probability, expectation, base rates, Bayes' rule. | 03-01 | planned | — | — |
-| 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, MLE, confidence intervals, tests, bootstrap. | 03-07 | planned | — | — |
+| 03-08 | statistics | Statistics | 통계 | Summary statistics, estimation, derivative-based MLE, confidence intervals, tests, bootstrap. | 03-05, 03-07 | planned | — | — |
 | 03-09 | information-theory | Information theory | 정보 이론 | Entropy, cross-entropy, KL divergence, mutual information. | 03-07 | planned | — | — |
 | 03-10 | numerical-stability | Numerical stability | 수치 안정성 | Overflow and underflow, log-sum-exp, stable softmax, conditioning, finite-difference gradient checking. | 03-05 | planned | — | — |
 | 03-11 | optimization | Optimization | 최적화 | Convexity, gradient descent, SGD, momentum, convergence assumptions. | 03-05 | planned | — | — |
@@ -157,9 +172,9 @@ flowchart TD
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
 | 04-01 | data-collection | Data collection | 데이터 수집 | Sources, sampling, consent, licensing at collection time. | 02-02 | planned | — | — |
-| 04-02 | data-cleaning | Data cleaning | 데이터 정제 | Missing values, outliers, deduplication, Unicode normalization. | 02-07, 04-01 | planned | — | — |
-| 04-03 | feature-engineering | Feature engineering | 특성 공학 | Encoding, scaling, constructing features; fit on training data only. | 04-04 | planned | — | — |
-| 04-04 | splits-and-leakage | Splits and leakage | 데이터 분할과 누수 | Train/validation/test, cross-validation, group and temporal splits, leakage patterns; split before fitted preprocessing. | 02-05, 04-01 | planned | — | — |
+| 04-02 | data-cleaning | Data cleaning | 데이터 정제 | Deterministic checks and cleaning: types, ranges, Unicode normalization, finding missing values and outliers, grouping duplicates. Nothing is fitted here. | 02-07, 04-01 | planned | — | — |
+| 04-03 | feature-engineering | Feature engineering | 특성 공학 | Fitted steps after the split: imputation, outlier thresholds, encoding, scaling, constructed features; fitted on training data only. | 04-04 | planned | — | — |
+| 04-04 | splits-and-leakage | Splits and leakage | 데이터 분할과 누수 | Train/validation/test, cross-validation, group and temporal splits (duplicate groups stay together), leakage patterns; split before any fitted cleaning or preprocessing. | 02-05, 04-01 | planned | — | — |
 | 04-05 | bias-and-representativeness | Bias and representativeness | 편향과 대표성 | Sampling, label and measurement bias; data slices. | 04-01 | planned | — | — |
 | 04-06 | documentation-and-provenance | Documentation and provenance | 문서화와 출처 관리 | Datasheets and data cards, lineage, dataset versioning. | 04-01 | planned | — | — |
 | 04-07 | korean-and-multilingual-data | Korean and multilingual data | 한국어와 다국어 데이터 | Script, spacing (eojeol), encodings, available corpora and their licenses. | 02-07, 04-01 | planned | — | — |
@@ -170,15 +185,15 @@ flowchart TD
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
 | 05-01 | problem-framing | Problem framing | 문제 정의 | Supervised and unsupervised learning, regression and classification, baselines. | 00-03, 02-05, 03-08, 04-02, 04-04 | planned | — | — |
-| 05-02 | linear-regression | Linear regression | 선형 회귀 | Residuals, closed form and gradient descent, from scratch in NumPy. | 03-02, 03-05, 03-11, 05-01 | planned | — | — |
-| 05-03 | logistic-regression | Logistic regression | 로지스틱 회귀 | Logits, sigmoid, cross-entropy, from scratch. | 03-07, 05-02 | planned | — | — |
+| 05-02 | linear-regression | Linear regression | 선형 회귀 | Residuals, closed form (assumes full column rank; otherwise a stable least-squares solver) and gradient descent, from scratch in NumPy; full derivation of the 00-03 update rule. | 03-02, 03-03, 03-05, 03-11, 05-01 | planned | — | — |
+| 05-03 | logistic-regression | Logistic regression | 로지스틱 회귀 | Logits, sigmoid, cross-entropy computed stably from logits, from scratch. | 03-07, 03-09, 03-10, 05-02 | planned | — | — |
 | 05-04 | evaluation-fundamentals | Evaluation fundamentals | 평가의 기초 | Metrics, confusion matrix, class prevalence, calibration (intro), thresholds, error bars, error analysis. | 03-08, 04-04, 05-03 | planned | — | — |
 | 05-05 | generalization-and-regularization | Generalization and regularization | 일반화와 정규화(regularization) | Bias–variance, over- and underfitting, L1/L2. | 05-04 | planned | — | — |
 | 05-06 | neighbors-trees-ensembles | Neighbors, trees and ensembles | 최근접 이웃, 트리, 앙상블 | kNN, decision trees, random forests, boosting. | 05-05 | planned | — | — |
 | 05-07 | kernels-and-svm | Kernels and SVMs | 커널과 SVM | Margins, kernels, SVM. | 03-03, 05-05 | planned | — | — |
 | 05-08 | unsupervised-learning | Unsupervised learning | 비지도 학습 | k-means, PCA, Gaussian mixtures (intro). | 03-03, 05-01 | planned | — | — |
 | 05-09 | model-selection | Model selection | 모델 선택 | Hyperparameter search, nested cross-validation. | 05-05 | planned | — | — |
-| 05-10 | scikit-learn-mapping | Mapping to scikit-learn | scikit-learn 대응 | Mapping the from-scratch code to a library. | 05-04 | planned | — | — |
+| 05-10 | scikit-learn-mapping | Mapping to scikit-learn | scikit-learn 대응 | Mapping the from-scratch code to a library (`T1 + scikit-learn`). | 05-04 | planned | — | — |
 
 ### 06 Deep Learning Foundations · 딥러닝 기초 (`06-deep-learning`)
 
@@ -191,7 +206,7 @@ flowchart TD
 | 06-05 | optimizers | Optimizers | 옵티마이저 | SGD, momentum, Adam, learning-rate schedules. | 03-11, 06-03 | planned | — | — |
 | 06-06 | initialization-and-normalization | Initialization and normalization | 초기화와 정규화(normalization) | Initialization schemes, batch and layer normalization. | 06-03 | planned | — | — |
 | 06-07 | regularization-in-deep-learning | Regularization in deep learning | 딥러닝의 정규화(regularization) | Dropout, weight decay, augmentation, early stopping. | 05-05, 06-03 | planned | — | — |
-| 06-08 | pytorch-fundamentals | PyTorch fundamentals | PyTorch 기초 | Tensors, autograd, `nn.Module`, mapped to the from-scratch code. | 06-04 | planned | — | — |
+| 06-08 | pytorch-fundamentals | PyTorch fundamentals | PyTorch 기초 | Tensors, autograd, `nn.Module`, mapped to the from-scratch code. | 06-03, 06-04 | planned | — | — |
 | 06-09 | training-and-debugging | Training and debugging | 학습과 디버깅 | Loss curves, overfitting one batch, seeds, determinism. | 06-08 | planned | — | — |
 
 ### 07 Computer Vision · 컴퓨터 비전 (`07-vision`)
@@ -202,7 +217,7 @@ flowchart TD
 | 07-02 | convolution-from-scratch | Convolution from scratch | 합성곱 직접 구현하기 | Convolution and pooling in NumPy. | 06-03, 07-01 | planned | — | — |
 | 07-03 | cnn-architectures | CNN architectures | CNN 구조 | Key ideas from LeNet to residual networks. | 06-06, 07-02 | planned | — | — |
 | 07-04 | image-classifier-on-cpu | An image classifier on CPU | CPU에서 이미지 분류기 학습 | Training a small classifier on consumer hardware. | 06-08, 07-03 | planned | — | — |
-| 07-05 | transfer-learning | Transfer learning | 전이 학습 | Reusing pretrained backbones; license checks. | 07-04 | planned | — | — |
+| 07-05 | transfer-learning | Transfer learning | 전이 학습 | Opens with checking a pretrained file (source, license, checksum, data-only format; full treatment in 04-08 and 14-01), then reuses pretrained backbones. | 07-04 | planned | — | — |
 | 07-06 | detection-and-segmentation | Detection and segmentation | 객체 탐지와 분할 | Task overview, metrics, representative approaches. | 07-03 | planned | — | — |
 | 07-07 | vision-transformers | Vision transformers | 비전 트랜스포머 | Patch embeddings. | 07-03, 09-04 | planned | — | — |
 
@@ -226,10 +241,10 @@ flowchart TD
 | 09-01 | attention-mechanism | The attention mechanism | 어텐션 메커니즘 | Query, key, value; logits and stable softmax; the intuition. | 03-10, 08-07 | planned | — | — |
 | 09-02 | self-attention-from-scratch | Self-attention from scratch | 셀프 어텐션 직접 구현하기 | Scaled dot-product self-attention in NumPy. | 09-01 | planned | — | — |
 | 09-03 | multi-head-and-positions | Multiple heads and positions | 멀티 헤드와 위치 정보 | Multi-head attention, positional encodings. | 09-02 | planned | — | — |
-| 09-04 | transformer-block | The Transformer block | 트랜스포머 블록 | Residuals, layer norm, feed-forward, masking. | 06-06, 09-03 | planned | — | — |
+| 09-04 | transformer-block | The Transformer block | 트랜스포머 블록 | Residuals, layer norm, feed-forward, masking; includes a NumPy reference block. | 06-06, 09-03 | planned | — | — |
 | 09-05 | architecture-variants | Architecture variants | 구조의 변형 | Encoder-only, decoder-only, encoder–decoder. | 09-04 | planned | — | — |
-| 09-06 | transformer-in-pytorch | A Transformer in PyTorch | PyTorch로 만드는 트랜스포머 | Reimplementation in PyTorch, checked against the NumPy version. | 06-08, 09-04 | planned | — | — |
-| 09-07 | attention-efficiency | Attention efficiency | 어텐션의 효율성 | Complexity, KV cache (intro), overview of efficient variants. | 09-04 | planned | — | — |
+| 09-06 | transformer-in-pytorch | A Transformer in PyTorch | PyTorch로 만드는 트랜스포머 | Reimplementation in PyTorch; forward-pass parity with the NumPy reference block of 09-04. | 06-08, 09-04 | planned | — | — |
+| 09-07 | attention-efficiency | Attention efficiency | 어텐션의 효율성 | Complexity, KV cache (intro), overview of efficient variants. | 02-04, 09-04 | planned | — | — |
 
 ### 10 Language Models · 언어 모델 (`10-language-models`)
 
@@ -303,7 +318,7 @@ flowchart TD
 | 15-02 | vector-search | Vector search | 벡터 검색 | Exact and approximate nearest-neighbor search. | 15-01 | planned | — | — |
 | 15-03 | retrieval-augmented-generation | Retrieval-augmented generation | 검색 증강 생성 | Retrieval pipelines and their evaluation; retrieved text is untrusted. | 10-04, 15-02 | planned | — | — |
 | 15-04 | tools-and-agents | Tools and agents | 도구와 에이전트 | Tool calling, agent loops, failure modes, confirmation before side effects. | 10-04, 15-03 | planned | — | — |
-| 15-05 | serving | Serving | 모델 서빙 | Serving over HTTP on loopback (stdlib first): input validation, error handling, timeouts, resource limits, smoke test. | 02-06, 02-07, 14-01 | planned | — | — |
+| 15-05 | serving | Serving | 모델 서빙 | A local teaching service, not for production: HTTP on loopback (stdlib first), input validation, error handling, timeouts, resource limits, smoke test. | 02-06, 02-07, 14-01 | planned | — | — |
 | 15-06 | monitoring | Monitoring | 모니터링 | Drift, logging, feedback, maintenance. | 05-04, 15-05 | planned | — | — |
 | 15-07 | application-security | Application security | 애플리케이션 보안 | Prompt injection, data exfiltration, untrusted model files. | 15-03, 15-05 | planned | — | — |
 
@@ -314,7 +329,7 @@ flowchart TD
 | 16-01 | evaluation-design | Evaluation design | 평가 설계 | Matching the evaluation to the claim being made. | 05-04 | planned | — | — |
 | 16-02 | benchmarks-and-contamination | Benchmarks and contamination | 벤치마크와 데이터 오염 | Benchmark validity, test-set contamination. | 10-01, 16-01 | planned | — | — |
 | 16-03 | statistical-evaluation | Statistical evaluation | 통계적 평가 | Significance, variance across seeds, confidence intervals. | 03-08, 16-01 | planned | — | — |
-| 16-04 | robustness-and-shift | Robustness and distribution shift | 강건성과 분포 변화 | Distribution shift, adversarial examples. | 06-03, 16-01 | planned | — | — |
+| 16-04 | robustness-and-shift | Robustness and distribution shift | 강건성과 분포 변화 | Defensive focus: distribution shift and adversarial examples, with the evaluation assumptions and mitigations stated. | 06-03, 16-01 | planned | — | — |
 | 16-05 | fairness | Fairness | 공정성 | Definitions, their incompatibilities, measurement. | 04-05, 05-04 | planned | — | — |
 | 16-06 | interpretability | Interpretability | 해석 가능성 | Feature attribution, probing, limits (attention weights alone are not an explanation). | 06-09, 09-02 | planned | — | — |
 | 16-07 | safety-and-misuse | Safety and misuse | 안전과 오용 | Misuse, harmful outputs, red-teaming basics. | 10-04 | planned | — | — |
@@ -339,7 +354,7 @@ Each capstone can start as soon as its own prerequisites are done. Smaller build
 |---|---|---|---|---|---|---|---|---|
 | 18-01 | core-graduation-project | Core graduation project | 핵심 졸업 프로젝트 | On CPU: train a small model, evaluate it against a baseline, analyze failures, serve it locally. | 04-04, 05-04, 06-03, 15-05 | planned | — | — |
 | 18-02 | bilingual-mini-lm | Bilingual mini language model | 이중 언어 미니 언어 모델 | From random initialization: tokenizer, Transformer, pretraining, 3-seed ablation. | 12-02, 12-03, 12-08, 16-03, 17-03 | planned | — | — |
-| 18-03 | fine-tune-open-model | Fine-tune an open model | 공개 모델 미세 조정 | Fine-tune an openly licensed model with PEFT and evaluate it. | 12-06, 16-01, 16-08 | planned | — | — |
+| 18-03 | fine-tune-open-model | Fine-tune an open model | 공개 모델 미세 조정 | Fine-tune an openly licensed model with PEFT and evaluate it (`T2 + peft`). | 12-06, 16-01, 16-08 | planned | — | — |
 | 18-04 | local-document-assistant | Local document assistant | 로컬 문서 도우미 | Offline: quantized inference, retrieval and evaluation. | 14-03, 14-06, 15-03, 16-01 | planned | — | — |
 
 ## Optional tracks (reserved, post-v1)

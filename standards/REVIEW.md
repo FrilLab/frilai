@@ -3,9 +3,15 @@
 ## Who reviews
 
 - No agent or contributor approves material they authored or materially changed.
-- Every merge needs an independent technical review and maintainer approval. For now the independent review may be done by an agent that did not author the material.
+- Every merge needs **both** sign-off from an independent agent and maintainer approval. The independent agent is never the author. A reviewer does not sign off a section they materially wrote; another reviewer covers it.
+- **Responsible human:** to be named by the maintainer before merge.
 - **Human bilingual check: pending decision.** Whether maintainer approval counts as that check is not yet decided. Until it is, state in the pull request whether a human bilingual check happened.
 - If the reviewed commit changes, recheck the affected gates.
+
+Record every sign-off in the pull request:
+
+| Reviewer | Sections reviewed | Reviewed commit SHA | Result |
+|---|---|---|---|
 
 ## Gates
 
@@ -38,7 +44,7 @@ Record each finding as:
 
 **Code**
 - [ ] Verification Records present, current and matching what was run.
-- [ ] Logic, identifiers and printed output identical in both languages.
+- [ ] Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record.
 
 **Bilingual**
 - [ ] Same headings, order, claims, labels, exercises and solutions.
@@ -51,8 +57,9 @@ Record each finding as:
 - [ ] Math and Mermaid display correctly; diagrams have a text equivalent.
 - [ ] External links resolve.
 
-**Rights, privacy, security** ([rules](../AGENTS.md#rights))
-- [ ] Third-party material and data or model terms recorded.
+**Rights, privacy, security** ([rights](../AGENTS.md#rights), [privacy](../AGENTS.md#privacy), [security](../AGENTS.md#security))
+- [ ] Third-party material and data or model terms recorded, including redistribution obligations.
 - [ ] No personal data or secrets.
 - [ ] Downloads pinned and warned; no unsafe loading.
 - [ ] AI assistance disclosed and a responsible human named.
+- [ ] Reviewers, sections and reviewed SHA recorded.

@@ -21,13 +21,14 @@ Exit criteria:
 
 | Chapter | Scope |
 |---|---|
-| 00-01 | Definitions and history; what current AI is not |
-| 00-02 | Constant predictor: loss, baseline, held-out evaluation (arithmetic only) |
-| 00-03 | `y = wx + b` by gradient descent, stdlib only, with a finite-difference check and a held-out comparison |
+| 00-01 | Definitions and history; what today's AI systems can and cannot do |
+| 00-02 | On-ramp (interpreter install, terminal, running a script, loop, function), then the constant predictor: loss, a baseline declared in advance, held-out evaluation (arithmetic only) |
+| 00-03 | `y = wx + b` by gradient descent, stdlib only, with a finite-difference check and a comparison against the 00-02 baseline on the same held-out inputs; full derivation in 05-02 |
 
 Exit criteria:
 - [ ] All three chapters exist in both languages and pass every gate in [Review](standards/REVIEW.md).
-- [ ] Required code runs with the standard library only, with no downloads, and has Verification Records.
+- [ ] Required code runs with the standard library only, with no dependency or data downloads after interpreter setup, and has Verification Records.
+- [ ] The on-ramp comes before the first runnable example.
 - [ ] Measured runtime and memory recorded; the provisional 5-minute ceiling revisited.
 - [ ] Proposed: a first-time reader in each language runs the code and explains the result.
 
@@ -44,4 +45,5 @@ Exit criteria:
 | License for prose and figures | **Pending.** Recommended CC BY 4.0; code stays MIT. |
 | Korean register | **Pending.** Drafts use 합니다체 (recommended). |
 | Does maintainer approval count as the human bilingual check? | **Pending.** |
+| Responsible human for originality, evidence, both languages and reproducibility | **To be named** by the maintainer, before merge. |
 | Glossary terms marked † in [Terminology](standards/TERMINOLOGY.md) | **Pending.** |

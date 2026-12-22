@@ -11,40 +11,51 @@ Every chapter with code declares one tier and imports nothing from a higher tier
 | T2 | T1 + PyTorch (CPU by default) |
 | T3 | T2 + a scoped local runtime (`tokenizers`, `sentencepiece`, `llama.cpp` CLI) |
 
+**Chapter-scoped library mapping.** When mapping to a library is the objective, one chapter may add it on top of its tier, written for example `T1 + scikit-learn` (05-10) or `T2 + peft` (18-03). The chapter pins the version in its Compute and environment section and in its Verification Record. The library does not become part of the tier for any other chapter.
+
 ## Version policy
+
+The ranges are **candidate bounds**, not a tested stack. Only combinations recorded in the baseline table below have been run.
 
 | Component | Policy |
 |---|---|
-| Python | 3.12 is the primary baseline; 3.11–3.12 is the supported window. 3.13+ is added once the full stack is verified on it. |
-| T0 chapters | Any Python ≥ 3.10 |
+| Python, T1–T3 | 3.12–3.14 |
+| Python, T0 chapters | ≥ 3.10 |
 | NumPy | ≥ 2.0, < 3.0 |
 | PyTorch | ≥ 2.4, < 3.0; CPU build by default |
+
+- 3.11 is not supported for T1 and above: NumPy 2.5.5 and scikit-learn 1.10.0 require Python ≥ 3.12 (PyPI, checked 2026-12-22).
+- 3.15: a full install and smoke test worked on macOS arm64 from PyPI (baseline table). Full support is pending: on 2026-12-22 the PyTorch CPU index had no MarkupSafe wheel for CPython 3.15, so pip resolved it to a source distribution.
 
 ## Operating systems
 
 | Level | Platforms | Meaning |
 |---|---|---|
-| 1 | Linux x86_64 (Ubuntu 22.04/24.04 or equivalent); macOS arm64 (Apple Silicon, 8–16 GB) | Required for a `verified` milestone |
+| 1 | Linux x86_64 (Ubuntu 22.04/24.04 or equivalent); macOS arm64 (Apple Silicon, 8–16 GB; **macOS 14+ for T2**, the minimum of the PyTorch 2.16.0 wheels) | Required for a `verified` milestone |
 | 2 | Windows 11 x86_64 (PowerShell, WSL2) | Supported; verified per milestone, best effort per pull request |
 | 3 | Linux arm64, macOS Intel, ROCm and DirectML GPUs | Community supported |
 
-Always pass `encoding="utf-8"` in file I/O. Part 02 explains `PYTHONUTF8=1`, which avoids Korean text failing under the Windows cp949 code page.
+Open the project's UTF-8 **text** files with `encoding="utf-8"`. Open binary files in binary mode without an encoding argument and decode explicitly where needed ([`open` documentation](https://docs.python.org/3.12/library/functions.html#open)). `PYTHONUTF8=1` (UTF-8 mode) changes Python's default encodings, which helps with Korean text on Windows systems that use a legacy code page; it does not convert files saved in another encoding.
 
 ## Environment baseline
 
-No package manifest is used. This table is the single record of tested versions.
+No package manifest is used. This table records only combinations that were actually run.
 
-| Platform | Python | NumPy | PyTorch | Tested on |
-|---|---|---|---|---|
-| Linux x86_64 | — | — | — | not yet tested |
-| macOS arm64 | — | — | — | not yet tested |
-| Windows 11 x86_64 | — | — | — | not yet tested |
+| Platform | Python | NumPy | PyTorch | What was run | Date |
+|---|---|---|---|---|---|
+| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.15.0 | 2.5.5 | 2.16.0 | Full install from PyPI in a temporary environment and a NumPy↔PyTorch smoke test, as reported by a review (not the script below). Outside the supported window. | 2026-12-22 |
+| macOS 27.2.1 arm64 (Apple M2, 8 GB) | 3.14.5 | 2.5.5 | 2.16.0 | **Dry run only**, PyTorch from the CPU index: resolved to binary wheels; nothing installed or executed. Reported by a review. | 2026-12-22 |
+| Linux x86_64 | — | — | — | not yet tested | — |
+| Windows 11 x86_64 | — | — | — | not yet tested | — |
 
-Setup commands (**unverified**; replace with tested versions before the first T1 or T2 chapter):
+### Setup
+
+Check the interpreter first. If the version is outside 3.12–3.14, use a supported one explicitly (for example `python3.14`, or `py -3.14` on Windows).
 
 ```bash
 # macOS
-python3.12 -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install "numpy>=2.0,<3.0"
 python -m pip install "torch>=2.4,<3.0"
@@ -52,7 +63,8 @@ python -m pip install "torch>=2.4,<3.0"
 
 ```bash
 # Linux
-python3.12 -m venv .venv
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install "numpy>=2.0,<3.0"
 python -m pip install "torch>=2.4,<3.0" --index-url https://download.pytorch.org/whl/cpu
@@ -60,13 +72,49 @@ python -m pip install "torch>=2.4,<3.0" --index-url https://download.pytorch.org
 
 ```powershell
 # Windows (PowerShell)
-py -3.12 -m venv .venv
+py -3 --version
+py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install "numpy>=2.0,<3.0"
 python -m pip install "torch>=2.4,<3.0" --index-url https://download.pytorch.org/whl/cpu
 ```
 
+**Unverified:** these setup commands have not been run as written.
+
+If PowerShell blocks `Activate.ps1`, run `.venv\Scripts\python.exe` directly in place of `python`, or allow local scripts for your user with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 A standalone script may also declare its requirements in a PEP 723 inline metadata comment.
+
+### Smoke test (required on each OS)
+
+A platform counts as tested for T2 only after this NumPy↔PyTorch array check passes on it and the baseline table records it. Save it as `smoke_test.py` outside the repository.
+
+```python
+import platform
+
+import numpy as np
+import torch
+
+a = np.arange(4, dtype=np.float32)
+t = torch.from_numpy(a)  # shares memory with a
+t += 1
+assert a.tolist() == [1.0, 2.0, 3.0, 4.0]
+
+b = (t * 2).numpy()
+assert b.dtype == np.float32
+assert b.tolist() == [2.0, 4.0, 6.0, 8.0]
+
+print("python", platform.python_version())
+print("numpy", np.__version__)
+print("torch", torch.__version__)
+print("smoke test passed")
+```
+
+> **Verification Record** · `status: unverified` · `2026-12-22`
+> - **Env**: to be recorded · **OS**: to be recorded
+> - **Hardware**: CPU only · **Seed and determinism**: `Seed: none (deterministic)`
+> - **Command**: `python smoke_test.py`
+> - **Acceptable variation**: version lines differ; the assertions and the last line do not
 
 ## Hardware budget
 
@@ -75,7 +123,8 @@ A standalone script may also declare its requirements in a PEP 723 inline metada
 | Memory floor for required builds | 8 GB RAM | adopted |
 | Accelerator | none (CPU only) | adopted |
 | Time ceiling per required build | 5 minutes | **provisional** until measured |
-| Pilot | standard library only, no downloads | adopted |
+| Pilot | standard library only; no dependency or data downloads after interpreter setup | adopted |
+| Quantized local inference (B15, 14-06, 18-04) on 8 GB RAM | at most about 1.5B parameters at 4-bit; 3B–7B only as a 16 GB+ option | estimate, unmeasured |
 
 Call a topic "CPU-ready" only after RAM, runtime and download size are measured and recorded. Budgets for heavier topics are estimates until then. GPU work is an optional extension and never the only route to a core concept.
 
@@ -90,12 +139,13 @@ Every runnable code block has a record directly below it.
 | `conceptual-pseudocode` | Clearly not runnable |
 | `stale` | Needs verification again |
 
-Required fields: status, versions, OS and architecture, hardware, seeds and determinism settings, exact command with environment variables, observed output (with wall time and peak RAM when relevant), acceptable variation, date.
+Required fields: status, versions, OS and architecture, hardware, seed and determinism settings (`Seed: none (deterministic)` when no random numbers are used), exact command with environment variables, observed output (with wall time and peak RAM when relevant), acceptable variation, date. **Observed output appears only in a `verified` block**; other statuses omit that field.
 
 ```markdown
 > **Verification Record** · `status: verified` · `YYYY-MM-DD`
 > - **Env**: Python `<X.Y.Z>`, NumPy `<X.Y.Z>` (or `stdlib only`) · **OS**: `<OS version> (<arch>)`
-> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only` · **Seed**: `42`
+> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
+> - **Seed and determinism**: `<seed 42; settings used>` or `Seed: none (deterministic)`
 > - **Command**: `python3 <script_name>.py`
 > - **Observed**: `<key output lines, verbatim; wall time; peak memory>`
 > - **Acceptable variation**: `<for example: exact on the same platform; loss within 1e-4 elsewhere>`
@@ -103,8 +153,9 @@ Required fields: status, versions, OS and architecture, hardware, seeds and dete
 
 Rules:
 - A code change means running it again and updating the record, or setting `unverified` and removing old numbers.
-- Code is identical in both languages except comments, so one run covers both, and both files carry the same record. Localized data needs its own record.
+- Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record. Without that exception, one run covers both and both files carry the same record.
 - *Observation* labels ([Editorial](EDITORIAL.md#evidence-labels)) point to a record.
+- Where exact text results matter across platforms (for example Unicode fixtures), also record `unicodedata.unidata_version`.
 - A seed alone does not guarantee identical results; [PyTorch documents](https://docs.pytorch.org/docs/2.16/notes/randomness.html) that they can differ across releases and platforms. Check discrete invariants and use justified tolerances.
 - Label illustrative output, and keep your reruns distinct from results reported by others.
 
@@ -114,7 +165,7 @@ Builds live inside their parts; [capstones](../CURRICULUM.md) combine them. All 
 
 | ID | Part | Build | Tier |
 |---|---|---|---|
-| B01 | 00 | Constant predictor (00-02); `y = wx + b` by gradient descent (00-03) | T0 |
+| B01 | 00 | Two separate programs: constant predictor (00-02); `y = wx + b` by gradient descent (00-03) | T0 |
 | B02 | 01–02 | Matrix multiply speed, dtypes and seeds | T0→T1 |
 | B03 | 03 | Stable softmax, gradient check, GD vs momentum vs Adam | T1 |
 | B04 | 04 | Leakage-safe Korean/English split and preprocessing | T1 |
@@ -136,18 +187,27 @@ Keep required builds small: pure-Python BPE training data at most 200 KB; langua
 
 ## Milestones
 
-Each needs the previous one. Thresholds are targets and have not been measured.
+M0, M1 and M2 are strictly sequential. M3–M6 follow the prerequisite graph in [CURRICULUM.md](../CURRICULUM.md): a check for a branch (vision, text, generative, reinforcement learning, language models) applies only to that branch, and no branch is needed for 18-01. All thresholds are targets and have not been measured.
 
 | Milestone | Scope | Exit criteria |
 |---|---|---|
-| M0 Foundations | Parts 00–03, B01–B03. Entry: a supported OS and terminal; no Python or ML assumed | Virtual environment created; B01 loss decreases monotonically; analytic vs numerical gradient max error < 1e-6 (float64); softmax of `[1000.0, 1001.0]` has no `nan` or `inf` |
+| M0 Foundations | Parts 00–03, B01–B03. Entry: a supported OS; no Python or ML assumed (the 00-02 on-ramp comes first). The pilot needs no downloads after interpreter setup; B03 installs NumPy | The M0 checks below |
 | M1 Data and classical ML | Parts 04–05, B04–B05 | Deterministic split with no overlap; linear and logistic regression converge; metrics without ML libraries; an intentional leak inflates a metric and is then fixed |
-| M2 Autodiff and parity | Part 06, B06–B07 | Autograd passes finite-difference checks (add, multiply, matmul, ReLU, cross-entropy); NumPy and PyTorch MLPs with identical initial weights match loss within 1e-5 (float32) for 10 steps |
-| M3 Vision and text | Parts 07–08, B08–B09 | NumPy convolution matches PyTorch within 1e-5; CNN beats the majority baseline; BPE round-trips mixed Korean, English and emoji text losslessly and reports token fertility per language |
-| M4 Transformer and generative | Parts 09–12 (through pretraining), B10–B12 | Changing token t+1 changes no logit up to t; resumed training matches uninterrupted loss within tolerance; validation perplexity falls; 2D diffusion reproduces the target distribution |
-| M5 Adaptation | Parts 12–13, B13–B14 | Base weights stay frozen; under 5% of parameters train; held-out metric improves; tabular RL reaches the goal; a preference step raises the chosen-vs-rejected margin |
+| M2 Autodiff and parity | Part 06, B06–B07 | Autograd passes finite-difference checks (add, multiply, matmul, cross-entropy, and ReLU away from 0); NumPy and PyTorch MLPs with identical initial weights match loss within 1e-5 (float32) for 10 steps |
+| M3 Vision and text | Parts 07–08, B08–B09 | Vision: NumPy convolution matches PyTorch within 1e-5 and the CNN beats the majority baseline. Text: without normalization, BPE round-trips the raw bytes exactly; with normalization, it returns exactly the normalized text; token fertility is reported per language |
+| M4 Transformer and generative | Parts 09–11 and 12 through pretraining and checkpoints (12-08), B10–B12 | Language: changing token t+1 changes no logit up to t; resumed training matches uninterrupted loss within tolerance; validation perplexity falls. Generative: the diffusion check below |
+| M5 Adaptation | Parts 12–13, B13–B14 | Adaptation: base weights stay frozen, under 5% of parameters train, held-out metric improves. Reinforcement learning: tabular RL reaches the goal; a preference step raises the chosen-vs-rejected margin |
 | M6 Systems and evaluation | Parts 14–17, B15–B17 | Cached and uncached greedy output match, with measured speedup; INT8 error within a documented bound; model runs offline; RAG reports Recall@k, latency and peak RAM; ablation reports mean ± standard deviation over 3 seeds |
+
+**M0 checks**, each run separately:
+
+1. **Constant selection (00-02).** With training targets `[0, 2]` and candidates `[0, 1, 2]`, the training MSE values are 2, 1 and 2, so the program selects 1.
+2. **Held-out comparison (00-02).** On held-out targets `[0, 0]`, the selected constant has MSE 1 and the zero baseline, declared in advance, has MSE 0.
+3. **Gradient descent (00-03).** On a documented fixture with a stated learning rate, training loss decreases at each step; the finite-difference slope matches the update's slope within a stated tolerance; held-out loss is reported beside the 00-02 baseline on the same inputs. Beating the baseline is not required.
+4. **Numerics (B03).** At smooth points, analytic and numerical gradients differ by less than 1e-6 (float64). The ReLU derivative at 0 is a documented convention, tested separately (a centered difference gives 0.5 there). Softmax of `[1000.0, 1001.0]` has no `nan` or `inf`.
+
+**Diffusion check (M4, proposed).** With fixed data and seeds, compare 2,000 generated 2D points with 2,000 held-out real points by the symmetric mean nearest-neighbor distance. Pass when, on each of 3 seeds, it is at most 1.5 times the same distance between two independent real samples of that size.
 
 ## Safe artifacts
 
-Pin revisions, licenses, checksums and download sizes; prefer ungated, openly licensed assets; do not load untrusted pickle files; keep remote code off; work offline after setup. See [AGENTS.md](../AGENTS.md#security). For Korean text, normalize Unicode deliberately before tokenizing ([Unicode UAX #15](https://unicode.org/reports/tr15/)) and test both composed and decomposed Hangul.
+Pin revisions, licenses, checksums and download sizes; prefer ungated, openly licensed assets; do not load untrusted pickle files; keep remote code off; work offline after setup. See [AGENTS.md](../AGENTS.md#security). For Korean text, normalize Unicode deliberately before tokenizing ([Unicode UAX #15, revision 58](https://www.unicode.org/reports/tr15/tr15-58.html)) and test both composed and decomposed Hangul.

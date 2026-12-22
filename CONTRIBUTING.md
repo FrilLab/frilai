@@ -7,7 +7,8 @@ FrilAI is written in Korean and English. Issues and pull requests may use either
 1. Read [Editorial](standards/EDITORIAL.md), [Terminology](standards/TERMINOLOGY.md) and [References](standards/REFERENCES.md).
 2. Check the chapter's status and prerequisites in [CURRICULUM.md](CURRICULUM.md), and the phase in [ROADMAP.md](ROADMAP.md).
 3. Open an issue saying what you will write, so work is not duplicated.
-4. If you use AI tools, also follow [AGENTS.md](AGENTS.md).
+4. Follow the rules on [rights](AGENTS.md#rights), [privacy](AGENTS.md#privacy) and [security, including downloads](AGENTS.md#security). They apply to everyone.
+5. If you use AI tools, also follow the rest of [AGENTS.md](AGENTS.md).
 
 ## Workflow
 
@@ -29,9 +30,9 @@ If you can write only one language, open a draft and ask for a partner. It is no
 - What changed and which chapter IDs.
 - References added or changed, with locators.
 - Code verification: which platforms you ran, and which you did not.
-- Third-party material: creator, source, license or permission, changes.
+- Third-party material: creator, source, license or permission, changes, and what the license requires when redistributed.
 - **AI assistance:** what AI helped with (prose, translation, code, figures, analysis), or "none".
-- The person responsible for originality, evidence, both languages and reproducibility.
+- The person responsible for originality, evidence, both languages and reproducibility (or "to be named"; required before merge).
 
 ## Proposing a chapter or a change to the curriculum
 

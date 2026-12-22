@@ -9,7 +9,7 @@
 | Plain style | Define a term before using it. One new idea per section. Short sentences, active voice. |
 | No hype or anthropomorphism | Write "the model outputs", not "the model thinks". |
 | Date volatile claims | For example "as of 2026-12". |
-| Vendor neutral | Name a product only when necessary, with an open alternative, never as a requirement. |
+| Vendor neutral | Applies to services and lock-in: do not require a hosted service, account or paid product; name one only when necessary, with an open alternative. The teaching libraries the book chose (Python, NumPy, PyTorch and [chapter-scoped mappings](REPRODUCIBILITY.md#dependency-tiers)) may be required. |
 
 ## Bilingual equivalence
 
@@ -77,7 +77,7 @@ Keep `> [!NOTE]` and `> [!WARNING]` alerts for reader notices (such as large dow
 | Expectation; density; event probability | | $\mathbb{E}[\cdot]$, $p(\cdot)$, $P(\cdot)$ |
 | Logarithm | natural unless the base is written | $\log$, $`\log_2`$ |
 
-Shapes follow NumPy order `(n, d)`. Code keeps the math names (`X`, `W`, `y_hat`); add a "math ↔ code" table when the mapping is not obvious.
+Shapes use the book's samples-first convention, `(n, d)`: examples, then features. Code keeps the math names (`X`, `W`, `y_hat`); add a "math ↔ code" table when the mapping is not obvious.
 
 ## Precision traps
 
@@ -96,7 +96,7 @@ Shapes follow NumPy order `(n, d)`. Code keeps the math names (`X`, `W`, `y_hat`
 - Standard library and NumPy before PyTorch. Versions and tiers: [Reproducibility](REPRODUCIBILITY.md).
 - Each block is self-contained or says which block it continues.
 - Expected output is a separate `text` block headed **Expected output** / **예상 출력**.
-- **Logic, identifiers and printed output are identical in `ko/` and `en/`; only comments are translated.** Localized data is allowed only when it is the learning task, with its own Verification Record.
+- **Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record.**
 - Fix seeds. Put a `[!WARNING]` with size and license before any download or network access.
 
 ## Accessibility
