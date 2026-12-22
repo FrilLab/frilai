@@ -433,21 +433,21 @@ chosen threshold 0.35
 
 ## 풀이
 
-<details>
+<details markdown="1">
 <summary>풀이 1</summary>
 
 `int`, `float`, `str`, `bool`, `float`입니다. `/` 나눗셈은 결과가 정수여도 `float`를 만듭니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 2</summary>
 
 `10 8`이 출력됩니다. `y`는 `x`가 4일 때 계산되었고, 나중에 `x`를 바꾸어도 `y`는 바뀌지 않습니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 3</summary>
 
 ```python
@@ -477,7 +477,7 @@ for score in [95, 90, 89, 10]:
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 4</summary>
 
 ```python
@@ -498,7 +498,7 @@ print(100 * 101 // 2)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 5</summary>
 
 ```python
@@ -532,31 +532,22 @@ print(primes)
 
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: 자료형과 그 연산, 거짓으로 취급하는 값("Truth Value Testing" 절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Using the Python interpreter*. https://docs.python.org/3.14/tutorial/interpreter.html
   - Supports: 인터프리터에 파일 이름을 주면 그 스크립트를 실행한다는 점(2.1절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Errors and exceptions*. https://docs.python.org/3.14/tutorial/errors.html
   - Supports: 구문 오류와 예외, 오류 메시지의 마지막 줄이 무슨 일이 일어났는지 알려 준다는 점(8.1절, 8.2절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Floating-point arithmetic: issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html
   - Supports: 부동소수점 수는 이진 분수로 저장하므로 대부분의 십진 소수는 근삿값이 된다는 점(15장 도입부).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Lexical analysis*. https://docs.python.org/3.14/reference/lexical_analysis.html
   - Supports: 이름에 쓸 수 있는 문자와, 이름이 대소문자를 구별한다는 점("Names (identifiers and keywords)" 절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: An informal introduction to Python*. https://docs.python.org/3.14/tutorial/introduction.html
   - Supports: 따옴표로 쓰는 문자열, 이어 붙이기와 반복(3.1.2절), `while` 반복문(3.2절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: Input and output*. https://docs.python.org/3.14/tutorial/inputoutput.html
   - Supports: 형식 문자열 리터럴과 형식 지정자(7.1.1절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-h). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: 비교, 비교의 연결, `and`, `or`, `not` 연산자(5.7절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-i). *Python 3.14 documentation: More control flow tools*. https://docs.python.org/3.14/tutorial/controlflow.html
   - Supports: `if`(4.1절), `for`(4.2절), `range`(4.3절), `break`와 `continue`(4.4절), 함수, 지역 이름, `None` 반환(4.8절), 기본값 인자와 키워드 인자(4.9.1절, 4.9.2절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 
 ## 관련 장
 

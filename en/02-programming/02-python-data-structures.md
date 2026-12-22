@@ -503,14 +503,14 @@ Three new tools appear. `enumerate` gives each item together with its position. 
 
 ## Solutions
 
-<details>
+<details markdown="1">
 <summary>Solution 1</summary>
 
 A list (order matters, and there can be repeats); a dictionary (name to price); a set (no duplicates); a tuple (two values that belong together and do not change).
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 2</summary>
 
 ```python
@@ -530,7 +530,7 @@ print(letters[::-1])  # a step of -1 walks backwards
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 3</summary>
 
 ```python
@@ -547,14 +547,14 @@ print(passed)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 4</summary>
 
 It prints `[[1, 2, 3], [1, 2, 3]]`. Both items of `q` are the same list as `p`, so the appended 3 is visible in both places.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 5</summary>
 
 The default list is created once, when the function is defined, and every call without a `basket` argument uses that same list (Python Software Foundation, n.d.-g).
@@ -595,28 +595,20 @@ print(add_fixed("pear"))
 
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Data model*. https://docs.python.org/3.14/reference/datamodel.html
   - Supports: mutable and immutable objects (Sec. 3.1).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: An informal introduction to Python*. https://docs.python.org/3.14/tutorial/introduction.html
   - Supports: lists, indexing from 0 and slicing (Secs. 3.1.2 and 3.1.3).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: list methods (Sec. 5.1), tuples and unpacking (Sec. 5.3), sets (Sec. 5.4), dictionaries and allowed keys (Sec. 5.5), `items` and `enumerate` (Sec. 5.6), comparing sequences item by item (Sec. 5.8).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: dictionaries preserve insertion order (section "Mapping Types — dict").
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Expressions*. https://docs.python.org/3.14/reference/expressions.html
   - Supports: comprehensions for lists, sets and dictionaries (section "Displays for lists, sets and dictionaries").
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: copy — shallow and deep copy operations*. https://docs.python.org/3.14/library/copy.html
   - Supports: assignment does not copy objects; shallow and deep copies (module introduction).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: More control flow tools*. https://docs.python.org/3.14/tutorial/controlflow.html
   - Supports: arguments are passed as object references (Sec. 4.8); a default value is evaluated only once (Sec. 4.9.1).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-h). *Python 3.14 documentation: Programming FAQ*. https://docs.python.org/3.14/faq/programming.html
   - Supports: repeating a list with `*` copies references, not the inner lists (question "How do I create a multidimensional list?").
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 
 ## Related chapters
 

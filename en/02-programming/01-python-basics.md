@@ -433,21 +433,21 @@ Six of six on the training data says nothing certain about new messages. As in 0
 
 ## Solutions
 
-<details>
+<details markdown="1">
 <summary>Solution 1</summary>
 
 `int`, `float`, `str`, `bool`, `float`. Division with `/` gives a `float` even when the result is a whole number.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 2</summary>
 
 It prints `10 8`. `y` was worked out when `x` was 4, and changing `x` later does not change `y`.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 3</summary>
 
 ```python
@@ -477,7 +477,7 @@ The order of the tests matters. If `score >= 80` came first, 95 would get a `"B"
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 4</summary>
 
 ```python
@@ -498,7 +498,7 @@ print(100 * 101 // 2)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 5</summary>
 
 ```python
@@ -532,31 +532,22 @@ The loop tries every possible divisor, which is simple but slow for large number
 
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: types and their operations; values that count as false (section "Truth Value Testing").
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Using the Python interpreter*. https://docs.python.org/3.14/tutorial/interpreter.html
   - Supports: giving the interpreter a file name runs that script (Sec. 2.1).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Errors and exceptions*. https://docs.python.org/3.14/tutorial/errors.html
   - Supports: syntax errors and exceptions; the last line of an error message indicates what happened (Secs. 8.1 and 8.2).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Floating-point arithmetic: issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html
   - Supports: floating-point numbers are stored as binary fractions, so most decimal fractions are only approximated (chapter 15, introduction).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Lexical analysis*. https://docs.python.org/3.14/reference/lexical_analysis.html
   - Supports: which characters names may contain and that names are case-sensitive (section "Names (identifiers and keywords)").
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: An informal introduction to Python*. https://docs.python.org/3.14/tutorial/introduction.html
   - Supports: strings in quotes, joining and repeating them (Sec. 3.1.2); the `while` loop (Sec. 3.2).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: Input and output*. https://docs.python.org/3.14/tutorial/inputoutput.html
   - Supports: formatted string literals and format specifiers (Sec. 7.1.1).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-h). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: comparisons, chaining, and the operators `and`, `or` and `not` (Sec. 5.7).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-i). *Python 3.14 documentation: More control flow tools*. https://docs.python.org/3.14/tutorial/controlflow.html
   - Supports: `if` (Sec. 4.1), `for` (Sec. 4.2), `range` (Sec. 4.3), `break` and `continue` (Sec. 4.4), functions, local names and returning `None` (Sec. 4.8), default and keyword arguments (Secs. 4.9.1 and 4.9.2).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 
 ## Related chapters
 

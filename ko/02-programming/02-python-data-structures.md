@@ -503,14 +503,14 @@ sat 2
 
 ## 풀이
 
-<details>
+<details markdown="1">
 <summary>풀이 1</summary>
 
 리스트(순서가 중요하고 같은 값이 반복될 수 있음), 딕셔너리(이름에서 가격으로), 집합(중복 없음), 튜플(함께 묶이고 바뀌지 않는 두 값)입니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 2</summary>
 
 ```python
@@ -530,7 +530,7 @@ print(letters[::-1])  # 간격 -1은 거꾸로 갑니다
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 3</summary>
 
 ```python
@@ -547,14 +547,14 @@ print(passed)
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 4</summary>
 
 `[[1, 2, 3], [1, 2, 3]]`이 출력됩니다. `q`의 두 항목은 모두 `p`와 같은 리스트이므로, 추가한 3이 양쪽에서 보입니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 5</summary>
 
 기본값 리스트는 함수를 정의할 때 한 번만 만들어지며, `basket` 인자를 주지 않은 모든 호출이 그 리스트를 함께 씁니다(Python Software Foundation, n.d.-g).
@@ -595,28 +595,20 @@ print(add_fixed("pear"))
 
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Data model*. https://docs.python.org/3.14/reference/datamodel.html
   - Supports: 가변 객체와 불변 객체(3.1절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: An informal introduction to Python*. https://docs.python.org/3.14/tutorial/introduction.html
   - Supports: 리스트, 0부터 세는 인덱스, 슬라이스(3.1.2절, 3.1.3절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: 리스트 메서드(5.1절), 튜플과 풀어 받기(5.3절), 집합(5.4절), 딕셔너리와 키로 쓸 수 있는 값(5.5절), `items`와 `enumerate`(5.6절), 순서 있는 모음의 항목별 비교(5.8절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: 딕셔너리가 삽입 순서를 유지한다는 점("Mapping Types — dict" 절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Expressions*. https://docs.python.org/3.14/reference/expressions.html
   - Supports: 리스트, 집합, 딕셔너리 컴프리헨션("Displays for lists, sets and dictionaries" 절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: copy — shallow and deep copy operations*. https://docs.python.org/3.14/library/copy.html
   - Supports: 대입은 객체를 복사하지 않는다는 점, 얕은 복사와 깊은 복사(모듈 도입부).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-g). *Python 3.14 documentation: More control flow tools*. https://docs.python.org/3.14/tutorial/controlflow.html
   - Supports: 인자는 객체 참조로 전달된다는 점(4.8절), 기본값은 한 번만 평가된다는 점(4.9.1절).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 - Python Software Foundation. (n.d.-h). *Python 3.14 documentation: Programming FAQ*. https://docs.python.org/3.14/faq/programming.html
   - Supports: `*`로 리스트를 반복하면 안쪽 리스트가 아니라 참조를 복사한다는 점("How do I create a multidimensional list?" 항목).
-  - Verified: 2026-12-22, drafting agent, against the 3.14.11 documentation.
 
 ## 관련 장
 
