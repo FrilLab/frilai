@@ -2,7 +2,7 @@
 
 The **canonical** list of parts and chapters: IDs, slugs, scopes, prerequisites and status. Other files link here instead of copying it. 한국어 장 제목은 `제목` 열에 있습니다.
 
-This is the target map (19 core parts, 143 chapters, 7 reserved tracks), not a commitment to write all of it. Phase 1 writes only 00-01 to 00-03 (see [ROADMAP.md](ROADMAP.md)). 00-01 and 00-02 are in draft; no other chapter is written yet.
+This is the target map (19 core parts, 143 chapters, 7 reserved tracks), not a commitment to write all of it. The curriculum is being written in prerequisite order (see [ROADMAP.md](ROADMAP.md)); the `Status` column shows where each chapter stands.
 
 ## ID and path rules
 
@@ -122,8 +122,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what today's AI systems can and cannot do. *(pilot 1)* | none | draft | 2026-12-22 | — |
-| 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Starts with an on-ramp before the first runnable example: installing the Python interpreter, using the terminal, running a script, a loop, a function. Then a stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, a baseline declared in advance and evaluated on the same held-out inputs, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | draft | 2026-12-22 | — |
+| 00-01 | what-is-ai | What is artificial intelligence? | 인공지능이란 무엇인가 | Definitions of AI, ML and DL; a brief history; what today's AI systems can and cannot do. *(pilot 1)* | none | draft | 2026-12-22 | 2026-12-22 |
+| 00-02 | how-machines-learn | How does a machine learn? | 기계는 어떻게 학습하는가 | Starts with an on-ramp before the first runnable example: installing the Python interpreter, using the terminal, running a script, a loop, a function. Then a stdlib constant predictor chosen by training MSE, using arithmetic only: examples, labels, loss, a baseline declared in advance and evaluated on the same held-out inputs, and why two held-out points are weak evidence. *(pilot 2)* | 00-01 | draft | 2026-12-22 | 2026-12-22 |
 | 00-03 | first-learning-algorithm | A first learning algorithm | 첫 번째 학습 알고리즘 | Fit `y = wx + b` by gradient descent in stdlib Python, guided line by line; the update rule is a labeled Simplification, checked with a finite-difference slope (full derivation: 05-02); ends with a held-out comparison, on the same inputs, against the 00-02 baseline declared in advance. *(pilot 3)* | 00-02 | planned | — | — |
 | 00-04 | ai-landscape | The AI landscape | AI의 지형 | Training from scratch vs fine-tuning vs pretrained inference; educational vs industrial scale. | 00-02 | planned | — | — |
 | 00-05 | how-to-use-this-book | How to use this book | 이 책을 사용하는 방법 | Paths, prerequisites, evidence labels, exercises, hardware expectations. | 00-01 | planned | — | — |

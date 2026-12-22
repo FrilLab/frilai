@@ -19,17 +19,31 @@ FrilAI is written in Korean and English. Issues and pull requests may use either
 | Languages | A chapter change updates `ko/` and `en/` in the same pull request. |
 | Template | Follow the [chapter template](standards/CHAPTER_TEMPLATE.md). |
 | Registry | Update status and dates in `CURRICULUM.md`. |
+| Chapter content | Learning content only ([Editorial](standards/EDITORIAL.md#learning-content-only)). |
 | Glossary | Add new terms in the same pull request. |
-| Code | Include a Verification Record ([Reproducibility](standards/REPRODUCIBILITY.md)). |
+| Code | Include expected output from your own run; CI must pass ([Reproducibility](standards/REPRODUCIBILITY.md#code-in-chapters-and-ci)). |
 | Draft | Open a draft pull request until the checklist is complete. |
 
 If you can write only one language, open a draft and ask for a partner. It is not merged until both are equivalent.
 
+### Parallel drafting
+
+When chapters are drafted in parallel, each pull request edits only its own part's rows and sections in shared files (`CURRICULUM.md`, the tree and part READMEs, the glossary). A term belongs to the chapter that first introduces it.
+
+## Before you open a pull request
+
+- [ ] Relative links and anchors work.
+- [ ] Code is the same in `ko/` and `en/` apart from comments.
+- [ ] In-text citations match the References list.
+- [ ] No duplicate glossary IDs.
+- [ ] Korean register checked: 합니다체, including exercises ([Editorial](standards/EDITORIAL.md#korean-exercises)).
+- [ ] [Render check](standards/REVIEW.md#render-check) run.
+
 ## Pull request description
 
 - What changed and which chapter IDs.
-- References added or changed, with locators.
-- Code verification: which platforms you ran, and which you did not.
+- References added or changed, with locators, and how you checked them ([References](standards/REFERENCES.md#checking-a-reference)).
+- Code: which platforms you ran yourself, beyond CI, and which you did not.
 - Third-party material: creator, source, license or permission, changes, and what the license requires when redistributed.
 - **AI assistance:** what AI helped with (prose, translation, code, figures, analysis), or "none".
 - The person responsible for originality, evidence, both languages and reproducibility. Every pull request names a responsible human before merge (Phase 0 foundation: @mors119).
