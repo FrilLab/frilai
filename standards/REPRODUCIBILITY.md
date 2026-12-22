@@ -14,7 +14,7 @@ Every chapter with code declares one tier and imports nothing from a higher tier
 **Chapter-scoped libraries.** When a named library, or a small coupled set, is part of the chapter's stated objective, that chapter may add it on top of its tier, written for example `T1 + scikit-learn` (05-10) or `T2 + transformers, peft` (18-03).
 
 - Declare every package the chapter imports directly, and pin each in its Compute and environment section.
-- Record the pinned and the resolved transitive versions in the Verification Record.
+- The CI workflow or `tools/check_book.py` installs the pinned versions; report the resolved transitive versions in the pull request.
 - Load models safely: safetensors weights, `trust_remote_code=False`, a pinned revision.
 - The libraries do not become part of the tier for any other chapter.
 
@@ -29,6 +29,8 @@ The ranges are **candidate bounds**, not a tested stack. Only combinations recor
 | NumPy | ≥ 2.0, < 3.0 |
 | PyTorch | ≥ 2.4, < 3.0; CPU build by default |
 
+- Installation instructions in chapters recommend a release inside the T1–T3 window.
+- Before changing the version policy or setup commands, check live PyPI and the PyTorch CPU index, and run `smoke_test.py` in a clean venv.
 - 3.11 is not supported for T1 and above: NumPy 2.5.5 and scikit-learn 1.10.0 require Python ≥ 3.12 (PyPI, checked 2026-12-22).
 - 3.15: a full install and smoke test worked on macOS arm64 from PyPI (baseline table). Full support is pending: on 2026-12-22 the PyTorch CPU index had no MarkupSafe wheel for CPython 3.15, so pip resolved it to a source distribution.
 
@@ -36,7 +38,7 @@ The ranges are **candidate bounds**, not a tested stack. Only combinations recor
 
 | Level | Platforms | Meaning |
 |---|---|---|
-| 1 | Linux x86_64 (Ubuntu 22.04/24.04 or equivalent); macOS arm64 (Apple Silicon, 8–16 GB; **macOS 14+ for T2**, the minimum of the PyTorch 2.16.0 wheels) | Required for a `verified` milestone |
+| 1 | Linux x86_64 (Ubuntu 22.04/24.04 or equivalent); macOS arm64 (Apple Silicon, 8–16 GB; **macOS 14+ for T2**, the minimum of the PyTorch 2.16.0 wheels) | Required for a milestone |
 | 2 | Windows 11 x86_64 (PowerShell, WSL2) | Supported; verified per milestone, best effort per pull request |
 | 3 | Linux arm64, macOS Intel, ROCm and DirectML GPUs | Community supported |
 
@@ -44,7 +46,7 @@ Open the project's UTF-8 **text** files with `encoding="utf-8"`. Open binary fil
 
 ## Environment baseline
 
-No package manifest is used. This table records only combinations that were actually run.
+No package manifest is used. This table records only combinations that were actually run. A container row records the image tag, the per-platform manifest digest, whether it ran natively or emulated on the host architecture, and that native hardware remains untested where that is so.
 
 | Platform | Python | NumPy | PyTorch | What was run | Date |
 |---|---|---|---|---|---|
@@ -120,18 +122,11 @@ print("torch", torch.__version__)
 print("smoke test passed")
 ```
 
-> **Verification Record** · `status: verified` · `2026-12-22` (run in Forge's review; macOS only)
-> - **Env**: Python `3.14.5`, NumPy `2.5.5`, PyTorch `2.16.0` · **OS**: `macOS 27.2.1 (arm64)`
-> - **Hardware**: `Apple M2, 8 GB RAM, CPU only` · **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python smoke_test.py`
-> - **Observed**:
->   ```text
->   python 3.14.5
->   numpy 2.5.5
->   torch 2.16.0
->   smoke test passed
->   ```
-> - **Acceptable variation**: version lines differ with other versions; the assertions and the last line do not
+On success the last line is `smoke test passed`; the version lines above it depend on what is installed.
+
+## Units
+
+1 MB = 1,048,576 bytes (one mebibyte, MiB), the convention of the python.org release pages. Use it for download sizes and RAM.
 
 ## Hardware budget
 
@@ -139,46 +134,53 @@ print("smoke test passed")
 |---|---|---|
 | Memory floor for required builds | 8 GB RAM | adopted |
 | Accelerator | none (CPU only) | adopted |
-| Time ceiling per required build | 5 minutes | **provisional** until measured |
+| Time ceiling per required build | 5 minutes | **provisional** until NumPy and PyTorch training builds are measured (the pilot programs ran in 0.01–0.03 s with about 14 MB) |
 | Pilot | standard library only; no dependency or data downloads after interpreter setup | adopted |
 | Quantized local inference (B15, 14-06, 18-04) on 8 GB RAM | at most about 1.5B parameters at 4-bit; 3B–7B only as a 16 GB+ option | estimate, unmeasured |
 
 Call a topic "CPU-ready" only after RAM, runtime and download size are measured and recorded. Budgets for heavier topics are estimates until then. GPU work is an optional extension and never the only route to a core concept.
 
-## Verification Record
+## Code in chapters and CI
 
-Every runnable code block has a record directly below it.
+GitHub Actions is the record that chapter code runs. Chapters hold no run records.
 
-| Status | Meaning |
+**Format.** A runnable program is a `python` fence, followed by **Expected output** (**예상 출력** in Korean) and a `text` fence with the exact standard output. A `python` fence with neither expected output nor a marker fails CI, so nothing is skipped silently. A snippet that is not a program uses a `text` fence.
+
+**Markers.** Exceptions are declared with an HTML comment on the line directly above the `python` fence. Readers do not see it. Several markers can be combined with `;`.
+
+| Marker | Meaning |
 |---|---|
-| `verified` | Run end to end after the last code edit; output copied verbatim |
-| `unverified` | Not run; shows no observed output |
-| `conceptual-pseudocode` | Clearly not runnable |
-| `stale` | Needs verification again |
+| `<!-- ci: continues -->` | Runs after the previous `python` blocks of the same chapter, in the same program. Expected output, if present, is only what this block adds. |
+| `<!-- ci: no-output -->` | Runs, must exit with status 0 and prints nothing. |
+| `<!-- ci: tolerance=1e-6 -->` | Numbers are compared with this absolute tolerance, other text exactly. Only for real floating-point differences between platforms. |
+| `<!-- ci: expect-error=ValueError -->` | Must fail with this exception type. |
+| `<!-- ci: localized -->` | Expected output may differ between `ko/` and `en/` because localized input data is the learning task. |
+| `<!-- ci: skip: <reason> -->` | Not run, for example because the output depends on the machine. The reason is required and reviewers check it. |
 
-Required fields: status, versions, OS and architecture, hardware, seed and determinism settings (`Seed: none (deterministic)` when no random numbers are used), exact command with environment variables, observed output (with wall time and peak RAM when relevant), acceptable variation, date. **Observed output appears only in a `verified` block**; other statuses omit that field.
+**What CI checks** (`.github/workflows/verify.yml` and `tools/check_book.py`):
 
-```markdown
-> **Verification Record** · `status: verified` · `YYYY-MM-DD`
-> - **Env**: Python `<X.Y.Z>`, NumPy `<X.Y.Z>` (or `stdlib only`) · **OS**: `<OS version> (<arch>)`
-> - **Hardware**: `<CPU model> (<N> cores, <N> GB RAM), CPU only`
-> - **Seed and determinism**: `<seed 42; settings used>` or `Seed: none (deterministic)`
-> - **Command**: `python3 <script_name>.py`
-> - **Observed**: `<key output lines, verbatim; wall time; peak memory>`
-> - **Acceptable variation**: `<for example: exact on the same platform; loss within 1e-4 elsewhere>`
-```
+1. Every runnable block in `en/` and `ko/` runs on Ubuntu, macOS and Windows with Python 3.12 and 3.14, and its standard output is compared as above. NumPy and other packages are installed only when a chapter imports them, at pinned versions. Other Python versions are not tested by CI. Note: GitHub Actions `windows-latest` is Windows Server, not Windows 11.
+2. Every chapter exists in both trees, code is identical apart from comments, and expected output is identical unless the block is marked `localized`.
+3. Relative links and anchors resolve.
+4. Syntax that GitHub Pages cannot render is absent ([Editorial](EDITORIAL.md#rendering-on-github-and-github-pages)).
+5. Process content is absent from chapters ([Editorial](EDITORIAL.md#learning-content-only)).
+6. Glossary IDs are unique.
+7. Math renders on GitHub and GitHub Pages ([Editorial](EDITORIAL.md#math)): no quote mark directly touching `$`, no backslash before ASCII punctuation inside math except `\\` at the end of a display math line, no raw `|` inside math in a table cell, and no `$$` inside `<details>`.
+
+Run `python3 tools/check_book.py` to check locally.
 
 Rules:
-- A code change means running it again and updating the record, or setting `unverified` and removing old numbers.
-- Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record. Without that exception, one run covers both and both files carry the same record.
-- *Observation* labels ([Editorial](EDITORIAL.md#evidence-labels)) point to a record.
-- Where exact text results matter across platforms (for example Unicode fixtures), also record `unicodedata.unidata_version`.
+
+- Expected output comes from running that exact code. Never write or edit it by hand. The author's run goes into the chapter and CI confirms it before review.
+- Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated (exception: `localized` above).
+- *Observation* labels ([Editorial](EDITORIAL.md#evidence-labels)) point to code in the chapter.
+- Where exact text results matter across platforms (for example Unicode fixtures), print `unicodedata.unidata_version` in the pull request's test run.
 - A seed alone does not guarantee identical results; [PyTorch documents](https://docs.pytorch.org/docs/2.16/notes/randomness.html) that they can differ across releases and platforms. Check discrete invariants and use justified tolerances.
 - Label illustrative output, and keep your reruns distinct from results reported by others.
 
 ## Builds
 
-Builds live inside their parts; [capstones](../CURRICULUM.md) combine them. All are planned, none exists yet.
+Builds live inside their parts; [capstones](../CURRICULUM.md) combine them. Which chapters exist is shown in [CURRICULUM.md](../CURRICULUM.md).
 
 | ID | Part | Build | Tier |
 |---|---|---|---|

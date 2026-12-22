@@ -4,8 +4,7 @@
 
 FrilAI is a free, bilingual (Korean/English), community-driven textbook that teaches you to understand, implement, train, evaluate, optimize and deploy AI models yourself.
 
-> [!NOTE]
-> **Status: Phase 1 (pilot).** The curriculum and the writing standards are in place. Chapters 00-01 and 00-02 are drafts; the code in 00-02 is verified on macOS only. No other chapter is written yet.
+> **Note:** The book is being written. The [curriculum](CURRICULUM.md) shows the status of each chapter.
 
 ## Principles
 
@@ -36,7 +35,7 @@ FrilAI is a free, bilingual (Korean/English), community-driven textbook that tea
 | [Editorial](standards/EDITORIAL.md) | Voice, evidence labels, math, code, accessibility |
 | [Terminology](standards/TERMINOLOGY.md) | Bilingual glossary and first-use rules |
 | [References](standards/REFERENCES.md) | Sources and citation checks |
-| [Reproducibility](standards/REPRODUCIBILITY.md) | Environments, verification records, milestones |
+| [Reproducibility](standards/REPRODUCIBILITY.md) | Environments, code checks in CI, milestones |
 | [Review](standards/REVIEW.md) | Acceptance gates and severity levels |
 | [Chapter template](standards/CHAPTER_TEMPLATE.md) | Structure of a chapter in both languages |
 

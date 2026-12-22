@@ -2,11 +2,12 @@
 
 **한국어** · [English](../../en/00-orientation/01-what-is-ai.md)
 
-[목차](README.md) · [다음: 00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)
+[00부](README.md) · [00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)
 
 ## 학습 목표
 
 이 장을 마치면 다음을 할 수 있습니다.
+
 - 인공지능, 머신러닝, 딥러닝이 서로 어떤 관계인지 설명하기
 - 어떤 프로그램의 과제, 경험, 성능 측정값을 짚어 그 프로그램이 학습하는지 판단하기
 - 이 장에서 다루는 짧은 역사의 주요 사건을 순서대로 놓기
@@ -46,7 +47,7 @@
 
 ### 인공지능
 
-> **단순화 (Simplification):** 이 책에서 **인공지능(artificial intelligence, AI)**은 언어 이해, 이미지 인식, 의사 결정처럼 지능과 연관 짓는 과제를 수행하는 기계를 연구하고 만드는 분야를 말합니다. 이 작업용 정의는 "지능"이 무엇인지 확정하지 않으며, AI와 다른 소프트웨어의 경계를 뚜렷하게 긋지도 않습니다. 다른 문서들은 그 경계를 각자의 표현으로 정합니다.
+> **단순화 (Simplification):** 이 책에서 **인공지능**(artificial intelligence, AI)은 언어 이해, 이미지 인식, 의사 결정처럼 지능과 연관 짓는 과제를 수행하는 기계를 연구하고 만드는 분야를 말합니다. 이 작업용 정의는 "지능"이 무엇인지 확정하지 않으며, AI와 다른 소프트웨어의 경계를 뚜렷하게 긋지도 않습니다. 다른 문서들은 그 경계를 각자의 표현으로 정합니다.
 
 1955년에 다트머스 대학의 여름 연구 프로젝트를 위해 작성한 제안서는 "artificial intelligence"라는 이름을 사용했습니다. 출발점이 된 추측은, 학습의 모든 측면과 지능의 다른 모든 특징을 원리상 기계가 흉내 낼 수 있을 만큼 정밀하게 기술할 수 있다는 것이었습니다(McCarthy et al., 2006). 이는 검증할 추측이었지 얻어진 결과가 아니었습니다.
 
@@ -61,7 +62,7 @@
 
 어떤 과제는 정확한 규칙으로 적을 수 있습니다. 체스가 그렇습니다. 짧은 형식 규칙 목록으로 말판과 허용되는 수를 기술할 수 있으며, IBM의 Deep Blue 시스템은 1997년에 세계 챔피언 Garry Kasparov를 이겼습니다. 물체나 음성을 알아보는 것과 같은 많은 일상 과제는 규칙으로 기술하기가 훨씬 어렵습니다. 세상에 대한 지식을 사람이 직접 컴퓨터에 입력하려 한 프로젝트들은 큰 성공을 거두지 못했습니다(Goodfellow et al., 2016).
 
-**머신러닝(machine learning, ML)**은 다른 길을 택합니다. 컴퓨터의 동작을 데이터에서 얻습니다.
+**머신러닝**(machine learning, ML)은 다른 길을 택합니다. 컴퓨터의 동작을 데이터에서 얻습니다.
 
 > **정의 (Definition): 머신러닝**
 > 어떤 컴퓨터 프로그램이 과제 T의 집합에서 성능 측정값 P로 잰 성능이 경험 E를 통해 향상되면, 그 프로그램은 T와 P에 대하여 경험 E로부터 학습한다고 말합니다(Mitchell, 1997).
@@ -74,14 +75,14 @@
 | 경험 E | 학습에 쓰는 것 | 사람이 이미 표시해 둔 과거 메시지 |
 | 성능 P | 측정 방법 | 새 메시지 중 올바르게 표시한 비율 |
 
-입력을 출력으로 바꾸는 것을 **모델(model)**이라고 합니다. 데이터를 사용해 모델을 조정하는 일을 **학습(training)**이라고 합니다. 00-02장에서는 손으로 확인할 수 있는 숫자로 이 과정을 직접 해 봅니다.
+입력을 출력으로 바꾸는 것을 **모델**(model)이라고 합니다. 데이터를 사용해 모델을 조정하는 일을 **학습**(training)이라고 합니다. 00-02장에서는 손으로 확인할 수 있는 숫자로 이 과정을 직접 해 봅니다.
 
 ### 딥러닝
 
-**신경망(neural network, NN)**은 서로 연결된 단순한 계산 단위를 많이 모아 만든 모델입니다. 이 단위들은 뇌에서 느슨하게 영감을 받았지만, 이런 신경망은 일반적으로 뇌의 사실적인 모형으로 설계하지 않습니다(Goodfellow et al., 2016).
+**신경망**(neural network, NN)은 서로 연결된 단순한 계산 단위를 많이 모아 만든 모델입니다. 이 단위들은 뇌에서 느슨하게 영감을 받았지만, 이런 신경망은 일반적으로 뇌의 사실적인 모형으로 설계하지 않습니다(Goodfellow et al., 2016).
 
 > **정의 (Definition): 딥러닝**
-> **딥러닝(deep learning, DL)**은 세상을 중첩된 개념 계층으로 표현하는 머신러닝의 한 종류입니다. 복잡한 개념은 더 단순한 개념으로 구성하고, 더 추상적인 표현은 덜 추상적인 표현으로부터 계산합니다(Goodfellow et al., 2016).
+> **딥러닝**(deep learning, DL)은 세상을 중첩된 개념 계층으로 표현하는 머신러닝의 한 종류입니다. 복잡한 개념은 더 단순한 개념으로 구성하고, 더 추상적인 표현은 덜 추상적인 표현으로부터 계산합니다(Goodfellow et al., 2016).
 
 > **단순화 (Simplification):** 지금은 DL을 "층이 많은 신경망을 사용하는 머신러닝"으로 이해해도 됩니다. 이렇게 하면 층을 세는 방법(하나의 정답이 없습니다)과 각 층이 무엇을 계산하는지가 빠집니다. 신경망은 06-01장에서 다룹니다.
 
@@ -117,11 +118,11 @@
 
 이 부분은 International AI Safety Report 2026의 발행 시점인 **2026년 2월 기준**입니다(Bengio et al., 2026). 능력은 빠르게 변하므로, 이 내용에 의존하기 전에 날짜를 확인하십시오.
 
-이 보고서는 **범용 AI(general-purpose AI)**를 다룹니다. 한 가지 일만이 아니라 매우 다양한 과제를 수행할 수 있는 모델과 시스템을 말합니다. **벤치마크(benchmark)**는 시스템을 비교하는 데 쓰는 고정된 시험 과제 모음입니다.
+이 보고서는 **범용 AI**(general-purpose AI)를 다룹니다. 한 가지 일만이 아니라 매우 다양한 과제를 수행할 수 있는 모델과 시스템을 말합니다. **벤치마크**(benchmark)는 시스템을 비교하는 데 쓰는 고정된 시험 과제 모음입니다.
 
 | 보고서가 말하는, 현재 시스템이 할 수 있는 일 | 보고서가 말하는, 여전히 어려워하는 일 |
 |---|---|
-| 여러 언어로 유창하게 대화하기 | **환각(hallucination)**이라고 하는 거짓 진술 없이 매우 높은 신뢰도로 글 생성하기 |
+| 여러 언어로 유창하게 대화하기 | **환각**(hallucination)이라고 하는 거짓 진술 없이 매우 높은 신뢰도로 글 생성하기 |
 | 범위가 좁고 잘 정의된 소프트웨어 작업의 코드 작성하기 | 여러 날 걸리는 프로젝트를 스스로 수행하기 |
 | 사실적인 이미지와 짧은 영상 만들기 | 집안일처럼 로봇을 이용한 쓸모 있는 신체 작업 |
 | 잘 정의된 대학원 수준의 수학·과학 문제 풀기 | 새로운 통찰이나 여러 단계를 복잡하게 조합해야 하는 문제 |
@@ -157,21 +158,21 @@
 
 ## 풀이
 
-<details>
+<details markdown="1">
 <summary>풀이 1</summary>
 
 인공지능, 머신러닝, 딥러닝 순서입니다. 머신러닝이 아닌 AI의 예로는, 사람이 작성한 규칙과 사실에서 결론을 이끌어 내는 시스템이 있습니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 2</summary>
 
 프로그램 B가 학습합니다. T는 새 메시지를 스팸인지 아닌지 표시하기, E는 사람이 표시한 메시지, P는 새 메시지 중 올바르게 표시한 비율입니다. 프로그램 A는 쓸모가 있을 수 있지만 경험을 통해 성능이 향상되지 않으므로, 이 정의에서는 학습하지 않습니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 3</summary>
 
 1. Turing의 모방 게임(1950)
@@ -182,7 +183,7 @@
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 4</summary>
 
 예시 답입니다. 위험: 요약에 계약서에 없는 내용이 들어갈 수 있습니다(환각). 영어에 대해 보고된 결과보다 한국어에서 결과가 나쁠 수 있습니다. 시험: 개인 정보를 지운 계약서나 지어낸 계약서를 몇 건 준비하고, 요약에 반드시 들어가야 할 사실(금액, 날짜, 의무)을 미리 적은 다음, 각 요약을 그 목록 및 원문과 비교합니다. 빠진 항목과 지어낸 항목을 셉니다. 작은 시험으로 문제를 발견할 수는 있지만, 통과했다고 도구가 안전하다고 증명되지는 않으며 계약서를 직접 읽는 일을 대신하지도 않습니다.
@@ -195,32 +196,24 @@
 
 - Bengio, Y. (Chair), et al. (2026). *International AI Safety Report 2026*. Research series number DSIT 2026/001. https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261214225445/https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf))
   - Supports: 범용 AI의 능력과 한계, "jagged" 능력과 "evaluation gap"에 대한 보고 내용(§1.2, Key information, p. 26, Table 1.4, p. 27), 환각(p. 29), 언어에 따른 성능 차이(§1.2, p. 30).
-  - Verified: 2026-12-22, drafting AI agent, against the report PDF.
 - Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. https://www.deeplearningbook.org/contents/intro.html (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261219123925/https://www.deeplearningbook.org/contents/intro.html))
   - Supports: 형식 규칙으로 다루는 과제, Deep Blue, 직접 입력한 지식 베이스(Ch. 1, p. 2), 머신러닝과 AI 안에서의 딥러닝의 포함 관계(p. 8, Figure 1.4, p. 9), 머신러닝의 예인 로지스틱 회귀와 스팸 필터(p. 3), 가장자리에서 물체의 부분으로 이어지는 계층적 특징(pp. 5–6, Figure 1.2), 신경망 연구의 물결, 퍼셉트론, 생물학적 영감(§1.2.1, p. 13, Figure 1.7), 역전파, 1990년대 중반의 쇠퇴, 2006년부터의 물결(§1.2.1, pp. 17–18).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' online edition.
 - Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems 25*. https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
   - Supports: GPU를 사용한 심층 신경망 학습과 저자가 보고한 ILSVRC-2012 top-5 오류율(Abstract, p. 1, Table 2).
-  - Verified: 2026-12-22, drafting AI agent, against the proceedings PDF.
 - McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. *AI Magazine, 27*(4), 12–14. https://doi.org/10.1609/aimag.v27i4.1904 · https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904
   - Supports: 명칭, 1956년 여름 연구 계획, 추측(p. 12).
-  - Verified: 2026-12-22, drafting AI agent, against the publisher PDF, retrieved from the open-access article page.
 - Mitchell, T. M. (1997). *Machine Learning*. McGraw-Hill. https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261206080547/https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf))
   - Supports: 경험으로부터의 학습 정의(§1.1, p. 2).
-  - Verified: 2026-12-22, drafting AI agent, against the copy on the author's site.
 - Tabassi, E. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
   - Supports: AI 시스템의 정의(p. 1).
-  - Verified: 2026-12-22, drafting AI agent, against the NIST PDF and DOI record.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind, LIX*(236), 433–460. https://doi.org/10.1093/mind/LIX.236.433 · [Internet Archive scan of the October 1950 issue](https://archive.org/details/sim_mind_1950-10_59_236) (accessed 2026-12-22)
   - Supports: "Can machines think?"라는 질문을 모방 게임으로 바꾼 것(§1, pp. 433–434).
-  - Verified: 2026-12-22, drafting AI agent, against the Internet Archive scan of *Mind* Vol. 59, No. 236 (pp. 433–434); metadata against the DOI record.
 - Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. *Advances in Neural Information Processing Systems 30*. arXiv:1706.03762v7. https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html · https://arxiv.org/abs/1706.03762v7
   - Supports: 어텐션에 바탕을 두고 기계 번역으로 평가한 트랜스포머(Abstract).
-  - Verified: 2026-12-22, drafting AI agent, against arXiv v7 and the NeurIPS proceedings PDF.
 
 ## 관련 장
 
-- 00-02 기계는 어떻게 학습하는가
+- [00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md)
 - 00-04 AI의 지형
 
-[목차](README.md) · [다음: 00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)
+[00부](README.md) · [00-02 기계는 어떻게 학습하는가 →](02-how-machines-learn.md)
