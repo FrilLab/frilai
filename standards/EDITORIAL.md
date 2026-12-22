@@ -82,7 +82,7 @@ The book is read on github.com and will be published on GitHub Pages, built by a
 | Item | Rule |
 |---|---|
 | Display math | `$$` on its own line before and after the formula, with a blank line around the block. Do not use a fenced block tagged `math`. |
-| Inline math | `$ … $`. Do not wrap the formula in backticks. |
+| Inline math | `$...$` (no inner spaces). Do not wrap the formula in backticks. |
 | Notices | A plain blockquote that starts with a bold label. GitHub alert syntax (`[!NOTE]`, `[!WARNING]` and the others) is specific to github.com. |
 | Solutions | `<details markdown="1">` with a `<summary>`. The attribute lets the site build render the Markdown inside; github.com ignores it. |
 | Diagrams | A `mermaid` fence, always followed by a text description. |
@@ -90,7 +90,7 @@ The book is read on github.com and will be published on GitHub Pages, built by a
 | Lists and tables | A blank line before a list. A table has a header row and at least one body row. |
 | Korean bold | Put the parenthesized English outside the bold: `**용어**(term)은`. With the parenthesis inside, github.com shows raw asterisks when a particle follows. |
 
-The site needs to load a math renderer, with `$ … $` enabled for inline math, and Mermaid.
+The site needs to load a math renderer, with `$...$` enabled for inline math, and Mermaid.
 
 ## Math
 
