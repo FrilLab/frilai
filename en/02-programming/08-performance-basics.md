@@ -22,7 +22,7 @@ After this chapter you will be able to:
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T1 (Python standard library and NumPy 2.5.5) | Python 3.12–3.14, a central processing unit (CPU) only, about 1,024 MB of free memory (1 MB is 1,048,576 bytes) | About 40 minutes of reading plus exercises (an estimate); the programs take seconds | The same NumPy file as in 02-05, if you make a new environment |
+| T1 (Python standard library and NumPy 2.5.5) | Python 3.12–3.14, a central processing unit (CPU) only, about 512 MB of free memory (1 MB is 1,048,576 bytes) | About 40 minutes of reading plus exercises (an estimate); the programs take seconds | The same NumPy file as in 02-05, if you make a new environment |
 
 ## Before you start
 
@@ -44,6 +44,8 @@ The tempting move is to guess which line is slow and rewrite it. Guesses are oft
 - profiling
 - bottleneck
 - peak memory
+- generator expression
+- seed
 
 ## Concepts and definitions
 
@@ -95,7 +97,7 @@ $$
 S = \frac{1}{(1 - p) + \dfrac{p}{k}}
 $$
 
-In words: the untouched part $1 - p$ stays as it was, and only the part $p$ shrinks. However large $k$ becomes, $S$ stays below $1/(1-p)$. The same arithmetic, written for work shared among processor cores, is called Amdahl's law (Matthews et al., 2020).
+In words: the untouched part $1 - p$ stays as it was, and only the part $p$ shrinks. However large $k$ becomes, $S$ stays below $1/(1-p)$. The same arithmetic, written for work shared among processor cores, is called Amdahl's law ([01-03](../01-computing/03-parallelism-and-accelerators.md); Matthews et al., 2020).
 
 ## Step by step
 
@@ -215,13 +217,15 @@ is_new
 
 The last line is the function with the largest `tottime`. It is the short one-line function: `not in` on a list compares items one after another, and it is asked to do so 20,000 times.
 
-To see the full table, you do not have to change a program. Run any script under the profiler from the terminal, sorted by `tottime`:
+To see a full table, add this line at the end of `profile_demo.py` and run it again. It sorts the functions by `tottime` and prints the first five.
 
-```bash
-python -m cProfile -s tottime profile_demo.py
+```text
+pstats.Stats(profiler).sort_stats("tottime").print_stats(5)
 ```
 
-It prints the program's own output, then a line with the number of calls and the total time, then one row per function with the columns `ncalls`, `tottime`, `percall`, `cumtime`, `percall` and the function's place in a file. The rows with the largest `tottime` come first.
+Below the program's own output you get a line with the number of calls and the total time, then one row per function with the columns `ncalls`, `tottime`, `percall`, `cumtime`, `percall` and the function's place in a file. Each `percall` is the time on its left divided by a number of calls.
+
+A script that does not set up a profiler itself, such as `timing.py`, can also be profiled from the terminal with `python -m cProfile -s tottime timing.py` (Python Software Foundation, n.d.-b).
 
 ### Fixing it and checking
 
@@ -263,7 +267,7 @@ True
 
 ### Measuring peak memory
 
-`sum([i * i for i in ...])` first builds a whole list and then adds it up. Without the square brackets, `sum(i * i for i in ...)` uses a generator expression, which hands `sum` one value at a time and keeps no list. Save this as `peak.py`.
+`sum([i * i for i in ...])` first builds a whole list and then adds it up. Without the square brackets, `sum(i * i for i in ...)` uses a **generator expression**, which hands `sum` one value at a time and keeps no list. Save this as `peak.py`.
 
 ```python
 import tracemalloc
@@ -650,7 +654,7 @@ All at once, `difference` has 100,000 × 100,000 × 3 items of 8 bytes: 240,000,
 - [02-04 Algorithms and complexity](04-algorithms-and-complexity.md)
 - [02-05 NumPy arrays](05-numpy-arrays.md)
 - [02-06 Debugging and testing](06-debugging-and-testing.md)
-- 01-03 Parallelism and accelerators
+- [01-03 Parallelism and accelerators](../01-computing/03-parallelism-and-accelerators.md)
 - 03-02 Vectors and matrices
 
 [← 02-07 Files and text encoding](07-files-and-text-encoding.md) · [Part 02](README.md) · 03-01 Notation and functions →

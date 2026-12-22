@@ -149,7 +149,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | assertion | assertion | 단언 | | 어서션 | 02-06 | The `assert` statement is 단언문 or `assert` 문. |
 | unit-test | unit test | 단위 테스트 | | 유닛 테스트 | 02-06 | |
 | test-case | test case | 테스트 케이스 | | | 02-06 | |
-| byte | byte | 바이트 | | | 02-07 | |
 | text-file | text file | 텍스트 파일 | | | 02-07 | |
 | binary-file | binary file | 이진 파일 | | 바이너리 파일 | 02-07 | |
 | code-point | code point | 코드 포인트 | | 코드점 | 02-07 | |
@@ -161,6 +160,8 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | profiling | profiling | 프로파일링 | | | 02-08 | |
 | bottleneck | bottleneck | 병목 | | | 02-08 | |
 | peak-memory | peak memory | 최대 메모리 사용량 | | 피크 메모리 | 02-08 | |
+| generator-expression | generator expression | 제너레이터 표현식 | | 생성기 표현식 | 02-08 | |
+| seed | seed | 시드 | | 씨앗값 | 02-08 | Starting value of a random number generator. |
 
 ### Part 03: Mathematics for AI
 

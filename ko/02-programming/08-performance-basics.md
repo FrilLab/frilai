@@ -22,7 +22,7 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T1(표준 라이브러리와 NumPy 2.5.5) | Python 3.12–3.14, 중앙 처리 장치(central processing unit, CPU)만 사용, 남는 메모리 약 1,024 MB(1 MB는 1,048,576바이트) | 읽기와 연습 문제에 약 40분(추정). 프로그램은 몇 초면 끝남 | 가상 환경을 새로 만든다면 02-05장과 같은 NumPy 파일 |
+| T1(표준 라이브러리와 NumPy 2.5.5) | Python 3.12–3.14, 중앙 처리 장치(central processing unit, CPU)만 사용, 남는 메모리 약 512 MB(1 MB는 1,048,576바이트) | 읽기와 연습 문제에 약 40분(추정). 프로그램은 몇 초면 끝남 | 가상 환경을 새로 만든다면 02-05장과 같은 NumPy 파일 |
 
 ## 시작하기 전에
 
@@ -44,6 +44,8 @@ Python 설치는 [00-02](../00-orientation/02-how-machines-learn.md#터미널을
 - 프로파일링(profiling)
 - 병목(bottleneck)
 - 최대 메모리 사용량(peak memory)
+- 제너레이터 표현식(generator expression)
+- 시드(seed)
 
 ## 개념과 정의
 
@@ -95,7 +97,7 @@ $$
 S = \frac{1}{(1 - p) + \dfrac{p}{k}}
 $$
 
-말로 하면, 손대지 않은 부분 $1 - p$는 그대로이고 부분 $p$만 줄어듭니다. $k$가 아무리 커져도 $S$는 $1/(1-p)$보다 작습니다. 같은 계산을 일을 여러 프로세서 코어에 나누는 경우에 대해 쓴 것을 암달의 법칙(Amdahl's law)이라고 합니다(Matthews et al., 2020).
+말로 하면, 손대지 않은 부분 $1 - p$는 그대로이고 부분 $p$만 줄어듭니다. $k$가 아무리 커져도 $S$는 $1/(1-p)$보다 작습니다. 같은 계산을 일을 여러 프로세서 코어에 나누는 경우에 대해 쓴 것을 암달의 법칙(Amdahl's law)이라고 합니다([01-03](../01-computing/03-parallelism-and-accelerators.md); Matthews et al., 2020).
 
 ## 단계별 설명
 
@@ -215,13 +217,15 @@ is_new
 
 마지막 줄은 `tottime`이 가장 큰 함수입니다. 한 줄짜리 짧은 함수입니다. 리스트에 대한 `not in`은 항목을 차례로 비교하는데, 그 일을 20,000번 하기 때문입니다.
 
-전체 표를 보려고 프로그램을 고칠 필요는 없습니다. 터미널에서 프로파일러로 스크립트를 실행하고 `tottime` 순으로 정렬하면 됩니다.
+전체 표를 보려면 `profile_demo.py` 끝에 다음 줄을 추가해 다시 실행하십시오. 함수를 `tottime` 순으로 정렬해 앞의 다섯 개를 출력합니다.
 
-```bash
-python -m cProfile -s tottime profile_demo.py
+```text
+pstats.Stats(profiler).sort_stats("tottime").print_stats(5)
 ```
 
-프로그램의 출력이 먼저 나오고, 호출 횟수와 총 시간을 알리는 줄이 나온 뒤, 함수마다 `ncalls`, `tottime`, `percall`, `cumtime`, `percall`과 파일 속 위치가 한 줄씩 나옵니다. `tottime`이 큰 줄이 먼저 옵니다.
+프로그램의 출력 아래에 호출 횟수와 총 시간을 알리는 줄이 나오고, 함수마다 `ncalls`, `tottime`, `percall`, `cumtime`, `percall`과 파일 속 위치가 한 줄씩 나옵니다. 각 `percall`은 왼쪽의 시간을 호출 횟수로 나눈 값입니다.
+
+스스로 프로파일러를 켜지 않는 스크립트(예: `timing.py`)는 터미널에서 `python -m cProfile -s tottime timing.py`로 프로파일링할 수도 있습니다(Python Software Foundation, n.d.-b).
 
 ### 고치고 확인하기
 
@@ -263,7 +267,7 @@ True
 
 ### 최대 메모리 재기
 
-`sum([i * i for i in ...])`는 먼저 리스트 전체를 만든 다음 더합니다. 대괄호를 뺀 `sum(i * i for i in ...)`는 제너레이터 표현식(generator expression)으로, 값을 하나씩 `sum`에 건네고 리스트를 남기지 않습니다. `peak.py`로 저장합니다.
+`sum([i * i for i in ...])`는 먼저 리스트 전체를 만든 다음 더합니다. 대괄호를 뺀 `sum(i * i for i in ...)`는 **제너레이터 표현식**(generator expression)으로, 값을 하나씩 `sum`에 건네고 리스트를 남기지 않습니다. `peak.py`로 저장합니다.
 
 ```python
 import tracemalloc
@@ -650,7 +654,7 @@ True
 - [02-04 알고리즘과 복잡도](04-algorithms-and-complexity.md)
 - [02-05 NumPy 배열](05-numpy-arrays.md)
 - [02-06 디버깅과 테스트](06-debugging-and-testing.md)
-- 01-03 병렬 처리와 가속기
+- [01-03 병렬 처리와 가속기](../01-computing/03-parallelism-and-accelerators.md)
 - 03-02 벡터와 행렬
 
 [← 02-07 파일과 문자 인코딩](07-files-and-text-encoding.md) · [02부](README.md) · 03-01 표기법과 함수 →
