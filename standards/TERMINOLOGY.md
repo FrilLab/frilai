@@ -92,6 +92,30 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | speedup | speedup | 속도 향상비 | | | 01-03 | |
 | amdahls-law | Amdahl's law | 암달의 법칙 | | | 01-03 | |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+| latency | latency | 지연 시간 | | | 01-04 | |
+| bandwidth | bandwidth | 대역폭 | | | 01-04 | |
+| floating-point-operation | floating-point operation | 부동소수점 연산 | FLOP (floating-point operation) | | 01-04 | |
+| arithmetic-intensity | arithmetic intensity | 연산 강도 | | 산술 강도 | 01-04 | |
+| memory-bound | memory-bound | 메모리 바운드 | | | 01-04 | |
+| compute-bound | compute-bound | 연산 바운드 | | | 01-04 | |
+| roofline-model | roofline model | 루프라인 모델 | | | 01-04 | |
+| shell | shell | 셸 | | 쉘 | 01-05 | |
+| command | command | 명령 | | | 01-05 | |
+| file-system | file system | 파일 시스템 | | | 01-05 | |
+| directory | directory | 디렉터리 | | 디렉토리; 폴더 (folder, also used) | 01-05 | |
+| path | path | 경로 | | | 01-05 | |
+| absolute-path | absolute path | 절대 경로 | | | 01-05 | |
+| relative-path | relative path | 상대 경로 | | | 01-05 | |
+| working-directory | working directory | 작업 디렉터리 | | | 01-05 | |
+| redirection | redirection | 리디렉션 | | | 01-05 | |
+| pipe | pipe | 파이프 | | | 01-05 | |
+| environment-variable | environment variable | 환경 변수 | | | 01-05 | |
+| version-control | version control | 버전 관리 | | | 01-06 | |
+| repository | repository | 저장소 | | 리포지토리 | 01-06 | |
+| commit | commit | 커밋 | | | 01-06 | |
+| working-tree | working tree | 작업 트리 | | | 01-06 | |
+| staging-area | staging area | 스테이징 영역 | | | 01-06 | |
+| branch | branch | 브랜치 | | | 01-06 | |
 
 ### Part 02: Programming Fundamentals
 

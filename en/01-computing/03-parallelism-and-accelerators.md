@@ -2,7 +2,7 @@
 
 [한국어](../../ko/01-computing/03-parallelism-and-accelerators.md) · **English**
 
-[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · 01-04 Memory and bandwidth →
+[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · [01-04 Memory and bandwidth →](04-memory-and-bandwidth.md)
 
 ## Learning objectives
 
@@ -26,7 +26,7 @@ The note about floating-point sums uses [01-02 Number representation](02-number-
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python; a central processing unit (CPU) only. No graphics card is needed | About 30 minutes of reading; each program runs in under a second | Python only. No packages and no data |
 
-Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
+Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
 
 ## Motivation and intuition
 
@@ -330,7 +330,7 @@ Change the list of pieces, for example to `pieces = [(i * 125, (i + 1) * 125) fo
 
 - [01-01 How computers work](01-how-computers-work.md)
 - [01-02 Number representation](02-number-representation.md)
-- 01-04 Memory and bandwidth
+- [01-04 Memory and bandwidth](04-memory-and-bandwidth.md)
 - 12-09 Distributed training basics
 
-[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · 01-04 Memory and bandwidth →
+[← 01-02 Number representation](02-number-representation.md) · [Part 01](README.md) · [01-04 Memory and bandwidth →](04-memory-and-bandwidth.md)

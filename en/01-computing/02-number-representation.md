@@ -24,7 +24,7 @@ After this chapter you will be able to:
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python; a central processing unit (CPU) only | About 35 minutes of reading; each program runs in under a second | Python only. No packages and no data |
 
-Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
+Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
 
 ## Motivation and intuition
 

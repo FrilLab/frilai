@@ -25,6 +25,9 @@
 - [01-01 컴퓨터의 작동 원리](01-computing/01-how-computers-work.md)
 - [01-02 수의 표현](01-computing/02-number-representation.md)
 - [01-03 병렬 처리와 가속기](01-computing/03-parallelism-and-accelerators.md)
+- [01-04 메모리와 대역폭](01-computing/04-memory-and-bandwidth.md)
+- [01-05 명령줄과 파일 시스템](01-computing/05-command-line-and-filesystems.md)
+- [01-06 버전 관리](01-computing/06-version-control.md)
 
 ### 02부: 프로그래밍 기초
 

@@ -24,7 +24,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 35분, 각 프로그램은 1초 안에 실행됨 | Python만. 패키지와 데이터는 없음 |
 
-Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#준비-python-설치-필요한-경우만)를 따르십시오. 이 절차는 Python 3.14.11을 설치하며 체크섬 확인 단계가 있습니다.
+Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오. 이 절차는 Python 3.14.11을 설치하며 체크섬 확인 단계가 있습니다.
 
 ## 동기와 직관
 

@@ -25,6 +25,9 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 - [01-01 How computers work](01-computing/01-how-computers-work.md)
 - [01-02 Number representation](01-computing/02-number-representation.md)
 - [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md)
+- [01-04 Memory and bandwidth](01-computing/04-memory-and-bandwidth.md)
+- [01-05 Command line and file systems](01-computing/05-command-line-and-filesystems.md)
+- [01-06 Version control](01-computing/06-version-control.md)
 
 ### Part 02: Programming Fundamentals
 
