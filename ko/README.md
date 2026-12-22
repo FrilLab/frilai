@@ -34,6 +34,8 @@
 
 - [02-01 파이썬 기초](02-programming/01-python-basics.md): 스크립트를 실행하고 값, 변수, 조건, 반복문, 함수를 사용합니다.
 - [02-02 파이썬 자료 구조](02-programming/02-python-data-structures.md): 리스트, 튜플, 딕셔너리, 집합에 여러 값을 담고, 두 이름이 객체 하나를 공유하는 경우를 알아봅니다.
+- [02-06 디버깅과 테스트](02-programming/06-debugging-and-testing.md): 트레이스백을 읽고 디버거를 사용하며 `unittest`로 테스트를 작성합니다.
+- [02-07 파일과 문자 인코딩](02-programming/07-files-and-text-encoding.md): 텍스트, CSV, JSON, 이진 파일을 저장하고 불러오며 한글을 정규화합니다.
 
 ### 03부: AI를 위한 수학
 
@@ -41,6 +43,9 @@
 
 - [03-01 표기법과 함수](03-mathematics/01-notation-and-functions.md): 집합, 함수, 합, 로그를 읽고 이 책의 기호를 찾아봅니다.
 - [03-02 벡터와 행렬](03-mathematics/02-vectors-and-matrices.md): 벡터와 행렬을 계산하고, 평면에서 어떤 일을 하는지 살펴봅니다.
+- [03-03 행렬 분해](03-mathematics/03-matrix-decompositions.md): 작은 행렬에서 랭크, 사영, 최소제곱법, 고유벡터, 특잇값 분해를 다룹니다.
+- [03-04 텐서](03-mathematics/04-tensors.md): 축이 몇 개든 다룰 수 있는 배열, 축약, einsum 표기를 익힙니다.
+- [03-05 도함수와 기울기](03-mathematics/05-derivatives-and-gradients.md): 연쇄 법칙으로 미분하고, 기울기를 만들어 수치로 확인합니다.
 
 ### 04부: 데이터와 데이터셋
 
