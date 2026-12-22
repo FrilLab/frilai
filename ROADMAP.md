@@ -5,8 +5,8 @@ The chapter list lives only in [CURRICULUM.md](CURRICULUM.md). This file covers 
 | Phase | Goal | State |
 |---|---|---|
 | 0 Foundation | Curriculum, standards, chapter template | done |
-| 1 Pilot | Chapters 00-01, 00-02, 00-03 in both languages | in progress |
-| 2 and later | Core parts 00–18, in prerequisite order | not planned in detail |
+| 1 Pilot | Chapters 00-01, 00-02, 00-03 in both languages | in progress; no longer gates Phase 2 |
+| 2 and later | Core parts 00–18, in prerequisite order | started |
 | After v1 | Optional tracks 20–26 | reserved |
 
 ## Phase 0: Foundation
@@ -27,7 +27,7 @@ Exit criteria:
 
 Exit criteria:
 - [ ] All three chapters exist in both languages and pass every gate in [Review](standards/REVIEW.md).
-- [ ] Required code runs with the standard library only, with no dependency or data downloads after interpreter setup, and has Verification Records.
+- [ ] Required code runs with the standard library only, with no dependency or data downloads after interpreter setup, and passes CI.
 - [ ] The on-ramp comes before the first runnable example.
 - [ ] Measured runtime and memory recorded; the provisional 5-minute ceiling revisited.
 - [ ] Proposed: a first-time reader in each language runs the code and explains the result.
@@ -35,7 +35,7 @@ Exit criteria:
 ## Later
 
 - Each milestone M0–M6 in [Reproducibility](standards/REPRODUCIBILITY.md) records measured results before a topic is called CPU-ready.
-- Once more than 5 runnable chapters exist, decide whether to add an automated smoke-test runner.
+- Set up GitHub Pages (a GitHub Actions workflow with a static-site generator, with math and Mermaid rendering) once the core parts are published.
 - Nothing is scheduled on optional tracks before core v1.
 
 ## Open decisions
@@ -50,4 +50,8 @@ None at present.
 | Korean register | 합니다체 for body text ([Editorial](standards/EDITORIAL.md#voice)) |
 | Human bilingual check | The maintainer's merge approval counts as that check ([Review](standards/REVIEW.md#who-reviews)) |
 | Responsible human (Phase 0 foundation) | @mors119, for originality, evidence, both languages and reproducibility |
+| Publication | The book is finally published with GitHub Pages; content renders there and on github.com ([Editorial](standards/EDITORIAL.md#rendering-on-github-and-github-pages)) |
+| Chapter content | Chapter files hold learning content only ([Editorial](standards/EDITORIAL.md#learning-content-only)) |
+| Code verification | CI is the record that chapter code runs ([Reproducibility](standards/REPRODUCIBILITY.md#code-in-chapters-and-ci)) |
+| Production | Full production of the curriculum starts now; the pilot approval gate is waived |
 | Glossary terms | 머신러닝, 딥러닝, 기울기, 어텐션, 대규모 언어 모델, 미세 조정 accepted ([Terminology](standards/TERMINOLOGY.md#glossary)) |

@@ -6,21 +6,22 @@ These rules apply to any AI agent, and to people using AI tools on this reposito
 
 - Never fabricate citations, URLs, DOIs, quotes, results, outputs, timings or versions.
 - Add a reference only if you retrieved the source itself during this work and checked it ([References](standards/REFERENCES.md#checking-a-reference)).
-- Show program output only if you ran that exact code. Otherwise mark it `unverified` ([Reproducibility](standards/REPRODUCIBILITY.md#verification-record)).
+- Show program output only if you ran that exact code; never write or edit it by hand. CI reruns it ([Reproducibility](standards/REPRODUCIBILITY.md#code-in-chapters-and-ci)).
 - If you cannot verify a claim, label it *Unverified claim* or remove it.
 - Report what you did not check, including rendering and platforms.
 
 ## Scope
 
 - Do the assigned task only. No mass chapter generation and no placeholder files.
-- Do not add build systems, package manifests, CI or applications unless the maintainer asks.
+- Do not add build systems, package manifests, CI or applications unless the maintainer asks. The maintainer approved a CI check of the book (`.github/workflows/verify.yml` with `tools/check_book.py`) and a GitHub Actions workflow that builds the published site. The learning content stays Markdown only.
+- Keep process material out of chapter files ([Editorial](standards/EDITORIAL.md#learning-content-only)) and write Markdown that renders on [GitHub Pages](standards/EDITORIAL.md#rendering-on-github-and-github-pages).
 - Do not change `LICENSE`.
 - Do not decide open questions; keep them visibly open. Do not change decided ones (license, Korean register, glossary terms) without the maintainer.
 
 ## Bilingual equivalence
 
 - Change `ko/` and `en/` together.
-- Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and each language's run has its own Verification Record.
+- Algorithm, identifiers, output format and printed output are identical in `ko/` and `en/`; only comments are translated. Exception: when localized input data is the learning task, values that follow from that input may differ, and such a block is marked `<!-- ci: localized -->`.
 - Do not claim a human bilingual check that did not happen. The maintainer's merge approval counts as that check.
 
 ## Rights

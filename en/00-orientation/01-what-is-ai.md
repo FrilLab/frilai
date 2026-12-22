@@ -2,11 +2,12 @@
 
 [한국어](../../ko/00-orientation/01-what-is-ai.md) · **English**
 
-[Part index](README.md) · [Next: 00-02 How does a machine learn? →](02-how-machines-learn.md)
+[Part 00](README.md) · [00-02 How does a machine learn? →](02-how-machines-learn.md)
 
 ## Learning objectives
 
 After this chapter you will be able to:
+
 - explain how artificial intelligence, machine learning and deep learning relate to each other;
 - decide whether a described program learns, by naming its task, experience and performance measure;
 - put the main events of this chapter's short history in order;
@@ -157,21 +158,21 @@ What this means for you: fluent output is not evidence that the output is correc
 
 ## Solutions
 
-<details>
+<details markdown="1">
 <summary>Solution 1</summary>
 
 Artificial intelligence, then machine learning, then deep learning. An example of AI that is not machine learning is a system that draws conclusions from hand-written rules and facts.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 2</summary>
 
 Program B learns. T: marking new messages as spam or not spam. E: the messages that people marked. P: the share of new messages marked correctly. Program A may be useful, but its performance does not improve with experience, so it does not learn under this definition.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 3</summary>
 
 1. Turing's imitation game (1950)
@@ -182,7 +183,7 @@ Program B learns. T: marking new messages as spam or not spam. E: the messages t
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 4</summary>
 
 Example answer. Risks: the summary may state something that is not in the contract (hallucination); results may be weaker in Korean than results reported for English. Test: take a few contracts with personal details removed, or made-up ones, write down beforehand the facts a summary must contain (amounts, dates, duties), and compare each summary with that list and with the original text. Count missing and invented items. A small test can reveal problems, but passing it does not prove the tool is safe, and it does not replace reading the contract.
@@ -195,32 +196,24 @@ Do not paste real contracts with personal data into a tool that you are not allo
 
 - Bengio, Y. (Chair), et al. (2026). *International AI Safety Report 2026*. Research series number DSIT 2026/001. https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261214225445/https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf))
   - Supports: reported capabilities and limitations of general-purpose AI, "jagged" capabilities and the "evaluation gap" (§1.2, Key information, p. 26, and Table 1.4, p. 27); hallucinations (p. 29); uneven performance across languages (§1.2, p. 30).
-  - Verified: 2026-12-22, drafting AI agent, against the report PDF.
 - Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. https://www.deeplearningbook.org/contents/intro.html (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261219123925/https://www.deeplearningbook.org/contents/intro.html))
   - Supports: formal-rule tasks, Deep Blue and hand-coded knowledge bases (Ch. 1, p. 2); nesting of deep learning in machine learning and AI (p. 8 and Figure 1.4, p. 9); logistic regression and spam filtering as machine learning (p. 3); layered features from edges to object parts (pp. 5–6 and Figure 1.2); waves of neural network research, perceptron and biological inspiration (§1.2.1, p. 13 and Figure 1.7); back-propagation, the mid-1990s decline and the wave from 2006 (§1.2.1, pp. 17–18).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' online edition.
 - Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems 25*. https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
   - Supports: GPU training of a deep network and the reported ILSVRC-2012 top-5 error rates (Abstract, p. 1; Table 2).
-  - Verified: 2026-12-22, drafting AI agent, against the proceedings PDF.
 - McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. *AI Magazine, 27*(4), 12–14. https://doi.org/10.1609/aimag.v27i4.1904 · https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904
   - Supports: the name, the planned summer 1956 study and the conjecture (p. 12).
-  - Verified: 2026-12-22, drafting AI agent, against the publisher PDF, retrieved from the open-access article page.
 - Mitchell, T. M. (1997). *Machine Learning*. McGraw-Hill. https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261206080547/https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf))
   - Supports: definition of learning from experience (§1.1, p. 2).
-  - Verified: 2026-12-22, drafting AI agent, against the copy on the author's site.
 - Tabassi, E. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
   - Supports: definition of an AI system (p. 1).
-  - Verified: 2026-12-22, drafting AI agent, against the NIST PDF and DOI record.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind, LIX*(236), 433–460. https://doi.org/10.1093/mind/LIX.236.433 · [Internet Archive scan of the October 1950 issue](https://archive.org/details/sim_mind_1950-10_59_236) (accessed 2026-12-22)
   - Supports: replacing "Can machines think?" with the imitation game (§1, pp. 433–434).
-  - Verified: 2026-12-22, drafting AI agent, against the Internet Archive scan of *Mind* Vol. 59, No. 236 (pp. 433–434); metadata against the DOI record.
 - Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. *Advances in Neural Information Processing Systems 30*. arXiv:1706.03762v7. https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html · https://arxiv.org/abs/1706.03762v7
   - Supports: the Transformer, based on attention, evaluated on machine translation (Abstract).
-  - Verified: 2026-12-22, drafting AI agent, against arXiv v7 and the NeurIPS proceedings PDF.
 
 ## Related chapters
 
-- 00-02 How does a machine learn?
+- [00-02 How does a machine learn?](02-how-machines-learn.md)
 - 00-04 The AI landscape
 
-[Part index](README.md) · [Next: 00-02 How does a machine learn? →](02-how-machines-learn.md)
+[Part 00](README.md) · [00-02 How does a machine learn? →](02-how-machines-learn.md)
