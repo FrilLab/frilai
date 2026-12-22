@@ -77,3 +77,21 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | retrieval-augmented-generation | retrieval-augmented generation | 검색 증강 생성 | RAG (retrieval-augmented generation) | | 15-03 | |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
 | graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+| value | value | 값 | |  | 02-01 |  |
+| type | type | 자료형 | | 타입, 데이터 타입 | 02-01 | Programming sense. |
+| variable | variable | 변수 | |  | 02-01 |  |
+| expression | expression | 표현식 | | 식 | 02-01 |  |
+| statement | statement | 문 | | 문장 | 02-01 | Programming sense. |
+| condition | condition | 조건 | |  | 02-01 |  |
+| argument | argument | 인자 | | 전달인자 | 02-01 | A function parameter is also 매개변수; say which meaning of parameter is used. |
+| return-value | return value | 반환값 | | 리턴값 | 02-01 |  |
+| list | list | 리스트 | | 목록 | 02-02 | Python data type. |
+| index | index | 인덱스 | | 색인 | 02-02 | Position in a sequence. |
+| slice | slice | 슬라이스 | |  | 02-02 |  |
+| tuple | tuple | 튜플 | |  | 02-02 |  |
+| dictionary | dictionary | 딕셔너리 | | 사전 | 02-02 |  |
+| key | key | 키 | |  | 02-02 | Dictionary sense. |
+| set | set | 집합 | | 세트 | 02-02 |  |
+| comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
+| mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
+| shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |

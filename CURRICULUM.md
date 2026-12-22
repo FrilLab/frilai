@@ -143,8 +143,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 02-01 | python-basics | Python basics | 파이썬 기초 | Running a script, values, control flow, functions. | 00-03 | planned | — | — |
-| 02-02 | python-data-structures | Python data structures | 파이썬 자료 구조 | Lists, dicts, sets, tuples, comprehensions, mutability. | 02-01 | planned | — | — |
+| 02-01 | python-basics | Python basics | 파이썬 기초 | Running a script, values, control flow, functions. | 00-03 | draft | 2026-12-22 | — |
+| 02-02 | python-data-structures | Python data structures | 파이썬 자료 구조 | Lists, dicts, sets, tuples, comprehensions, mutability. | 02-01 | draft | 2026-12-22 | — |
 | 02-03 | modules-and-environments | Modules and environments | 모듈과 실행 환경 | Virtual environments, packages, version pinning, OS differences. | 02-01 | planned | — | — |
 | 02-04 | algorithms-and-complexity | Algorithms and complexity | 알고리즘과 복잡도 | Big-O, searching, sorting, recursion, hashing. | 02-02 | planned | — | — |
 | 02-05 | numpy-arrays | NumPy arrays | NumPy 배열 | ndarray, dtypes, shapes, broadcasting, reduction axes, vectorization. | 02-02, 02-03 | planned | — | — |
