@@ -38,7 +38,7 @@ Type one line, press Enter and read the reply before you type the next. Do not p
 
 ## Motivation and intuition
 
-With a mouse you point at things one at a time. With a command line you write down what you want. A written command can be read again, sent to a colleague, saved in a file and repeated exactly. Most tools for AI work are run this way, and many computers you rent or share offer only a command line.
+With a mouse you point at things one at a time. With a command line you write down what you want. A written command can be read again, sent to a colleague, saved in a file and repeated exactly. Many tools for AI work are run this way, and many computers you rent or share offer only a command line.
 
 Think of the computer's files as a tree of folders. At any moment you are standing in one folder. A command acts from where you stand, so it helps to always know where that is.
 
@@ -171,7 +171,7 @@ Get-ChildItem
 
 ### Copy and move
 
-> **Warning:** `cp` and `mv` can replace an existing file with the same name, and the old content is then lost (The Open Group, 2024). The option `-i` makes them ask first. `Copy-Item` also replaces files; `-Confirm` makes it ask before copying. `Move-Item` stops with an error if the target file exists (Microsoft, n.d.-d).
+> **Warning:** `cp` and `mv` can replace an existing file with the same name, and the old content is then lost (The Open Group, 2024). The option `-i` makes them ask first. `Copy-Item` also replaces files (Microsoft, n.d.-d); `-Confirm` makes it ask before copying. `Move-Item` stops with an error if the target file exists (Microsoft, n.d.-e).
 
 **macOS and Linux**
 
@@ -281,7 +281,7 @@ rmdir data
 Get-ChildItem
 ```
 
-Answer `y` when you are asked. `ls` or `Get-ChildItem` now shows only `fruit.txt`. `rmdir` is a safe choice for directories: on macOS and Linux it refuses to remove a directory that is not empty, and PowerShell asks before it deletes the contents.
+Answer `y` when you are asked. `ls` or `Get-ChildItem` now shows only `fruit.txt`. `rmdir` is a safe choice for directories: on macOS and Linux it refuses to remove a directory that is not empty, and PowerShell asks before it deletes the contents (Microsoft, n.d.-f).
 
 The options `rm -r` and `Remove-Item -Recurse` delete a directory **and everything inside it**. This chapter does not need them.
 
@@ -500,8 +500,12 @@ No. The child works on its own copy of the variables, which disappears when the 
   - Supports: `>` overwrites without warning, `>>` appends, and PowerShell 7 writes UTF-8.
 - Microsoft. (n.d.-c). *about_Character_Encoding* (PowerShell 5.1 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1 (accessed 2026-12-22)
   - Supports: in Windows PowerShell 5.1, `>` and `>>` create UTF-16LE files.
-- Microsoft. (n.d.-d). *Move-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.5 (accessed 2026-12-22)
+- Microsoft. (n.d.-d). *Copy-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.5 (accessed 2026-12-22)
+  - Supports: files with the same name are overwritten when copying (examples).
+- Microsoft. (n.d.-e). *Move-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.5 (accessed 2026-12-22)
   - Supports: an error when the target already exists, unless `-Force` is used.
+- Microsoft. (n.d.-f). *Remove-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item?view=powershell-7.5 (accessed 2026-12-22)
+  - Supports: asks for confirmation before deleting a directory that has contents and `-Recurse` is not given.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: pathlib*. https://docs.python.org/3.14/library/pathlib.html
   - Supports: pure paths handle path text without accessing the file system.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: os*. https://docs.python.org/3.14/library/os.html

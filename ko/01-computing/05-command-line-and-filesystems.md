@@ -38,7 +38,7 @@ Python 3.10 이상을 사용합니다. 설치가 필요하면 [00-02의 설치 �
 
 ## 동기와 직관
 
-마우스로는 대상을 하나씩 가리킵니다. 명령줄에서는 원하는 일을 글로 적습니다. 글로 적은 명령은 다시 읽고, 동료에게 보내고, 파일에 저장하고, 똑같이 반복할 수 있습니다. AI 작업 도구 대부분은 이렇게 실행하며, 빌려 쓰거나 함께 쓰는 컴퓨터 중에는 명령줄만 제공하는 것이 많습니다.
+마우스로는 대상을 하나씩 가리킵니다. 명령줄에서는 원하는 일을 글로 적습니다. 글로 적은 명령은 다시 읽고, 동료에게 보내고, 파일에 저장하고, 똑같이 반복할 수 있습니다. AI 작업 도구 상당수는 이렇게 실행하며, 빌려 쓰거나 함께 쓰는 컴퓨터 중에는 명령줄만 제공하는 것이 많습니다.
 
 컴퓨터의 파일들을 폴더의 나무라고 생각해 보십시오. 어느 순간이든 여러분은 그중 한 폴더에 서 있습니다. 명령은 서 있는 자리에서 동작하므로 지금 어디에 있는지 아는 것이 중요합니다.
 
@@ -171,7 +171,7 @@ Get-ChildItem
 
 ### 복사와 이동
 
-> **주의:** `cp`와 `mv`는 같은 이름의 파일이 있으면 바꿔 버릴 수 있고, 그러면 이전 내용은 사라집니다(The Open Group, 2024). `-i` 옵션을 붙이면 먼저 묻습니다. `Copy-Item`도 파일을 덮어쓰며, `-Confirm`을 붙이면 복사 전에 묻습니다. `Move-Item`은 대상 파일이 있으면 오류를 내고 멈춥니다(Microsoft, n.d.-d).
+> **주의:** `cp`와 `mv`는 같은 이름의 파일이 있으면 바꿔 버릴 수 있고, 그러면 이전 내용은 사라집니다(The Open Group, 2024). `-i` 옵션을 붙이면 먼저 묻습니다. `Copy-Item`도 파일을 덮어쓰며(Microsoft, n.d.-d), `-Confirm`을 붙이면 복사 전에 묻습니다. `Move-Item`은 대상 파일이 있으면 오류를 내고 멈춥니다(Microsoft, n.d.-e).
 
 **macOS와 Linux**
 
@@ -281,7 +281,7 @@ rmdir data
 Get-ChildItem
 ```
 
-묻는 말에는 `y`로 답합니다. 이제 `ls`나 `Get-ChildItem`에는 `fruit.txt`만 보입니다. 디렉터리를 지울 때는 `rmdir`가 안전한 선택입니다. macOS와 Linux에서는 비어 있지 않은 디렉터리를 지우지 않으며, PowerShell은 내용을 지우기 전에 묻습니다.
+묻는 말에는 `y`로 답합니다. 이제 `ls`나 `Get-ChildItem`에는 `fruit.txt`만 보입니다. 디렉터리를 지울 때는 `rmdir`가 안전한 선택입니다. macOS와 Linux에서는 비어 있지 않은 디렉터리를 지우지 않으며, PowerShell은 내용을 지우기 전에 묻습니다(Microsoft, n.d.-f).
 
 `rm -r`과 `Remove-Item -Recurse`는 디렉터리와 **그 안의 모든 것**을 삭제합니다. 이 장에서는 필요하지 않습니다.
 
@@ -500,8 +500,12 @@ Remove-Item -Confirm animals.txt
   - Supports: `>`는 경고 없이 덮어쓰고 `>>`는 덧붙이며, PowerShell 7은 UTF-8로 씀.
 - Microsoft. (n.d.-c). *about_Character_Encoding* (PowerShell 5.1 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding?view=powershell-5.1 (accessed 2026-12-22)
   - Supports: Windows PowerShell 5.1에서 `>`와 `>>`는 UTF-16LE 파일을 만듦.
-- Microsoft. (n.d.-d). *Move-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.5 (accessed 2026-12-22)
+- Microsoft. (n.d.-d). *Copy-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-7.5 (accessed 2026-12-22)
+  - Supports: 복사할 때 같은 이름의 파일은 덮어씀(예제).
+- Microsoft. (n.d.-e). *Move-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/move-item?view=powershell-7.5 (accessed 2026-12-22)
   - Supports: `-Force`가 없으면 대상이 이미 있을 때 오류가 남.
+- Microsoft. (n.d.-f). *Remove-Item* (PowerShell 7.5 documentation). https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item?view=powershell-7.5 (accessed 2026-12-22)
+  - Supports: `-Recurse` 없이 내용이 있는 디렉터리를 지우려 하면 확인을 요청함.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: pathlib*. https://docs.python.org/3.14/library/pathlib.html
   - Supports: 순수 경로(pure path)는 파일 시스템에 접근하지 않고 경로 글자를 다룸.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: os*. https://docs.python.org/3.14/library/os.html

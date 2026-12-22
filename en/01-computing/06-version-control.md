@@ -107,7 +107,7 @@ Afterwards run `git --version` again.
 
 You change a program and it stops working. What did you change? Or you get a good result and, a week later, cannot make it again. Copying folders named `final`, `final2` and `final-really` does not answer either question.
 
-A version control tool keeps a history. At points that you choose, it saves a snapshot of your files, with a message saying why. You can compare snapshots, go back, and try an idea without losing the working version. **Git** is the most widely used such tool, and it keeps the whole history on your own computer (Chacon and Straub, 2014). This chapter needs no account and no online service.
+A version control tool keeps a history. At points that you choose, it saves a snapshot of your files, with a message saying why. You can compare snapshots, go back, and try an idea without losing the working version. **Git** is a widely used tool of this kind, and it keeps the whole history on your own computer (Chacon and Straub, 2014). This chapter needs no account and no online service.
 
 ## Key terms
 
