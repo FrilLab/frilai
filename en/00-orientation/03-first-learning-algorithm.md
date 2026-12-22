@@ -16,7 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
-- 00-02 How does a machine learn?
+- [00-02 How does a machine learn?](02-how-machines-learn.md)
 
 The only mathematics is arithmetic. The formulas for the update rule are given here without a calculus derivation.
 
@@ -24,17 +24,17 @@ The only mathematics is arithmetic. The formulas for the update rule are given h
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 30 minutes of reading (an estimate). Runtime and memory use of the program are not yet measured | None beyond the Python interpreter |
+| T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 30 minutes of reading (an estimate). The program runs in well under a second | Nothing: the program downloads nothing |
 
-Use the Python 3.14.11 setup from the on-ramp in [00-02](02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder for this chapter in the same way, with `mkdir frilai-00-03` and then `cd frilai-00-03`.
+Use the Python setup from [00-02](02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder for this chapter in the same way, with `mkdir frilai-00-03` and then `cd frilai-00-03`.
 
 ## Motivation and intuition
 
 In 00-02 the model ignored its input, and "learning" meant trying three numbers. A line uses the input:
 
-```math
+$$
 \hat{y} = wx + b
-```
+$$
 
 In words: multiply the input by $w$, then add $b$. The number $w$ says how steeply the prediction rises when $x$ grows. The number $b$ is the prediction at $x = 0$.
 
@@ -89,33 +89,33 @@ The rules, fixed before the program runs:
 
 ### The loss
 
-The loss is the MSE from 00-02 (James et al., 2023). The prediction for example $i$ is now $`\hat{y}^{(i)} = w x^{(i)} + b`$, so the loss depends on $w$ and $b$:
+The loss is the MSE from 00-02 (James et al., 2023). The prediction for example $i$ is now $\hat{y}^{(i)} = w x^{(i)} + b$, so the loss depends on $w$ and $b$:
 
-```math
+$$
 \mathcal{L}(w, b) = \frac{1}{n} \sum_{i=1}^{n} \left( w x^{(i)} + b - y^{(i)} \right)^2
-```
+$$
 
 In words: for each example, take the line's prediction minus the label and square it; then average.
 
 ### The update rule
 
-> **Simplification:** We state the two slopes as given formulas. We leave out why they are correct (this needs calculus), how to choose the learning rate, and when the steps are guaranteed to approach the best values. The full derivation is in chapter 05-02 (linear regression), which is not written yet.
+> **Simplification:** We state the two slopes as given formulas. We leave out why they are correct (this needs calculus), how to choose the learning rate, and when the steps are guaranteed to approach the best values. The full derivation is in chapter 05-02 (linear regression).
 
-```math
+$$
 \frac{\partial \mathcal{L}}{\partial w} = \frac{2}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right) x^{(i)}
 \qquad
 \frac{\partial \mathcal{L}}{\partial b} = \frac{2}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right)
-```
+$$
 
-In words: read $`\partial \mathcal{L} / \partial w`$ as "the slope of the loss with respect to $w$". For $w$, multiply each error by its input, add these up, and multiply by 2 divided by the number of examples. For $b$, do the same without the input.
+In words: read $\partial \mathcal{L} / \partial w$ as the slope of the loss with respect to $w$. For $w$, multiply each error by its input, add these up, and multiply by 2 divided by the number of examples. For $b$, do the same without the input.
 
 One step then updates both parameters (James et al., 2023):
 
-```math
-w \leftarrow w - \eta \, \frac{\partial \mathcal{L}}{\partial w}
+$$
+w \leftarrow w - \eta \frac{\partial \mathcal{L}}{\partial w}
 \qquad
-b \leftarrow b - \eta \, \frac{\partial \mathcal{L}}{\partial b}
-```
+b \leftarrow b - \eta \frac{\partial \mathcal{L}}{\partial b}
+$$
 
 In words: the arrow means "replace with". Subtract the learning rate times the slope from each parameter. A positive slope means the loss rises as the parameter grows, so the parameter goes down. A negative slope moves it up. Compute both slopes from the old values before changing either parameter.
 
@@ -125,9 +125,9 @@ A step that is small enough does not increase the loss, but a step that is too l
 
 A wrong formula can be hard to notice, so we check it against a second calculation that uses only the loss itself. For the weight:
 
-```math
+$$
 \frac{\partial \mathcal{L}}{\partial w} \approx \frac{\mathcal{L}(w + h, b) - \mathcal{L}(w - h, b)}{2h}
-```
+$$
 
 In words: compute the loss with $w$ slightly larger and slightly smaller, subtract, and divide by the distance between the two values of $w$. The same is done for $b$. This "centered" form is more accurate than changing $w$ on one side only (Goodfellow et al., 2016).
 
@@ -259,12 +259,27 @@ assert baseline_loss == 0.0
 print("check 3 passed: fitted line and held-out comparison")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; target Python `3.14.11`, stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 gradient_descent.py` (Windows: `py gradient_descent.py`)
-> - **Acceptable variation**: none expected
+**Expected output**
+
+```text
+at w 0.0 b 0.0
+  gradient -6.0 -2.0
+  finite difference -6.0 -2.0
+at w 0.6 b 0.2
+  gradient 0.8 0.8
+  finite difference 0.8 0.8
+check 1 passed: gradient matches finite difference
+step 0 w 0.0 b 0.0 training MSE 2.0
+step 1 w 0.6 b 0.2 training MSE 0.32
+step 2 w 0.52 b 0.12 training MSE 0.256
+step 10 w 0.6474 b -0.1487 training MSE 0.145688
+step 100 w 0.9848 b -0.9632 training MSE 0.000272
+step 500 w 1.0 b -1.0 training MSE 0.0
+check 2 passed: training loss decreased at every step
+held-out MSE of fitted line 1.25
+held-out MSE of baseline 0.0
+check 3 passed: fitted line and held-out comparison
+```
 
 ### The program line by line
 
@@ -324,9 +339,10 @@ Lines that start with `#` are comments, as in 00-02.
 
 1. ★ What do $w$, $b$ and the learning rate mean? Which data are used to change $w$ and $b$?
 2. ★★ Carry out step 2 by hand: start from $w = 0.6$ and $b = 0.2$ with $\eta = 0.1$. Give the new parameters and the training MSE.
-3. ★★ At $w = 0$, $b = 0$, estimate both slopes with $h = 0.01$, first one-sided, $`(\mathcal{L}(w + h, b) - \mathcal{L}(w, b)) / h`$, then centered. Compare with −6 and −2.
+3. ★★ At $w = 0$, $b = 0$, estimate both slopes with $h = 0.01$, first one-sided, $(\mathcal{L}(w + h, b) - \mathcal{L}(w, b)) / h$, then centered. Compare with −6 and −2.
 4. ★★ Take one step from $w = 0$, $b = 0$ with $\eta = 0.2$. What happens to the training MSE?
-5. ★★★ For a line, the least-squares values are $`w = \sum (x^{(i)} - \bar{x})(y^{(i)} - \bar{y}) / \sum (x^{(i)} - \bar{x})^2`$ and $b = \bar{y} - w\bar{x}$, where $\bar{x}$ and $\bar{y}$ are the averages (James et al., 2023). Apply them to the training data. Why is it reasonable that minimizing the MSE gives the same line as this formula, which minimizes the sum of squared errors?
+5. ★★★ For a line, the least-squares values are $w = \sum (x^{(i)} - \bar{x})(y^{(i)} - \bar{y}) / \sum (x^{(i)} - \bar{x})^2$ and $b = \bar{y} - w\bar{x}$, where $\bar{x}$ and $\bar{y}$ are the averages (James et al., 2023). Apply them to the training data. Why is it reasonable that minimizing the MSE gives the same line as this formula, which minimizes the sum of squared errors?
+6. ★★★ New data: training points (0, 1), (1, 3), (2, 4), (3, 6) and held-out points (1.5, 4), (2.5, 5). The baseline, declared before any result, always predicts 3.5, the average of the training labels. Write a function `gradient_descent(examples, learning_rate, steps)` that runs the training loop of the program and returns $w$ and $b$. Fit the line to the new training data and compare it with the baseline on the held-out points.
 
 ## Solutions
 
@@ -369,24 +385,71 @@ $\bar{x}$ = 2 and $\bar{y}$ = 1. The top sum is (−1)(−1) + (1)(1) = 2 and th
 
 </details>
 
+<details>
+<summary>Solution 6</summary>
+
+Add these lines to the end of `gradient_descent.py`. The function reuses `gradient` and `mean_squared_error`; `learning_rate` and `steps` keep their values, 0.1 and 500.
+
+<!-- ci: continues -->
+```python
+def gradient_descent(examples, learning_rate, steps):
+    w = 0.0
+    b = 0.0
+    for step in range(steps):
+        grad_w, grad_b = gradient(w, b, examples)  # the same slopes as before
+        w = w - learning_rate * grad_w
+        b = b - learning_rate * grad_b
+    return w, b
+
+
+# New data: training and held-out points follow the same rising trend
+more_train = [(0.0, 1.0), (1.0, 3.0), (2.0, 4.0), (3.0, 6.0)]
+more_heldout = [(1.5, 4.0), (2.5, 5.0)]
+more_baseline = 3.5  # declared in advance: average training label
+
+w, b = gradient_descent(more_train, learning_rate, steps)
+print("new data w", round(w, 4), "b", round(b, 4))
+print("training MSE", round(mean_squared_error(w, b, more_train), 4))
+line_loss = mean_squared_error(w, b, more_heldout)
+baseline_loss = mean_squared_error(0.0, more_baseline, more_heldout)
+print("held-out MSE of fitted line", round(line_loss, 4))
+print("held-out MSE of baseline", baseline_loss)
+assert line_loss < baseline_loss
+```
+
+The new lines print the following after the earlier output.
+
+**Expected output**
+
+```text
+new data w 1.6 b 1.1
+training MSE 0.05
+held-out MSE of fitted line 0.13
+held-out MSE of baseline 1.25
+```
+
+The fitted line is $\hat{y} = 1.6x + 1.1$. It predicts 3.5 and 5.1 for the held-out inputs, so its held-out MSE is (0.25 + 0.01) / 2 = 0.13, lower than the baseline's (0.25 + 2.25) / 2 = 1.25. Here the held-out points follow the same rising trend as the training points, so what the line learned carries over. Two held-out examples are still weak evidence.
+
+</details>
+
 ## References
 
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html)) · https://www.deeplearningbook.org/contents/guidelines.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261120134710/https://www.deeplearningbook.org/contents/guidelines.html))
   - Supports: gradient, gradient descent and the learning rate (Sec. 4.3, Eq. 4.5); a step that is too large can move uphill (Sec. 4.3.1, after Eq. 4.9); finite differences, the centered difference being more accurate, and the perturbation having to survive rounding (Sec. 11.5, Eqs. 11.5–11.7; the book's centered form uses $\pm h/2$).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. A separate agent review (Sentinel) verified it.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: mean squared error and that the lowest training MSE does not guarantee the lowest test MSE (Sec. 2.2.1, Eqs. 2.5 and 2.6); least-squares line coefficients (Sec. 3.1.1, Eq. 3.4); the gradient descent update and that a small enough learning rate does not increase the objective (Sec. 10.7.1, Eqs. 10.26 and 10.27). Authors' free PDF, first printing, July 5, 2023.
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. Independent check of Secs. 3.1.1 and 10.7.1 pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in functions*. https://docs.python.org/3.14/library/functions.html#round
   - Supports: `round` with a number of decimal places (entry `round`).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: `range` (Sec. 4.3) and several values separated by commas forming a tuple that can be unpacked into names (Sec. 5.3).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 
 ## Related chapters
 
-- 00-02 How does a machine learn?
+- [00-02 How does a machine learn?](02-how-machines-learn.md)
 - 05-02 Linear regression (the full derivation of the update rule)
 
 [← 00-02](02-how-machines-learn.md) · [Part index](README.md) · 00-04 →

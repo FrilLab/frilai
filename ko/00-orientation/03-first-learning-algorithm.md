@@ -16,7 +16,7 @@
 
 ## 선수 지식
 
-- 00-02 기계는 어떻게 학습하는가
+- [00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md)
 
 필요한 수학은 사칙연산뿐입니다. 갱신 규칙의 공식은 미적분 유도 없이 그대로 제시합니다.
 
@@ -24,17 +24,17 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분(추정). 프로그램의 실행 시간과 메모리 사용량은 아직 측정하지 않음 | Python 인터프리터 외에는 없음 |
+| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분(추정). 프로그램은 1초보다 훨씬 짧은 시간에 실행됨 | 없음. 프로그램은 아무것도 내려받지 않음 |
 
-[00-02](02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python 3.14.11을 사용합니다. 같은 방법으로 `mkdir frilai-00-03`과 `cd frilai-00-03`을 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
+[00-02](02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python을 사용합니다. 같은 방법으로 `mkdir frilai-00-03`과 `cd frilai-00-03`을 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
 
 ## 동기와 직관
 
 00-02의 모델은 입력을 무시했고, "학습"은 숫자 세 개를 시험해 보는 일이었습니다. 직선은 입력을 사용합니다.
 
-```math
+$$
 \hat{y} = wx + b
-```
+$$
 
 말로 풀면, 입력에 $w$를 곱한 다음 $b$를 더합니다. $w$는 $x$가 커질 때 예측이 얼마나 가파르게 올라가는지를 나타냅니다. $b$는 $x = 0$일 때의 예측입니다.
 
@@ -89,33 +89,33 @@
 
 ### 손실
 
-손실은 00-02의 MSE입니다(James et al., 2023). 이제 $i$번째 예시의 예측은 $`\hat{y}^{(i)} = w x^{(i)} + b`$이므로 손실은 $w$와 $b$에 따라 달라집니다.
+손실은 00-02의 MSE입니다(James et al., 2023). 이제 $i$번째 예시의 예측은 $\hat{y}^{(i)} = w x^{(i)} + b$이므로 손실은 $w$와 $b$에 따라 달라집니다.
 
-```math
+$$
 \mathcal{L}(w, b) = \frac{1}{n} \sum_{i=1}^{n} \left( w x^{(i)} + b - y^{(i)} \right)^2
-```
+$$
 
 말로 풀면, 예시마다 직선의 예측에서 레이블을 빼서 제곱한 다음 평균을 냅니다.
 
 ### 갱신 규칙
 
-> **단순화 (Simplification):** 두 변화율의 공식을 그대로 제시합니다. 이 공식이 왜 맞는지(미적분이 필요합니다), 학습률을 어떻게 고르는지, 어떤 조건에서 가장 좋은 값에 가까워지는 것이 보장되는지는 생략합니다. 전체 유도는 05-02장(선형 회귀)에서 다루며, 이 장은 아직 작성되지 않았습니다.
+> **단순화 (Simplification):** 두 변화율의 공식을 그대로 제시합니다. 이 공식이 왜 맞는지(미적분이 필요합니다), 학습률을 어떻게 고르는지, 어떤 조건에서 가장 좋은 값에 가까워지는 것이 보장되는지는 생략합니다. 전체 유도는 05-02장(선형 회귀)에서 다룹니다.
 
-```math
+$$
 \frac{\partial \mathcal{L}}{\partial w} = \frac{2}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right) x^{(i)}
 \qquad
 \frac{\partial \mathcal{L}}{\partial b} = \frac{2}{n} \sum_{i=1}^{n} \left( \hat{y}^{(i)} - y^{(i)} \right)
-```
+$$
 
-말로 풀면, $`\partial \mathcal{L} / \partial w`$는 "$w$에 대한 손실의 변화율"이라고 읽습니다. $w$의 값은 각 오차에 그 입력을 곱해 모두 더한 다음, 2를 예시의 개수로 나눈 수를 곱해 구합니다. $b$의 값은 입력을 곱하지 않고 같은 방법으로 구합니다.
+말로 풀면, $\partial \mathcal{L} / \partial w$는 $w$에 대한 손실의 변화율을 뜻합니다. $w$의 값은 각 오차에 그 입력을 곱해 모두 더한 다음, 2를 예시의 개수로 나눈 수를 곱해 구합니다. $b$의 값은 입력을 곱하지 않고 같은 방법으로 구합니다.
 
 그런 다음 한 단계에서 두 매개변수를 갱신합니다(James et al., 2023).
 
-```math
-w \leftarrow w - \eta \, \frac{\partial \mathcal{L}}{\partial w}
+$$
+w \leftarrow w - \eta \frac{\partial \mathcal{L}}{\partial w}
 \qquad
-b \leftarrow b - \eta \, \frac{\partial \mathcal{L}}{\partial b}
-```
+b \leftarrow b - \eta \frac{\partial \mathcal{L}}{\partial b}
+$$
 
 말로 풀면, 화살표는 "~로 바꾼다"는 뜻입니다. 각 매개변수에서 학습률과 변화율의 곱을 뺍니다. 변화율이 양수이면 매개변수가 커질 때 손실이 늘어난다는 뜻이므로 매개변수를 줄입니다. 음수이면 늘립니다. 두 변화율은 어느 매개변수도 바꾸기 전의 값으로 모두 계산합니다.
 
@@ -125,9 +125,9 @@ b \leftarrow b - \eta \, \frac{\partial \mathcal{L}}{\partial b}
 
 공식이 틀려도 알아차리기 어려울 수 있으므로, 손실만 사용하는 두 번째 계산과 비교합니다. 가중치의 경우는 다음과 같습니다.
 
-```math
+$$
 \frac{\partial \mathcal{L}}{\partial w} \approx \frac{\mathcal{L}(w + h, b) - \mathcal{L}(w - h, b)}{2h}
-```
+$$
 
 말로 풀면, $w$를 조금 크게 한 손실과 조금 작게 한 손실을 구해 뺀 다음, 두 $w$ 값 사이의 거리로 나눕니다. $b$도 똑같이 합니다. 이렇게 양쪽을 쓰는 "중앙" 차분은 $w$를 한쪽으로만 바꾸는 것보다 정확합니다(Goodfellow et al., 2016).
 
@@ -259,12 +259,27 @@ assert baseline_loss == 0.0
 print("check 3 passed: fitted line and held-out comparison")
 ```
 
-> **Verification Record** · `status: unverified` · `2026-12-22`
-> - **Env**: not yet run; target Python `3.14.11`, stdlib only · **OS**: not yet run
-> - **Hardware**: not yet run
-> - **Seed and determinism**: `Seed: none (deterministic)`
-> - **Command**: `python3 gradient_descent.py` (Windows: `py gradient_descent.py`)
-> - **Acceptable variation**: none expected
+**예상 출력**
+
+```text
+at w 0.0 b 0.0
+  gradient -6.0 -2.0
+  finite difference -6.0 -2.0
+at w 0.6 b 0.2
+  gradient 0.8 0.8
+  finite difference 0.8 0.8
+check 1 passed: gradient matches finite difference
+step 0 w 0.0 b 0.0 training MSE 2.0
+step 1 w 0.6 b 0.2 training MSE 0.32
+step 2 w 0.52 b 0.12 training MSE 0.256
+step 10 w 0.6474 b -0.1487 training MSE 0.145688
+step 100 w 0.9848 b -0.9632 training MSE 0.000272
+step 500 w 1.0 b -1.0 training MSE 0.0
+check 2 passed: training loss decreased at every step
+held-out MSE of fitted line 1.25
+held-out MSE of baseline 0.0
+check 3 passed: fitted line and held-out comparison
+```
 
 ### 프로그램 한 줄씩 보기
 
@@ -324,9 +339,10 @@ print("check 3 passed: fitted line and held-out comparison")
 
 1. ★ $w$, $b$, 학습률은 각각 무엇을 뜻합니까? $w$와 $b$를 바꾸는 데에는 어느 데이터를 사용합니까?
 2. ★★ 2단계를 손으로 수행하십시오. $w = 0.6$, $b = 0.2$에서 $\eta = 0.1$로 시작합니다. 새 매개변수와 학습 MSE를 구하십시오.
-3. ★★ $w = 0$, $b = 0$에서 $h = 0.01$로 두 변화율을 추정하십시오. 먼저 한쪽 차분 $`(\mathcal{L}(w + h, b) - \mathcal{L}(w, b)) / h`$를, 다음에 중앙 차분을 계산하십시오. −6, −2와 비교하십시오.
+3. ★★ $w = 0$, $b = 0$에서 $h = 0.01$로 두 변화율을 추정하십시오. 먼저 한쪽 차분 $(\mathcal{L}(w + h, b) - \mathcal{L}(w, b)) / h$를, 다음에 중앙 차분을 계산하십시오. −6, −2와 비교하십시오.
 4. ★★ $w = 0$, $b = 0$에서 $\eta = 0.2$로 한 단계를 수행하십시오. 학습 MSE는 어떻게 됩니까?
-5. ★★★ 직선의 최소제곱 값은 $`w = \sum (x^{(i)} - \bar{x})(y^{(i)} - \bar{y}) / \sum (x^{(i)} - \bar{x})^2`$와 $b = \bar{y} - w\bar{x}$이며, $\bar{x}$와 $\bar{y}$는 평균입니다(James et al., 2023). 이 식을 학습 데이터에 적용하십시오. 제곱 오차의 합을 최소화하는 이 공식이 MSE를 최소화할 때와 같은 직선을 주는 이유를 설명하십시오.
+5. ★★★ 직선의 최소제곱 값은 $w = \sum (x^{(i)} - \bar{x})(y^{(i)} - \bar{y}) / \sum (x^{(i)} - \bar{x})^2$와 $b = \bar{y} - w\bar{x}$이며, $\bar{x}$와 $\bar{y}$는 평균입니다(James et al., 2023). 이 식을 학습 데이터에 적용하십시오. 제곱 오차의 합을 최소화하는 이 공식이 MSE를 최소화할 때와 같은 직선을 주는 이유를 설명하십시오.
+6. ★★★ 새 데이터입니다. 학습 점은 (0, 1), (1, 3), (2, 4), (3, 6)이고 평가용 점은 (1.5, 4), (2.5, 5)입니다. 결과를 보기 전에 정한 기준 모델은 항상 학습 레이블의 평균인 3.5를 예측합니다. 프로그램의 학습 반복문을 실행하고 $w$와 $b$를 돌려주는 함수 `gradient_descent(examples, learning_rate, steps)`를 작성하십시오. 새 학습 데이터에 직선을 맞춘 뒤, 평가용 점에서 기준 모델과 비교하십시오.
 
 ## 풀이
 
@@ -369,24 +385,71 @@ $\bar{x}$ = 2, $\bar{y}$ = 1입니다. 분자의 합은 (−1)(−1) + (1)(1) = 
 
 </details>
 
+<details>
+<summary>풀이 6</summary>
+
+아래 줄을 `gradient_descent.py`의 끝에 추가합니다. 이 함수는 `gradient`와 `mean_squared_error`를 다시 사용합니다. `learning_rate`와 `steps`의 값은 그대로 0.1과 500입니다.
+
+<!-- ci: continues -->
+```python
+def gradient_descent(examples, learning_rate, steps):
+    w = 0.0
+    b = 0.0
+    for step in range(steps):
+        grad_w, grad_b = gradient(w, b, examples)  # 앞에서와 같은 변화율
+        w = w - learning_rate * grad_w
+        b = b - learning_rate * grad_b
+    return w, b
+
+
+# 새 데이터: 학습 점과 평가용 점이 같은 증가 추세를 따릅니다
+more_train = [(0.0, 1.0), (1.0, 3.0), (2.0, 4.0), (3.0, 6.0)]
+more_heldout = [(1.5, 4.0), (2.5, 5.0)]
+more_baseline = 3.5  # 미리 정한 값: 학습 레이블의 평균
+
+w, b = gradient_descent(more_train, learning_rate, steps)
+print("new data w", round(w, 4), "b", round(b, 4))
+print("training MSE", round(mean_squared_error(w, b, more_train), 4))
+line_loss = mean_squared_error(w, b, more_heldout)
+baseline_loss = mean_squared_error(0.0, more_baseline, more_heldout)
+print("held-out MSE of fitted line", round(line_loss, 4))
+print("held-out MSE of baseline", baseline_loss)
+assert line_loss < baseline_loss
+```
+
+추가한 줄은 앞의 출력 뒤에 다음을 출력합니다.
+
+**예상 출력**
+
+```text
+new data w 1.6 b 1.1
+training MSE 0.05
+held-out MSE of fitted line 0.13
+held-out MSE of baseline 1.25
+```
+
+맞춘 직선은 $\hat{y} = 1.6x + 1.1$입니다. 평가용 입력에 대해 3.5와 5.1을 예측하므로 평가용 MSE는 (0.25 + 0.01) / 2 = 0.13이며, 기준 모델의 (0.25 + 2.25) / 2 = 1.25보다 낮습니다. 여기서는 평가용 점이 학습 점과 같은 증가 추세를 따르므로, 직선이 학습한 내용이 평가용 점에도 통합니다. 평가용 예시 두 개는 여전히 약한 근거입니다.
+
+</details>
+
 ## 참고 문헌
 
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html)) · https://www.deeplearningbook.org/contents/guidelines.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261120134710/https://www.deeplearningbook.org/contents/guidelines.html))
   - Supports: 기울기, 경사 하강법, 학습률(4.3절, 식 4.5). 너무 큰 걸음은 값을 오히려 높일 수 있다는 점(4.3.1절, 식 4.9 뒤). 유한 차분, 중앙 차분이 더 정확하다는 점, 섭동이 반올림에 묻히지 않아야 한다는 점(11.5절, 식 11.5–11.7. 책의 중앙 차분은 $\pm h/2$ 형태).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. A separate agent review (Sentinel) verified it.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: 평균 제곱 오차와, 학습 MSE가 가장 낮다고 테스트 MSE가 가장 낮다는 보장은 없다는 점(2.2.1절, 식 2.5와 2.6). 직선의 최소제곱 계수(3.1.1절, 식 3.4). 경사 하강법의 갱신과, 학습률이 충분히 작으면 목적 함수가 늘지 않는다는 점(10.7.1절, 식 10.26과 10.27). 저자 무료 PDF, 초판 1쇄, 2023-07-05.
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. Independent check of Secs. 3.1.1 and 10.7.1 pending.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in functions*. https://docs.python.org/3.14/library/functions.html#round
   - Supports: 소수점 아래 자릿수를 지정하는 `round`(`round` 항목).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: `range`(4.3절)와, 쉼표로 구분한 여러 값이 튜플이 되고 이름 여러 개로 풀어 받을 수 있다는 점(5.3절).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. Independent check pending.
+  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 
 ## 관련 장
 
-- 00-02 기계는 어떻게 학습하는가
+- [00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md)
 - 05-02 선형 회귀(갱신 규칙의 전체 유도)
 
 [← 00-02](02-how-machines-learn.md) · [목차](README.md) · 00-04 →

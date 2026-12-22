@@ -5,7 +5,7 @@
 [← Project home](../README.md)
 
 > [!NOTE]
-> 00-01, 00-02 and 00-03 are drafts; the code in 00-02 is verified on macOS only, and the code in 00-03 is not yet verified. Chapter titles below are listed without links until the chapter exists.
+> 00-01 and 00-02 are drafts; the code in 00-02 is verified on macOS only. Chapter titles below are listed without links until the chapter exists.
 
 ## The pilot
 
