@@ -35,6 +35,17 @@ export function frilai(md) {
     }
   })
 
+  // > **Definition: term** followed by text on the next line: give the label
+  // its own line instead of joining the two with a space.
+  md.core.ruler.push('frilai-labels', ({ tokens }) => {
+    tokens.forEach((token, i) => {
+      if (token.type !== 'inline' || tokens[i - 2]?.type !== 'blockquote_open') return
+      if (!/^\*\*(?:(?!\*\*).)+\*\*[ \t]*\n/.test(token.content)) return
+      const newline = token.children.find((child) => child.type === 'softbreak')
+      if (newline) Object.assign(newline, { type: 'hardbreak', tag: 'br' })
+    })
+  })
+
   // Vue would evaluate {{ }} written in prose or inline code.
   const code = md.renderer.rules.code_inline
   md.renderer.rules.code_inline = (tokens, i, ...rest) => {

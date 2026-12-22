@@ -7,7 +7,7 @@
   },
   "scripts": {
     "stage": "node stage.mjs",
-    "build": "node stage.mjs && vitepress build && node check-links.mjs",
+    "build": "node stage.mjs && vitepress build && node check-links.mjs && node -e \"fs.rmSync('.src', { recursive: true })\"",
     "preview": "vitepress preview",
     "dev": "node stage.mjs && vitepress dev"
   },
