@@ -66,7 +66,7 @@ The limits for "cannot be true" and "needs a look" come from knowledge of the su
 
 Keep the raw file as it was. Write the cleaned data to a new file, and keep a list of every problem found.
 
-> **Simplification:** We look for duplicates that become identical after simple normalization. Records that differ in wording but mean the same thing are left out.
+> **Simplification:** We look for duplicates that become identical after simple normalization. Records that differ in wording but mean the same thing are left out. Finding those needs a way to compare meaning, which 15-01 (embeddings and similarity) covers.
 
 ## Step by step
 
@@ -89,7 +89,7 @@ import csv
 import sys
 import unicodedata
 
-sys.__stdout__.reconfigure(encoding="utf-8")  # print Hangul as UTF-8 on every system
+sys.stdout.reconfigure(encoding="utf-8")  # print Hangul as UTF-8 on every system
 
 rows = [
     ["id", "date", "age", "rating", "review"],
@@ -201,6 +201,8 @@ print(parse_date("2026-02-30"))
 ```
 
 `date.fromisoformat` accepts more forms from Python 3.11 on than in 3.10 (Python Software Foundation, n.d.-c). Checking the pattern first keeps the rule the same on every supported version.
+
+The pattern alone accepts `2026-02-30`, a day that does not exist. The lines after `try:` run first; if `date.fromisoformat` raises a `ValueError`, Python runs the lines after `except ValueError:` instead of stopping. Chapter [02-06](../02-programming/06-debugging-and-testing.md) covers errors in more detail.
 
 ### Apply the rules and report
 
@@ -364,6 +366,8 @@ r07,2026-03-09,,4,LOVED it!,1
 r08,2026-03-11,92,1,Not for me,6
 10
 ```
+
+`assert` stops the program with an error if its condition is false. Here it checks that cleaning a text a second time changes nothing.
 
 The `csv` module writes `None` as an empty field (Python Software Foundation, n.d.-e). An empty cell in `cleaned.csv` therefore means "no usable value", and `problems.csv` says why. `extrasaction="ignore"` leaves out the `row` key, which is not one of the columns.
 

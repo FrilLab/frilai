@@ -336,7 +336,7 @@ print(missing_fields(copied))
 
 1. ★ 어느 학교가 학생들의 수면 시간을 알고 싶어 합니다. 교사가 참석이 선택인 아침 자습실에서 학생들에게 설문지를 나눠 줍니다. 모집단, 표집틀, 표본을 말하십시오. 누가 빠지기 쉽습니까?
 2. ★★ 모집단의 60%는 A 그룹, 40%는 B 그룹입니다. 비율에 맞춰 20개의 기록을 모읍니다. 각 그룹에서 몇 개씩 모읍니까? A 그룹의 표본 평균이 7이고 B 그룹이 4일 때 전체 모집단의 추정값은 얼마입니까?
-3. ★★ `consent.py`의 `responses`와 `usable`을 사용해, `p05`가 이제 철회한 경우 `"model"` 용도로 쓸 수 있는 ID를 출력하십시오.
+3. ★★ `consent.py`의 `responses`를 사용해, `p05`가 이제 철회한 경우 `"model"` 용도로 쓸 수 있는 ID를 출력하십시오.
 4. ★★ CC BY 4.0으로 공개된 데이터셋을 정제해 다시 공개하려고 합니다. 무엇을 포함해야 하는지 나열하십시오.
 5. ★★★ `sampling.py`에서 표집틀에 도시 회원만 있다고 가정합니다. 시드 0으로 도시에서 크기 8과 30의 표본을 뽑아 평균을 출력하십시오. 결과는 무엇을 보여 줍니까?
 
@@ -406,7 +406,7 @@ city = [4 + number % 3 for number in range(1, 31)]  # 도시 회원의 대출 �
 
 for size in [8, 30]:
     rng = random.Random(0)
-    tickets = sorted((rng.random(), index) for index in range(len(city)))
+    tickets = sorted([(rng.random(), index) for index in range(len(city))])
     chosen = [city[index] for ticket, index in tickets[:size]]
     print(size, sum(chosen) / size)
 ```

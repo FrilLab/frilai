@@ -678,7 +678,7 @@ def _build_continues_script(block: PythonBlock, prefix_blocks: list[PythonBlock]
         "    _ci_sys.exit(99)\n"
         "if __name__ == '__main__':\n"
         "    _ci_sys.excepthook = _ci_prefix_hook\n"
-        "    _ci_sys.stdout = _ci_io.StringIO()\n"
+        "    _ci_sys.stdout = _ci_io.TextIOWrapper(_ci_io.BytesIO(), encoding='utf-8')\n"
     )
     for pref in stripped_prefixes:
         parts.append(pref)

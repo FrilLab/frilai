@@ -336,7 +336,7 @@ print(missing_fields(copied))
 
 1. ★ A school wants to know how long its pupils sleep. A teacher hands a form to the pupils in the morning study hall, which is optional. Name the population, the sampling frame and the sample. Who is likely to be missing?
 2. ★★ A population is 60% group A and 40% group B. You collect 20 records in proportion. How many come from each? Group A's sample average is 7 and group B's is 4. What is the estimate for the whole population?
-3. ★★ Using `responses` and `usable` from `consent.py`, print the IDs that may be used for `"model"` if `p05` now withdraws.
+3. ★★ Using `responses` from `consent.py`, print the IDs that may be used for `"model"` if `p05` now withdraws.
 4. ★★ You want to publish a cleaned version of a dataset released under CC BY 4.0. List what you must include.
 5. ★★★ In `sampling.py`, suppose the frame holds only the city members. Draw samples of size 8 and 30 from the city with seed 0 and print their averages. What does the result show?
 
@@ -406,7 +406,7 @@ city = [4 + number % 3 for number in range(1, 31)]  # books of the city members
 
 for size in [8, 30]:
     rng = random.Random(0)
-    tickets = sorted((rng.random(), index) for index in range(len(city)))
+    tickets = sorted([(rng.random(), index) for index in range(len(city))])
     chosen = [city[index] for ticket, index in tickets[:size]]
     print(size, sum(chosen) / size)
 ```

@@ -66,7 +66,7 @@
 
 원본 파일은 그대로 둡니다. 정제한 데이터는 새 파일에 쓰고, 발견한 문제를 모두 목록으로 남깁니다.
 
-> **단순화 (Simplification):** 여기서는 간단한 정규화 뒤에 똑같아지는 중복만 찾습니다. 표현은 다르지만 뜻이 같은 기록은 다루지 않습니다.
+> **단순화 (Simplification):** 여기서는 간단한 정규화 뒤에 똑같아지는 중복만 찾습니다. 표현은 다르지만 뜻이 같은 기록은 다루지 않습니다. 그런 기록을 찾으려면 뜻을 비교하는 방법이 필요하며, 15-01(임베딩과 유사도)에서 다룹니다.
 
 ## 단계별 설명
 
@@ -89,7 +89,7 @@ import csv
 import sys
 import unicodedata
 
-sys.__stdout__.reconfigure(encoding="utf-8")  # 어느 시스템에서나 한글을 UTF-8로 출력
+sys.stdout.reconfigure(encoding="utf-8")  # 어느 시스템에서나 한글을 UTF-8로 출력
 
 rows = [
     ["id", "date", "age", "rating", "review"],
@@ -201,6 +201,8 @@ print(parse_date("2026-02-30"))
 ```
 
 `date.fromisoformat`은 Python 3.11부터 3.10보다 더 많은 형식을 받아들입니다(Python Software Foundation, n.d.-c). 패턴을 먼저 검사하면 지원하는 모든 버전에서 규칙이 같아집니다.
+
+패턴만으로는 존재하지 않는 날짜인 `2026-02-30`도 통과합니다. `try:` 아래의 줄이 먼저 실행되고, `date.fromisoformat`이 `ValueError`를 일으키면 프로그램이 멈추는 대신 `except ValueError:` 아래의 줄이 실행됩니다. 오류는 [02-06](../02-programming/06-debugging-and-testing.md)에서 자세히 다룹니다.
 
 ### 규칙을 적용하고 보고하기
 
@@ -324,7 +326,7 @@ for group, ids in members.items():
 
 `casefold`는 대문자와 소문자의 차이를 없애고, `isalnum`은 글자와 숫자만 남깁니다. 그래서 `LOVED  it!`과 `Loved it`은 같은 키를 갖습니다(Python Software Foundation, n.d.-d). `setdefault`는 그룹의 리스트를 돌려주며, 없으면 먼저 빈 리스트를 만듭니다.
 
-왜 비슷한 행을 남길까요? 04-03에서 한 그룹의 행은 학습용과 테스트용 중 같은 쪽으로 가야 합니다. 그렇지 않으면 모델이 학습에 쓴 텍스트로 시험받을 수 있습니다.
+왜 비슷한 행을 남깁니까? 04-03에서 한 그룹의 행은 학습용과 테스트용 중 같은 쪽으로 가야 합니다. 그렇지 않으면 모델이 학습에 쓴 텍스트로 시험받을 수 있습니다.
 
 ### 결과를 쓰고 확인하기
 
@@ -364,6 +366,8 @@ r07,2026-03-09,,4,LOVED it!,1
 r08,2026-03-11,92,1,Not for me,6
 10
 ```
+
+`assert`는 조건이 거짓이면 오류를 내고 프로그램을 멈춥니다. 여기서는 텍스트를 한 번 더 정제해도 바뀌지 않는지 확인합니다.
 
 `csv` 모듈은 `None`을 빈 필드로 씁니다(Python Software Foundation, n.d.-e). 따라서 `cleaned.csv`의 빈칸은 "쓸 수 있는 값이 없음"을 뜻하며, 이유는 `problems.csv`에 있습니다. `extrasaction="ignore"`는 열에 없는 `row` 키를 빼고 씁니다.
 
