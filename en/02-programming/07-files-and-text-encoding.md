@@ -2,7 +2,7 @@
 
 [한국어](../../ko/02-programming/07-files-and-text-encoding.md) · **English**
 
-[← 02-06 Debugging and testing](06-debugging-and-testing.md) · [Part 02](README.md) · 02-08 Performance basics →
+[← 02-06 Debugging and testing](06-debugging-and-testing.md) · [Part 02](README.md) · [02-08 Performance basics →](08-performance-basics.md)
 
 ## Learning objectives
 
@@ -736,4 +736,4 @@ True
 - 01-02 Number representation
 - 08-02 Tokenization
 
-[← 02-06 Debugging and testing](06-debugging-and-testing.md) · [Part 02](README.md) · 02-08 Performance basics →
+[← 02-06 Debugging and testing](06-debugging-and-testing.md) · [Part 02](README.md) · [02-08 Performance basics →](08-performance-basics.md)

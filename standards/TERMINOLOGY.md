@@ -132,6 +132,9 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | csv | comma-separated values | CSV | CSV (comma-separated values) | | 02-07 | |
 | json | JavaScript Object Notation | JSON | JSON (JavaScript Object Notation) | | 02-07 | |
 | unicode-normalization | Unicode normalization | 유니코드 정규화 | | | 02-07 | NFC composed, NFD decomposed. Distinct from scaling data, also called 정규화. |
+| profiling | profiling | 프로파일링 | | | 02-08 | |
+| bottleneck | bottleneck | 병목 | | | 02-08 | |
+| peak-memory | peak memory | 최대 메모리 사용량 | | 피크 메모리 | 02-08 | |
 
 ### Part 03: Mathematics for AI
 

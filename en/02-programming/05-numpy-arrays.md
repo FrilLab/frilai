@@ -609,7 +609,7 @@ print(np.abs(points.reshape(3, 1) - points))
 
 - [02-03 Modules and environments](03-modules-and-environments.md)
 - [02-04 Algorithms and complexity](04-algorithms-and-complexity.md)
-- 02-08 Performance basics
+- [02-08 Performance basics](08-performance-basics.md)
 - 03-02 Vectors and matrices
 
 [← 02-04 Algorithms and complexity](04-algorithms-and-complexity.md) · [Part 02](README.md) · 02-06 Debugging and testing →
