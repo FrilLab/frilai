@@ -5,13 +5,13 @@
 [← Project home](../README.md)
 
 > [!NOTE]
-> No chapter is written yet. Chapter titles below are listed without links until the chapter exists.
+> 00-01 is a draft. Chapter titles below are listed without links until the chapter exists.
 
-## Next to be written: the pilot
+## The pilot
 
 | ID | Chapter | What you will do | Status |
 |---|---|---|---|
-| 00-01 | What is artificial intelligence? | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | planned |
+| 00-01 | [What is artificial intelligence?](00-orientation/01-what-is-ai.md) | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | draft |
 | 00-02 | How does a machine learn? | Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data. | planned |
 | 00-03 | A first learning algorithm | Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs. | planned |
 
@@ -23,7 +23,7 @@ Every chapter, with its prerequisites, is listed in the [curriculum](../CURRICUL
 
 | Part | Title |
 |---|---|
-| 00 | Orientation |
+| 00 | [Orientation](00-orientation/README.md) |
 | 01 | Computing and Hardware |
 | 02 | Programming Fundamentals |
 | 03 | Mathematics for AI |
