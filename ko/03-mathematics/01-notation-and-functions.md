@@ -18,8 +18,9 @@
 ## 선수 지식
 
 - [00-01 인공지능이란 무엇인가](../00-orientation/01-what-is-ai.md)
+- [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)
 
-덧셈, 뺄셈, 곱셈, 나눗셈과 $2^3 = 8$ 같은 거듭제곱을 알면 됩니다. 코드를 실행하려면 먼저 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다. Python의 반복문과 함수도 그 장에서 설명합니다.
+덧셈, 뺄셈, 곱셈, 나눗셈과 $2^3 = 8$ 같은 거듭제곱을 알면 됩니다. 00-02에서 Python을 준비하고, 이 장의 코드가 쓰는 리스트, 반복문, 함수를 배웁니다.
 
 ## 실행 환경과 계산 자원
 
@@ -27,7 +28,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#준비-python-설치-필요한-경우만)를 따릅니다.
+이 프로그램에는 Python 3.10 이상이 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -171,7 +172,7 @@ $$
 \log_b x = \frac{\log x}{\log b}
 $$
 
-머신러닝(machine learning, ML)에서 로그를 왜 이렇게 많이 쓸까요? 확률을 여러 개 곱하면 아주 작은 수가 됩니다. 그 로그는 크기가 적당한 수들의 합이라서 다루기 쉽습니다. 또 $\log$는 입력이 커지면 함께 커지므로, $\log p$를 가장 크게 만드는 입력이 $p$도 가장 크게 만듭니다.
+머신러닝(machine learning)에서 로그를 왜 이렇게 많이 씁니까? 확률을 여러 개 곱하면 아주 작은 수가 됩니다. 그 로그는 크기가 적당한 수들의 합이라서 다루기 쉽습니다. 또 $\log$는 입력이 커지면 함께 커지므로, $\log p$를 가장 크게 만드는 입력이 $p$도 가장 크게 만듭니다.
 
 ### 이 책의 표기법 표
 
@@ -201,7 +202,7 @@ $\mathbb{E}[\cdot]$의 점은 인수가 들어갈 자리를 나타냅니다.
 
 이 책의 데이터 표는 **예시를 먼저** 둡니다. 데이터 표의 모양은 $(n, d)$이며, 예시 $n$개가 행, 특성 $d$개가 열이라는 뜻입니다. 다른 책은 다르게 정할 수 있습니다. 예를 들어 Deisenroth et al.(2020)은 데이터 점의 수를 $N$, 차원의 수를 $D$로 씁니다. 무엇을 읽든 그 자료의 표기법 표를 확인하십시오.
 
-데이터셋 표기에서 $\mathcal{D}$는 입력과 레이블의 쌍 $n$개를 늘어놓은 것입니다.
+데이터셋 표기에서 $\mathcal{D}$는 입력과 레이블의 쌍 $n$개를 모은 것입니다. 관례에 따라 집합의 중괄호를 쓰지만, 예시에는 번호가 있고 값이 같은 예시가 두 번 나올 수도 있습니다.
 
 ## 단계별 설명
 
@@ -236,7 +237,17 @@ $$
 
 ## 기본 원리부터 구현하기
 
-아래 내용을 `notation.py`로 저장하고 00-02에서처럼 실행합니다.
+아래 내용을 `notation.py`로 저장하고 00-02에서처럼 실행합니다. 00-02에서 설명하지 않은 것이 몇 가지 있습니다.
+
+| 코드 | 뜻 |
+|---|---|
+| `import math` | Python의 표준 수학 모듈을 불러옵니다. 그러면 `math.log` 등을 쓸 수 있습니다 |
+| `math.log(x)`, `math.log2(x)` | 자연로그, 밑이 2인 로그 |
+| `math.isclose(u, v)` | `u`와 `v`가 아주 작은 반올림 차이를 빼고 같으면 `True` |
+| `round(x, 6)` | `x`를 소수점 아래 6자리로 반올림한 값 |
+| `x ** 2` | `x`의 2제곱 |
+| `a[0]` | 리스트 `a`의 첫 항목. 위치는 0부터 셉니다 |
+| `squared = []`, `squared.append(v)` | 빈 리스트를 만든 다음 끝에 `v`를 덧붙입니다 |
 
 ```python
 import math
@@ -383,7 +394,7 @@ $2^5 = 32$이므로 $\log_2 32 = 5$입니다. $10^{-2} = 0.01$이므로 $\log_{1
 
 인수가 둘이면 곱의 규칙에 따라 $\log (p_1 p_2) = \log p_1 + \log p_2$입니다. 인수를 하나씩 늘리며 이 규칙을 되풀이해 적용하면 $n$개의 인수가 모두 나뉩니다.
 
-`notation.py`의 끝에 다음 줄을 추가합니다.
+`notation.py`의 끝에 다음 줄을 추가합니다. `[0.1] * 1000`은 0.1이 천 번 들어 있는 리스트를 만듭니다.
 
 <!-- ci: continues -->
 ```python
@@ -416,7 +427,7 @@ print(round(summation(logs), 3))
   - Supports: 자연로그와 그 표기, 일반 밑의 로그와 밑 변환(Sec. 4.2), 곱과 거듭제곱의 항등식(Sec. 4.8).
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: math*. https://docs.python.org/3.14/library/math.html
   - Supports: 인수가 하나인 `math.log`는 자연로그를 돌려줍니다.
-- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html
+- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: 시퀀스의 항목은 0부터 셉니다(Common Sequence Operations).
 
 ## 관련 장

@@ -4,7 +4,7 @@
 
 [← English contents](../README.md)
 
-This part builds the mathematics that the rest of the book uses, starting from how to read a formula. Start with 03-01. Prerequisites and scope of each chapter are listed in the [curriculum](../../CURRICULUM.md).
+This part builds the mathematics that the rest of the book uses, starting from how to read a formula. Start with 03-01. From 03-02 on you also need 02-02 Python data structures. Prerequisites and scope of each chapter are listed in the [curriculum](../../CURRICULUM.md).
 
 | ID | Chapter |
 |---|---|

@@ -18,16 +18,17 @@ After this chapter you will be able to:
 ## Prerequisites
 
 - [00-01 What is artificial intelligence?](../00-orientation/01-what-is-ai.md)
+- [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md)
 
-You need addition, subtraction, multiplication, division and powers such as $2^3 = 8$. To run the code, first follow the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md), which also explains loops and functions in Python.
+You need addition, subtraction, multiplication, division and powers such as $2^3 = 8$. 00-02 sets up Python and teaches the lists, loops and functions that the code here uses.
 
 ## Compute and environment
 
 | Tier | Hardware | Time | Downloads |
 |---|---|---|---|
-| T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 30 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
+| T0 (Python standard library only) | Any computer, central processing unit (CPU) only | About 30 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed).
+The program needs Python 3.10 or later. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -201,7 +202,7 @@ The dot in $\mathbb{E}[\cdot]$ marks the place where an argument goes.
 
 Data tables in this book put **examples first**: a data table has shape $(n, d)$, which means $n$ rows of examples and $d$ columns of features. Other books may choose differently. For instance, Deisenroth et al. (2020) write $N$ for the number of data points and $D$ for the number of dimensions, so check the notation table of whatever you read.
 
-In the dataset notation, $\mathcal{D}$ is a list of $n$ pairs, one input and one label each.
+In the dataset notation, $\mathcal{D}$ is a collection of $n$ pairs, one input and one label each. Set braces are used by convention, although the examples are numbered and two of them may be equal.
 
 ## Step by step
 
@@ -236,7 +237,17 @@ The program below checks that both sides agree.
 
 ## Implementation from first principles
 
-Save this as `notation.py` and run it as you did in 00-02.
+Save this as `notation.py` and run it as you did in 00-02. It uses a few things that 00-02 did not explain.
+
+| Code | Meaning |
+|---|---|
+| `import math` | Load Python's standard mathematics module; `math.log` is then available |
+| `math.log(x)`, `math.log2(x)` | Natural logarithm, and logarithm to base 2 |
+| `math.isclose(u, v)` | `True` if `u` and `v` are equal except for a tiny rounding difference |
+| `round(x, 6)` | `x` rounded to 6 decimal places |
+| `x ** 2` | `x` to the power 2 |
+| `a[0]` | The first item of the list `a`; positions count from 0 |
+| `squared = []`, `squared.append(v)` | Start an empty list, then add `v` to its end |
 
 ```python
 import math
@@ -383,7 +394,7 @@ $\log_2 32 = 5$ because $2^5 = 32$. $\log_{10} 0.01 = -2$ because $10^{-2} = 0.0
 
 For two factors the product rule gives $\log (p_1 p_2) = \log p_1 + \log p_2$. Apply it again to add one factor at a time, until all $n$ factors are separated.
 
-Add these lines to the end of `notation.py`:
+Add these lines to the end of `notation.py`. The expression `[0.1] * 1000` makes a list that holds 0.1 one thousand times.
 
 <!-- ci: continues -->
 ```python
@@ -416,7 +427,7 @@ The true product is $10^{-1000}$, which is positive but too small for Python's o
   - Supports: the natural logarithm and its notation, logarithms to a general base and change of base (Sec. 4.2); identities for products and powers (Sec. 4.8).
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: math*. https://docs.python.org/3.14/library/math.html
   - Supports: `math.log` with one argument returns the natural logarithm.
-- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html
+- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
   - Supports: sequence items are counted from 0 (Common Sequence Operations).
 
 ## Related chapters
