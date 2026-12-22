@@ -22,6 +22,12 @@
 
 ### 01부: 컴퓨터와 하드웨어
 
+[01부 목차](01-computing/README.md)
+
+- [01-01 컴퓨터의 작동 원리](01-computing/01-how-computers-work.md): CPU, 메모리, 저장 장치, 운영체제가 프로그램을 실행하는 방식을 알아봅니다.
+- [01-02 수의 표현](01-computing/02-number-representation.md): 정수와 부동소수점 수를 비트로 저장하는 방법을 알아보고 fp16, bf16, int8을 미리 살펴봅니다.
+- [01-03 병렬 처리와 가속기](01-computing/03-parallelism-and-accelerators.md): SIMD, 여러 코어, GPU, NPU가 언제 도움이 되고 언제 그렇지 않은지 알아봅니다.
+
 ### 02부: 프로그래밍 기초
 
 [02부 목차](02-programming/README.md)
