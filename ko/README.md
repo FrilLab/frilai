@@ -37,6 +37,9 @@
 
 - [02-01 파이썬 기초](02-programming/01-python-basics.md): 스크립트를 실행하고 값, 변수, 조건, 반복문, 함수를 사용합니다.
 - [02-02 파이썬 자료 구조](02-programming/02-python-data-structures.md): 리스트, 튜플, 딕셔너리, 집합에 여러 값을 담고, 두 이름이 객체 하나를 공유하는 경우를 알아봅니다.
+- [02-03 모듈과 실행 환경](02-programming/03-modules-and-environments.md): 모듈을 가져오고 직접 만들며, 가상 환경으로 프로젝트의 패키지를 분리합니다.
+- [02-04 알고리즘과 복잡도](02-programming/04-algorithms-and-complexity.md): 연산 횟수를 세고 빅오 표기법을 사용하며, 탐색, 정렬, 재귀, 해싱을 알아봅니다.
+- [02-05 NumPy 배열](02-programming/05-numpy-arrays.md): NumPy를 설치하고 배열의 모양, 축약, 브로드캐스팅, 벡터화를 다룹니다.
 - [02-06 디버깅과 테스트](02-programming/06-debugging-and-testing.md): 트레이스백을 읽고 디버거를 사용하며 `unittest`로 테스트를 작성합니다.
 - [02-07 파일과 문자 인코딩](02-programming/07-files-and-text-encoding.md): 텍스트, CSV, JSON, 이진 파일을 저장하고 불러오며 한글을 정규화합니다.
 

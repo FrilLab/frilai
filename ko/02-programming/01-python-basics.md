@@ -556,7 +556,7 @@ print(primes)
 - [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)
 - [00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md)
 - [02-02 파이썬 자료 구조](02-python-data-structures.md)
-- 02-03 모듈과 실행 환경
+- [02-03 모듈과 실행 환경](03-modules-and-environments.md)
 - [02-06 디버깅과 테스트](06-debugging-and-testing.md)
 
 [← 00-03 첫 번째 학습 알고리즘](../00-orientation/03-first-learning-algorithm.md) · [02부](README.md) · [02-02 파이썬 자료 구조 →](02-python-data-structures.md)
