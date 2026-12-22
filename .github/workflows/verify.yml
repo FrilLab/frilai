@@ -1,0 +1,131 @@
+name: Verify Book
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static checks & tool tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Run checker unit tests
+        run: python -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Run static book checks
+        run: python tools/check_book.py --static-only
+
+  verify-code:
+    name: Verify chapter code (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Note: windows-latest is Windows Server (not Windows 11).
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install only third-party packages imported by chapters
+        shell: bash
+        env:
+          RUNNER_OS: ${{ runner.os }}
+        run: |
+          imports=$(python tools/check_book.py --list-imports | tr -d '\r')
+          if [ -z "$imports" ]; then
+            echo "No third-party packages imported by runnable chapters; skipping pip install."
+            exit 0
+          fi
+          echo "Detected chapter imports:"
+          echo "$imports"
+          pkgs=()
+          install_torch=false
+          while IFS= read -r pkg; do
+            [ -z "$pkg" ] && continue
+            case "$pkg" in
+              numpy) pkgs+=("numpy==2.5.5") ;;
+              torch) install_torch=true ;;
+              scikit-learn) pkgs+=("scikit-learn==1.10.0") ;;
+              *)
+                echo "::error::Unpinned package imported by chapter: $pkg"
+                exit 1
+                ;;
+            esac
+          done <<< "$imports"
+          if [ "${#pkgs[@]}" -gt 0 ]; then
+            python -m pip install "${pkgs[@]}"
+          fi
+          if [ "$install_torch" = true ]; then
+            if [ "$RUNNER_OS" = "macOS" ]; then
+              python -m pip install "torch==2.16.0"
+            else
+              python -m pip install "torch==2.16.0" --index-url https://download.pytorch.org/whl/cpu
+            fi
+          fi
+
+      - name: Run chapter code blocks
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/check_book.py --code-only --timeout 30
+
+  verify-smoke:
+    name: T2 smoke test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Note: windows-latest is Windows Server (not Windows 11).
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pinned NumPy and PyTorch (CPU)
+        shell: bash
+        env:
+          RUNNER_OS: ${{ runner.os }}
+        run: |
+          python -m pip install "numpy==2.5.5"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            python -m pip install "torch==2.16.0"
+          else
+            python -m pip install "torch==2.16.0" --index-url https://download.pytorch.org/whl/cpu
+          fi
+
+      - name: Run smoke_test.py from standards/REPRODUCIBILITY.md
+        env:
+          PYTHONUTF8: "1"
+        run: python tools/check_book.py --smoke-test
