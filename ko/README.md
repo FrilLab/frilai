@@ -27,6 +27,9 @@
 - [01-01 컴퓨터의 작동 원리](01-computing/01-how-computers-work.md): CPU, 메모리, 저장 장치, 운영체제가 프로그램을 실행하는 방식을 알아봅니다.
 - [01-02 수의 표현](01-computing/02-number-representation.md): 정수와 부동소수점 수를 비트로 저장하는 방법을 알아보고 fp16, bf16, int8을 미리 살펴봅니다.
 - [01-03 병렬 처리와 가속기](01-computing/03-parallelism-and-accelerators.md): SIMD, 여러 코어, GPU, NPU가 언제 도움이 되고 언제 그렇지 않은지 알아봅니다.
+- [01-04 메모리와 대역폭](01-computing/04-memory-and-bandwidth.md): 계산을 제한하는 것이 메모리인지 산술 연산인지 추정합니다.
+- [01-05 명령줄과 파일 시스템](01-computing/05-command-line-and-filesystems.md): macOS, Linux, Windows의 셸에서 파일, 경로, 환경 변수를 다룹니다.
+- [01-06 버전 관리](01-computing/06-version-control.md): Git을 설치해 변경을 기록하고 다른 사람이 실행할 수 있는 프로젝트를 구성합니다.
 
 ### 02부: 프로그래밍 기초
 

@@ -136,9 +136,9 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 01-01 | how-computers-work | How computers work | 컴퓨터의 작동 원리 | CPU, memory hierarchy, storage, OS, processes. | 00-01, 00-02 | draft | — | — |
 | 01-02 | number-representation | Number representation | 수의 표현 | Binary, integers, IEEE 754 floating point, a preview of fp16/bf16/int8. | 01-01 | draft | — | — |
 | 01-03 | parallelism-and-accelerators | Parallelism and accelerators | 병렬 처리와 가속기 | SIMD, multicore, GPU and NPU concepts; when they help and when they don't. | 01-01 | draft | — | — |
-| 01-04 | memory-and-bandwidth | Memory and bandwidth | 메모리와 대역폭 | Why AI workloads are often memory-bound; arithmetic-intensity estimates. | 01-03 | planned | — | — |
-| 01-05 | command-line-and-filesystems | Command line and file systems | 명령줄과 파일 시스템 | Shell basics on macOS, Linux and Windows; paths, environment variables. | 00-01 | planned | — | — |
-| 01-06 | version-control | Version control | 버전 관리 | Git basics and a reproducible project layout. | 01-05 | planned | — | — |
+| 01-04 | memory-and-bandwidth | Memory and bandwidth | 메모리와 대역폭 | Why AI workloads are often memory-bound; arithmetic-intensity estimates. | 00-02, 01-03 | draft | — | — |
+| 01-05 | command-line-and-filesystems | Command line and file systems | 명령줄과 파일 시스템 | Shell basics on macOS, Linux and Windows; paths, environment variables. | 00-02 | draft | — | — |
+| 01-06 | version-control | Version control | 버전 관리 | Git basics and a reproducible project layout. | 00-02, 01-05 | draft | — | — |
 
 ### 02 Programming Fundamentals · 프로그래밍 기초 (`02-programming`)
 
