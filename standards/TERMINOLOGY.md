@@ -90,7 +90,7 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | tuple | tuple | 튜플 | |  | 02-02 |  |
 | dictionary | dictionary | 딕셔너리 | | 사전 | 02-02 |  |
 | key | key | 키 | |  | 02-02 | Dictionary sense. |
-| set | set | 집합 | | 세트 | 02-02 |  |
+| set | set | 집합 | | 세트 | 02-02 | Python type (02-02); mathematical sense in 03-01. |
 | comprehension | comprehension | 컴프리헨션 | | 내포 | 02-02 |  |
 | mutability | mutability | 가변성 | |  | 02-02 | mutable 가변, immutable 불변. |
 | shallow-copy | shallow copy | 얕은 복사 | |  | 02-02 | Contrast: deep copy, 깊은 복사. |
@@ -101,7 +101,6 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 |---|---|---|---|---|---|---|
 | gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
 | stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
-| set | set | 집합 | | | 03-01 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
 | codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |

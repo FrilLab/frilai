@@ -16,7 +16,7 @@
 
 ## 선수 지식
 
-- 02-02 파이썬 자료 구조(리스트 안의 리스트)
+- [02-02 파이썬 자료 구조](../02-programming/02-python-data-structures.md)(리스트 안의 리스트)
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 
 코드를 실행하려면 [00-02 기계는 어떻게 학습하는가](../00-orientation/02-how-machines-learn.md)의 준비 절차를 따릅니다.

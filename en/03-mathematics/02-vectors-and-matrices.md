@@ -16,7 +16,7 @@ After this chapter you will be able to:
 
 ## Prerequisites
 
-- 02-02 Python data structures (lists inside lists)
+- [02-02 Python data structures](../02-programming/02-python-data-structures.md) (lists inside lists)
 - [03-01 Notation and functions](01-notation-and-functions.md)
 
 To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md).
