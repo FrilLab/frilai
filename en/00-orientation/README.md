@@ -4,7 +4,7 @@
 
 [← English contents](../README.md)
 
-This part explains what AI is, how a machine learns, and how to find your way through the book. Prerequisites and scope of each chapter are listed in the [curriculum](../../CURRICULUM.md).
+Prerequisites and scope of each chapter are listed in the [curriculum](../../CURRICULUM.md).
 
 | ID | Chapter |
 |---|---|

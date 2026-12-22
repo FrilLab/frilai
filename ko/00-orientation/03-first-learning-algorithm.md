@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/00-orientation/03-first-learning-algorithm.md)
 
-[← 00-02](02-how-machines-learn.md) · [목차](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
+[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
 
 ## 학습 목표
 
@@ -26,7 +26,9 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 30분(추정). 프로그램은 1초보다 훨씬 짧은 시간에 실행됨 | 없음. 프로그램은 아무것도 내려받지 않음 |
 
-[00-02](02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python을 사용합니다. 같은 방법으로 `mkdir frilai-00-03`과 `cd frilai-00-03`을 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
+## 시작하기 전에
+
+[00-02](02-how-machines-learn.md#터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python을 사용합니다. 같은 방법으로 `mkdir frilai-00-03`과 `cd frilai-00-03`을 차례로 입력해 이 장에서 쓸 폴더를 만듭니다.
 
 ## 동기와 직관
 
@@ -346,21 +348,21 @@ check 3 passed: fitted line and held-out comparison
 
 ## 풀이
 
-<details>
+<details markdown="1">
 <summary>풀이 1</summary>
 
 $w$는 $x$가 1 커질 때 예측이 늘어나는 양입니다. $b$는 $x = 0$일 때의 예측입니다. 학습률은 한 단계의 크기를 정합니다. $w$와 $b$는 학습 데이터만으로 바꿉니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 2</summary>
 
 예측은 0.8과 2.0이고, 오차는 0.8과 0입니다. $w$에 대한 변화율은 0.8 × 1 + 0 × 3 = 0.8이고, $b$에 대한 변화율은 0.8 + 0 = 0.8입니다. 따라서 $w$ = 0.6 − 0.08 = 0.52, $b$ = 0.2 − 0.08 = 0.12입니다. 새 오차는 0.64와 −0.32이므로 학습 MSE는 (0.4096 + 0.1024) / 2 = 0.256입니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 3</summary>
 
 $w = 0.01$이면 오차는 0.01과 −1.97이므로 손실은 1.9405입니다. $w$의 한쪽 차분은 (1.9405 − 2) / 0.01 = −5.95입니다. $w = -0.01$이면 손실은 2.0605이므로 중앙 차분은 (1.9405 − 2.0605) / 0.02 = −6입니다.
@@ -371,24 +373,24 @@ $b = 0.01$이면 손실은 1.9801이고 $b = -0.01$이면 2.0201입니다. $b$�
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 4</summary>
 
 $w$ = 0 − 0.2 × (−6) = 1.2, $b$ = 0 − 0.2 × (−2) = 0.4입니다. 오차는 1.6과 2.0이므로 학습 MSE는 (2.56 + 4) / 2 = 3.28입니다. 처음 값 2보다 큽니다. 한 걸음이 가장 낮은 지점을 지나 반대쪽으로 너무 높이 올라갔습니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 5</summary>
 
 $\bar{x}$ = 2, $\bar{y}$ = 1입니다. 분자의 합은 (−1)(−1) + (1)(1) = 2이고 분모의 합은 1 + 1 = 2이므로 $w = 1$, $b$ = 1 − 1 × 2 = −1입니다. MSE는 제곱 오차의 합을 $n$으로 나눈 값입니다. 정해진 수 $n$으로 나누어도 가장 작은 값을 주는 $w$와 $b$는 달라지지 않습니다.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>풀이 6</summary>
 
-아래 줄을 `gradient_descent.py`의 끝에 추가합니다. 이 함수는 `gradient`와 `mean_squared_error`를 다시 사용합니다. `learning_rate`와 `steps`의 값은 그대로 0.1과 500입니다.
+아래 줄을 `gradient_descent.py`의 끝에 추가합니다. 이 함수는 `gradient`와 `mean_squared_error`를 다시 사용합니다. `learning_rate`와 `steps`의 값은 그대로 0.1과 500입니다. 추가한 줄의 출력은 앞의 출력 뒤에 나옵니다.
 
 <!-- ci: continues -->
 ```python
@@ -417,8 +419,6 @@ print("held-out MSE of baseline", baseline_loss)
 assert line_loss < baseline_loss
 ```
 
-추가한 줄은 앞의 출력 뒤에 다음을 출력합니다.
-
 **예상 출력**
 
 ```text
@@ -436,20 +436,16 @@ held-out MSE of baseline 1.25
 
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html)) · https://www.deeplearningbook.org/contents/guidelines.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261120134710/https://www.deeplearningbook.org/contents/guidelines.html))
   - Supports: 기울기, 경사 하강법, 학습률(4.3절, 식 4.5). 너무 큰 걸음은 값을 오히려 높일 수 있다는 점(4.3.1절, 식 4.9 뒤). 유한 차분, 중앙 차분이 더 정확하다는 점, 섭동이 반올림에 묻히지 않아야 한다는 점(11.5절, 식 11.5–11.7. 책의 중앙 차분은 $\pm h/2$ 형태).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. A separate agent review (Sentinel) verified it.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: 평균 제곱 오차와, 학습 MSE가 가장 낮다고 테스트 MSE가 가장 낮다는 보장은 없다는 점(2.2.1절, 식 2.5와 2.6). 직선의 최소제곱 계수(3.1.1절, 식 3.4). 경사 하강법의 갱신과, 학습률이 충분히 작으면 목적 함수가 늘지 않는다는 점(10.7.1절, 식 10.26과 10.27). 저자 무료 PDF, 초판 1쇄, 2023-07-05.
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in functions*. https://docs.python.org/3.14/library/functions.html#round
   - Supports: 소수점 아래 자릿수를 지정하는 `round`(`round` 항목).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: `range`(4.3절)와, 쉼표로 구분한 여러 값이 튜플이 되고 이름 여러 개로 풀어 받을 수 있다는 점(5.3절).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 
 ## 관련 장
 
 - [00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md)
 - 05-02 선형 회귀(갱신 규칙의 전체 유도)
 
-[← 00-02](02-how-machines-learn.md) · [목차](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
+[← 00-02 기계는 어떻게 학습하는가](02-how-machines-learn.md) · [00부](README.md) · [00-04 AI의 지형 →](04-ai-landscape.md)
