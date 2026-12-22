@@ -24,7 +24,7 @@ After this chapter you will be able to:
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python; a central processing unit (CPU) only | About 35 minutes of reading; each program runs in under a second | Python only. No packages and no data |
 
-Use Python 3.12 to 3.14. If you need to install it, follow [the 00-02 installation steps](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed), which use Python 3.14.11 and include a checksum step.
+Use Python 3.10 or later. If you need to install it, follow [the 00-02 setup steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -124,7 +124,7 @@ $$
 
 In words: the sign, times a significand that starts with an implied 1, times a power of two. The 127 is subtracted so that the stored exponent can be a non-negative number (Goldberg, 1991; Matthews et al., 2020). Zero, very tiny numbers, infinity and NaN use reserved exponent values and do not follow this formula.
 
-For int8 quantization of values between $r_{\min}$ and $r_{\max}$, one way to choose the two numbers is
+For int8 quantization of a range from $r_{\min}$ to $r_{\max}$ that includes 0 and has some width ($r_{\min} \le 0 \le r_{\max}$ and $r_{\min} < r_{\max}$), one common way to choose the two numbers is
 
 $$
 S = \frac{r_{\max} - r_{\min}}{255}, \qquad Z = \operatorname{round}\left(-128 - \frac{r_{\min}}{S}\right)
@@ -134,7 +134,7 @@ $$
 q = \operatorname{round}\left(\frac{r}{S}\right) + Z
 $$
 
-In words: divide the range into 255 equal steps, and find which step each value is nearest. Results outside −128 to 127 are clipped to that range.
+In words: divide the range into 255 equal steps, and find which step each value is nearest. Because the range includes 0, the zero point $Z$ lies in −128 to 127. If the data does not include 0, first widen the range until it does. Quantized results outside −128 to 127 are clipped to that range.
 
 ## Step by step
 
@@ -159,6 +159,8 @@ Take −6.5. It is negative, so $s = 1$. In binary, $6.5 = 110.1 = 1.101 \times 
 fp16 has 10 fraction bits. Between 2048 and 4096 the neighbouring fp16 values are 2 apart, so 2049 cannot be stored. It lies exactly halfway between 2048 and 2050 and is rounded to 2048 (the rule "round half to even"). The larger a floating-point number, the wider the gaps.
 
 ## Implementation from first principles
+
+> **Note:** The programs use some Python that 00-02 does not teach. If you have not studied Part 02 (Programming Fundamentals, starting at 02-01 Python basics), run each program and compare what it prints with the expected output. You do not need to master `struct`, bit shifts, `try`/`except` or list comprehensions yet.
 
 ### Integers
 
@@ -201,7 +203,7 @@ unsigned 214 signed -42
 18446744073709551617
 ```
 
-`%` gives the remainder, and `**` means "to the power of". Line six shows that adding 1 to 127 in 8 signed bits gives −128.
+`%` gives the remainder, and `**` means "to the power of". Line six of the output shows that adding 1 to 127 in 8 signed bits gives −128.
 
 ### Floating point and smaller formats
 
@@ -230,6 +232,7 @@ def as_fp16(x):
 
 def as_bf16(x):
     # Keep the top 16 bits of binary32, rounding to nearest, ties to even
+    # Assumes x is finite
     pattern = int.from_bytes(struct.pack(">f", x), "big")
     kept, dropped = pattern >> 16, pattern & 0xFFFF
     if dropped > 0x8000 or (dropped == 0x8000 and kept % 2 == 1):
@@ -248,8 +251,11 @@ print("70000.0 bf16", as_bf16(70000.0))
 
 # int8: store small integers plus one scale and one zero point
 values = [-1.0, 0.0, 0.5, 2.0]
-scale = (max(values) - min(values)) / 255
-zero_point = round(-128 - min(values) / scale)
+# The range must include 0, so widen it if needed (assumes some value is not 0)
+r_min = min(0.0, min(values))
+r_max = max(0.0, max(values))
+scale = (r_max - r_min) / 255
+zero_point = round(-128 - r_min / scale)
 quantized = [max(-128, min(127, round(v / scale) + zero_point)) for v in values]
 restored = [scale * (q - zero_point) for q in quantized]
 print("scale", round(scale, 6), "zero point", zero_point)
@@ -347,15 +353,15 @@ $S = 10/255 \approx 0.039216$ and $Z = -128$. Then $3.3 / S = 84.15$, which roun
   - Supports: the affine quantization scheme $r = S(q - Z)$ (Sec. 2.1, Eq. 1).
 - Kalamkar, D., Mudigere, D., Mellempudi, N., et al. (2019). *A study of BFLOAT16 for deep learning training* (preprint). arXiv:1905.12322v3. https://arxiv.org/abs/1905.12322v3
   - Supports: the bit layouts and largest values of FP32, FP16 and BFLOAT16 (Sec. 3, Table 1).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
   - Supports: binary numbers (Sec. 4.1); two's complement (Sec. 4.3.2); integer overflow (Sec. 4.5); the IEEE 754 32-bit layout (Sec. 4.8.2).
 - Micikevicius, P., Narang, S., Alben, J., et al. (2018). Mixed precision training. *International Conference on Learning Representations*. arXiv:1710.03740v3. https://arxiv.org/abs/1710.03740v3
   - Supports: the limited range of FP16, values too small becoming zero, and loss scaling as a remedy (Secs. 3.1–3.3).
-- Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html
+- Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/library/stdtypes.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260913010504/https://docs.python.org/3.14/library/stdtypes.html)
   - Supports: integers have unlimited precision (section "Numeric Types").
-- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Floating-point arithmetic: Issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html
+- Python Software Foundation. (n.d.-b). *Python 3.14 documentation: Floating-point arithmetic: Issues and limitations*. https://docs.python.org/3.14/tutorial/floatingpoint.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261021035156/https://docs.python.org/3.14/tutorial/floatingpoint.html)
   - Supports: 0.1 is not exact in binary, Python floats map to IEEE 754 binary64 on almost all platforms, and `math.isclose` (Ch. 15, introduction).
-- Python Software Foundation. (n.d.-c). *Python 3.14 documentation: struct*. https://docs.python.org/3.14/library/struct.html
+- Python Software Foundation. (n.d.-c). *Python 3.14 documentation: struct*. https://docs.python.org/3.14/library/struct.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261119202558/https://docs.python.org/3.14/library/struct.html)
   - Supports: format codes `e` and `f` use IEEE 754 binary16 and binary32; the binary16 layout (section "Format Characters", notes).
 
 ## Related chapters

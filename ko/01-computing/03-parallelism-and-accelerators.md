@@ -26,7 +26,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | Python을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용. 그래픽 카드는 필요 없음 | 읽는 데 약 30분, 각 프로그램은 1초 안에 실행됨 | Python만. 패키지와 데이터는 없음 |
 
-Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#준비-python-설치-필요한-경우만)를 따르십시오. 이 절차는 Python 3.14.11을 설치하며 체크섬 확인 단계가 있습니다.
+Python 3.10 이상을 사용합니다. 설치가 필요하면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따르십시오.
 
 ## 동기와 직관
 
@@ -66,7 +66,7 @@ Python 3.12–3.14를 사용합니다. 설치가 필요하면 [00-02의 설치 �
 > **정의 (Definition): 가속기**
 > 범용 CPU보다 특정 종류의 일을 더 빠르게 하거나 더 적은 에너지로 하도록 특화한 하드웨어입니다(Matthews et al., 2020).
 
-신경망의 산술 연산을 위해 설계한 칩을 흔히 **신경망 처리 장치**(NPU)라고 부릅니다. Google의 텐서 처리 장치(Tensor Processing Unit, TPU)는 그런 칩의 공개된 예로, 8비트 수의 행렬을 곱하는 큰 장치를 중심으로 만들었습니다(Jouppi et al., 2017).
+신경망의 산술 연산을 위해 설계한 칩을 흔히 **신경망 처리 장치**(NPU)라고 부릅니다. Google이 2017년에 발표한, 2015년부터 추론에 사용해 온 텐서 처리 장치(Tensor Processing Unit, TPU)는 그런 칩의 공개된 예로, 8비트 수의 행렬을 곱하는 큰 장치를 중심으로 만들었습니다(Jouppi et al., 2017).
 
 | 방식 | 핵심 생각 | 잘하는 일 |
 |---|---|---|
@@ -104,7 +104,7 @@ flowchart TD
 
 ## 수학적 기초
 
-일꾼 하나로 걸리는 시간을 $T_1$ , 일꾼 $n$ 명으로 걸리는 시간을 $T_n$ 이라고 합니다. **속도 향상비**와 **효율**은 다음과 같습니다(Matthews et al., 2020).
+일꾼 하나로 걸리는 시간을 $T_1$, 일꾼 $n$ 명으로 걸리는 시간을 $T_n$ 이라고 합니다. **속도 향상비**와 **효율**은 다음과 같습니다(Matthews et al., 2020).
 
 $$
 \text{speedup} = \frac{T_1}{T_n}, \qquad \text{efficiency} = \frac{\text{speedup}}{n}
@@ -118,7 +118,7 @@ $$
 
 말로 풀면, 나눌 수 없는 부분은 크기가 그대로이고 나머지만 줄어듭니다. $n$ 값이 아주 커지면 속도 향상비는 $1 / (1 - p)$ 값에 가까워지며 그보다 커지지 않습니다.
 
-> **단순화 (Simplification):** 암달의 법칙은 문제 크기가 고정되어 있고 조정이나 데이터 이동의 추가 비용이 없다고 가정합니다. 실제 프로그램에는 두 비용이 모두 있으므로, 이 값은 그 고정된 문제에 대한 낙관적인 상한입니다. 문제가 커지면 $p$ 값이 달라질 수 있습니다.
+> **단순화 (Simplification):** 암달의 법칙은 문제 크기가 고정되어 있고 조정이나 데이터 이동의 추가 비용이 없다고 가정합니다. 실제 프로그램에는 두 비용이 모두 있으므로, 이 값은 그 고정된 문제에 대한 낙관적인 상한입니다. 문제가 커지면 $p$ 값이 달라질 수 있습니다. 조정 비용의 자세한 모델은 이 책의 범위를 벗어납니다.
 
 일을 $f$ 배 빨리 하지만 먼저 데이터를 옮기는 데 $T_{\text{transfer}}$ 시간을 쓰는 가속기의 간단한 모델은 다음과 같습니다.
 
@@ -134,7 +134,7 @@ $$
 
 ($f > 1$ 일 때). 말로 풀면, 데이터를 옮기는 비용을 갚을 만큼 일이 커야 합니다.
 
-> **단순화 (Simplification):** 실제 전송 시간은 데이터 양에 따라 달라지고, 데이터가 단계 사이에 가속기에 남아 있을 수도 있습니다. 이 모델은 작업을 시작하는 시간도 무시합니다.
+> **단순화 (Simplification):** 실제 전송 시간은 데이터 양에 따라 달라지고, 데이터가 단계 사이에 가속기에 남아 있을 수도 있습니다. 이 모델은 작업을 시작하는 시간도 무시합니다. 데이터를 옮기는 비용은 01-04 메모리와 대역폭에서 다시 다룹니다.
 
 ## 단계별 설명
 
@@ -167,6 +167,8 @@ $p = 0.9$ 라고 하겠습니다. $n = 4$ 이면 $0.1 + 0.9/4 = 0.325$ 이므로
 - "잔액을 이어서 계산합니다. 새 잔액은 이전 잔액에 다음 납입액을 더한 값입니다." 각 단계가 앞 단계를 필요로 합니다. 이렇게 쓰면 나눌 수 없습니다. (이런 문제 가운데 일부는 다른 방법으로 다시 짤 수 있습니다.)
 
 ## 기본 원리부터 구현하기
+
+> **참고:** 프로그램에는 00-02에서 다루지 않는 Python 문법이 있습니다. 02부(프로그래밍 기초, 02-01 파이썬 기초부터)를 아직 공부하지 않았다면 프로그램을 실행해 출력을 예상 출력과 비교하는 것으로 충분합니다. `ProcessPoolExecutor`, 리스트 슬라이싱, `if __name__ == "__main__":` 등을 지금 익힐 필요는 없습니다.
 
 ### 합을 여러 프로세스에 나누기
 
@@ -313,7 +315,7 @@ $0.02 + 0.015/10 = 0.0215$ 초로 0.015초보다 느립니다. $T_{\text{CPU}} >
 <details markdown="1">
 <summary>풀이 4</summary>
 
-조각 목록을 바꿉니다. 예를 들면 `pieces = [(i * 125, (i + 1) * 125) for i in range(8)]`입니다. `max_workers`는 4로 두어도 됩니다. 프로세스 네 개가 여덟 조각을 차례로 가져갑니다. 부분 합 목록은 항목이 여덟 개가 되고, 합친 결과는 그대로 332833500입니다.
+`pieces` 줄을 여덟 쌍으로 바꿉니다. `pieces = [(0, 125), (125, 250), (250, 375), (375, 500), (500, 625), (625, 750), (750, 875), (875, 1000)]`입니다. 같은 목록을 `[(i * 125, (i + 1) * 125) for i in range(8)]`로 짧게 쓸 수도 있습니다. `max_workers`는 4로 두어도 됩니다. 프로세스 네 개가 여덟 조각을 차례로 가져갑니다. 부분 합 목록은 항목이 여덟 개가 되고, 합친 결과는 그대로 332833500입니다.
 
 </details>
 
@@ -321,9 +323,9 @@ $0.02 + 0.015/10 = 0.0215$ 초로 0.015초보다 느립니다. $T_{\text{CPU}} >
 
 - Jouppi, N. P., Young, C., Patil, N., et al. (2017). In-datacenter performance analysis of a tensor processing unit. *Proceedings of the 44th Annual International Symposium on Computer Architecture*, 1–12. https://doi.org/10.1145/3079856.3080246 · https://arxiv.org/abs/1704.04760v1
   - Supports: TPU는 신경망 추론용 맞춤 칩이며 큰 8비트 행렬 곱셈 장치를 중심으로 만들어짐(초록과 2절).
-- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22)
-  - Supports: 멀티코어 프로세서(14장 도입부), 속도 향상비와 효율과 암달의 법칙(14.4절), Flynn 분류의 SIMD와 멀티코어(15장 도입부), 가속기, SIMT, 데이터 전송과 동기화에 따른 GPU 계산의 한계(15.1절).
-- Python Software Foundation. (n.d.). *Python 3.14 documentation: multiprocessing*. https://docs.python.org/3.14/library/multiprocessing.html
+- Matthews, S. J., Newhall, T., and Webb, K. C. (2020). *Dive into systems*. Dive into Systems, LLC. https://diveintosystems.org/book/index.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20260310083111/https://diveintosystems.org/book/index.html)
+  - Supports: 멀티코어 프로세서(14장 도입부), 속도 향상비와 효율과 암달의 법칙(14.4.1절), Flynn 분류의 SIMD와 멀티코어(15장 도입부), 가속기, SIMT, 데이터 전송과 동기화에 따른 GPU 계산의 한계(15.1절).
+- Python Software Foundation. (n.d.). *Python 3.14 documentation: multiprocessing*. https://docs.python.org/3.14/library/multiprocessing.html (accessed 2026-12-22) · [archived copy](https://web.archive.org/web/20261125070339/https://docs.python.org/3.14/library/multiprocessing.html)
   - Supports: 프로세스는 전역 인터프리터 잠금을 피함(Introduction), `if __name__ == "__main__"` 보호의 필요성("Programming guidelines" 절).
 
 ## 관련 장
