@@ -5,7 +5,7 @@
 FrilAI is a free, bilingual (Korean/English), community-driven textbook that teaches you to understand, implement, train, evaluate, optimize and deploy AI models yourself.
 
 > [!NOTE]
-> **Status: Phase 0 (foundation).** This repository currently holds the curriculum and the writing standards. No chapter has been written yet.
+> **Status: Phase 0 (foundation).** This repository currently holds the curriculum, the writing standards and a draft of chapter 00-02, whose code is not yet verified.
 
 ## Principles
 

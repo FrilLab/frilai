@@ -36,6 +36,20 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | learning-rate | learning rate | 학습률 | | 러닝 레이트 | 00-03 | |
 | overfitting | overfitting | 과적합 | | 오버피팅 | 05-05 | |
 | generalization | generalization | 일반화 | | | 00-02 | |
+| example | example | 예시 | | 샘플, 예제 (예제 also means an exercise) | 00-02 | |
+| label | label | 레이블 | | 라벨, 정답 | 00-02 | Also "response" in statistics. 라벨 is used for evidence labels. |
+| model | model | 모델 | | | 00-02 | |
+| prediction | prediction | 예측 | | | 00-02 | |
+| constant-predictor | constant predictor | 상수 예측기 | | | 00-02 | |
+| training-data | training data | 학습 데이터 | | 훈련 데이터 | 00-02 | |
+| held-out-data | held-out data | 평가용 데이터 | | 홀드아웃 데이터 | 00-02 | Examples not used to choose the model. |
+| mean-squared-error | mean squared error | 평균 제곱 오차 | MSE (mean squared error) | | 00-02 | |
+| baseline | baseline | 기준 모델 | | 베이스라인 | 00-02 | |
+| interpreter | interpreter | 인터프리터 | | 해석기 | 00-02 | |
+| terminal | terminal | 터미널 | | | 00-02 | |
+| script | script | 스크립트 | | | 00-02 | |
+| loop | loop | 반복문 | | 루프 | 00-02 | |
+| function | function | 함수 | | | 00-02 | Programming sense. |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | convolutional-neural-network | convolutional neural network | 합성곱 신경망 | CNN (convolutional neural network) | 컨볼루션 신경망 | 07-02 | |
 | attention | attention | 어텐션 | | 주의 집중 (not used) | 09-01 | |
