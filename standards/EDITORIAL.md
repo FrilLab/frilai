@@ -102,6 +102,7 @@ GitHub removes a backslash in front of ASCII punctuation before the math rendere
 - Do not put `|` inside math in a table cell.
 - A quote mark must not touch the dollar signs: GitHub then leaves the formula as raw text.
 - If an inline formula still renders wrongly, make it display math.
+- No `$$` blocks inside `<details>`: GitHub leaves them as raw text when the page also has inline math. In a solution, put the formula in its own paragraph as inline math, `$\displaystyle …$`.
 - Never use images of equations. Follow each new equation with a sentence in words.
 - Run the [render check](REVIEW.md#render-check) before asking for review.
 
