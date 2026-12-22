@@ -55,6 +55,11 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | loop | loop | 반복문 | | 루프 | 00-02 | |
 | function | function | 함수 | | | 00-02 | Programming sense. |
 | inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
+| parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
+| weight | weight | 가중치 | | | 00-03 | |
+| bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
+| update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
+| finite-difference | finite difference | 유한 차분 | | | 00-03 | |
 
 ### Part 01: Computing and Hardware
 

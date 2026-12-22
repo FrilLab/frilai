@@ -180,7 +180,7 @@ Rules:
 
 ## Builds
 
-Builds live inside their parts; [capstones](../CURRICULUM.md) combine them. All are planned, none exists yet.
+Builds live inside their parts; [capstones](../CURRICULUM.md) combine them. Which chapters exist is shown in [CURRICULUM.md](../CURRICULUM.md).
 
 | ID | Part | Build | Tier |
 |---|---|---|---|

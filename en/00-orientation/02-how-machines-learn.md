@@ -2,7 +2,7 @@
 
 [한국어](../../ko/00-orientation/02-how-machines-learn.md) · **English**
 
-[← 00-01 What is artificial intelligence?](01-what-is-ai.md) · [Part 00](README.md) · 00-03 A first learning algorithm →
+[← 00-01 What is artificial intelligence?](01-what-is-ai.md) · [Part 00](README.md) · [00-03 A first learning algorithm →](03-first-learning-algorithm.md)
 
 ## Learning objectives
 
@@ -420,7 +420,7 @@ To try it, replace `total = total + error * error` with `total = total + abs(err
 ## Related chapters
 
 - [00-01 What is artificial intelligence?](01-what-is-ai.md)
-- 00-03 A first learning algorithm
+- [00-03 A first learning algorithm](03-first-learning-algorithm.md)
 - 05-02 Linear regression (the full derivation of the update rule that 00-03 introduces)
 
-[← 00-01 What is artificial intelligence?](01-what-is-ai.md) · [Part 00](README.md) · 00-03 A first learning algorithm →
+[← 00-01 What is artificial intelligence?](01-what-is-ai.md) · [Part 00](README.md) · [00-03 A first learning algorithm →](03-first-learning-algorithm.md)

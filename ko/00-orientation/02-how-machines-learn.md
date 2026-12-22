@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/00-orientation/02-how-machines-learn.md)
 
-[← 00-01 인공지능이란 무엇인가](01-what-is-ai.md) · [00부](README.md) · 00-03 첫 번째 학습 알고리즘 →
+[← 00-01 인공지능이란 무엇인가](01-what-is-ai.md) · [00부](README.md) · [00-03 첫 번째 학습 알고리즘 →](03-first-learning-algorithm.md)
 
 ## 학습 목표
 
@@ -420,7 +420,7 @@ check 2 passed: held-out comparison with the baseline
 ## 관련 장
 
 - [00-01 인공지능이란 무엇인가](01-what-is-ai.md)
-- 00-03 첫 번째 학습 알고리즘
+- [00-03 첫 번째 학습 알고리즘](03-first-learning-algorithm.md)
 - 05-02 선형 회귀(00-03에서 소개하는 갱신 규칙의 전체 유도)
 
-[← 00-01 인공지능이란 무엇인가](01-what-is-ai.md) · [00부](README.md) · 00-03 첫 번째 학습 알고리즘 →
+[← 00-01 인공지능이란 무엇인가](01-what-is-ai.md) · [00부](README.md) · [00-03 첫 번째 학습 알고리즘 →](03-first-learning-algorithm.md)
