@@ -149,8 +149,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 | 02-03 | modules-and-environments | Modules and environments | 모듈과 실행 환경 | Virtual environments, packages, version pinning, OS differences. | 02-01 | planned | — | — |
 | 02-04 | algorithms-and-complexity | Algorithms and complexity | 알고리즘과 복잡도 | Big-O, searching, sorting, recursion, hashing. | 02-02 | planned | — | — |
 | 02-05 | numpy-arrays | NumPy arrays | NumPy 배열 | ndarray, dtypes, shapes, broadcasting, reduction axes, vectorization. | 02-02, 02-03 | planned | — | — |
-| 02-06 | debugging-and-testing | Debugging and testing | 디버깅과 테스트 | Tracebacks, debugger, assertions, `unittest`. | 02-01 | planned | — | — |
-| 02-07 | files-and-text-encoding | Files and text encoding | 파일과 문자 인코딩 | CSV, JSON, binary files; UTF-8, code points and Hangul normalization (NFC/NFD). | 02-02 | planned | — | — |
+| 02-06 | debugging-and-testing | Debugging and testing | 디버깅과 테스트 | Tracebacks, debugger, assertions, `unittest`. | 02-02 | draft | 2026-12-22 | — |
+| 02-07 | files-and-text-encoding | Files and text encoding | 파일과 문자 인코딩 | CSV, JSON, binary files; UTF-8, code points and Hangul normalization (NFC/NFD). | 02-02 | draft | 2026-12-22 | — |
 | 02-08 | performance-basics | Performance basics | 성능 기초 | Profiling, loops vs vectorization, memory use. | 02-05 | planned | — | — |
 
 ### 03 Mathematics for AI · AI를 위한 수학 (`03-mathematics`)

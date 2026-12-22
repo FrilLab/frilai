@@ -34,6 +34,8 @@
 
 - [02-01 파이썬 기초](02-programming/01-python-basics.md): 스크립트를 실행하고 값, 변수, 조건, 반복문, 함수를 사용합니다.
 - [02-02 파이썬 자료 구조](02-programming/02-python-data-structures.md): 리스트, 튜플, 딕셔너리, 집합에 여러 값을 담고, 두 이름이 객체 하나를 공유하는 경우를 알아봅니다.
+- [02-06 디버깅과 테스트](02-programming/06-debugging-and-testing.md): 트레이스백을 읽고 디버거를 사용하며 `unittest`로 테스트를 작성합니다.
+- [02-07 파일과 문자 인코딩](02-programming/07-files-and-text-encoding.md): 텍스트, CSV, JSON, 이진 파일을 저장하고 불러오며 한글을 정규화합니다.
 
 ### 03부: AI를 위한 수학
 

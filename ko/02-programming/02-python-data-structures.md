@@ -625,6 +625,6 @@ print(add_fixed("pear"))
 - 02-03 모듈과 실행 환경
 - 02-04 알고리즘과 복잡도
 - 02-05 NumPy 배열
-- 02-07 파일과 문자 인코딩
+- [02-07 파일과 문자 인코딩](07-files-and-text-encoding.md)
 
 [← 02-01 파이썬 기초](01-python-basics.md) · [02부](README.md) · 02-03 모듈과 실행 환경 →
