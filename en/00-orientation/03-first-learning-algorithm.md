@@ -2,7 +2,7 @@
 
 [한국어](../../ko/00-orientation/03-first-learning-algorithm.md) · **English**
 
-[← 00-02](02-how-machines-learn.md) · [Part index](README.md) · 00-04 →
+[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · 00-04 The AI landscape →
 
 ## Learning objectives
 
@@ -26,7 +26,9 @@ The only mathematics is arithmetic. The formulas for the update rule are given h
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer that runs Python 3.10 or later; a central processing unit (CPU) only | About 30 minutes of reading (an estimate). The program runs in well under a second | Nothing: the program downloads nothing |
 
-Use the Python setup from [00-02](02-how-machines-learn.md#set-up-open-a-terminal-and-check-python). Make a folder for this chapter in the same way, with `mkdir frilai-00-03` and then `cd frilai-00-03`.
+## Before you start
+
+Use the Python setup from [00-02](02-how-machines-learn.md#open-a-terminal-and-check-python). Make a folder for this chapter in the same way, with `mkdir frilai-00-03` and then `cd frilai-00-03`.
 
 ## Motivation and intuition
 
@@ -346,21 +348,21 @@ Lines that start with `#` are comments, as in 00-02.
 
 ## Solutions
 
-<details>
+<details markdown="1">
 <summary>Solution 1</summary>
 
 $w$ is how much the prediction rises when $x$ grows by 1. $b$ is the prediction at $x = 0$. The learning rate sets the size of each step. Only the training data change $w$ and $b$.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 2</summary>
 
 The predictions are 0.8 and 2.0, and the errors are 0.8 and 0. The slope for $w$ is 0.8 × 1 + 0 × 3 = 0.8, and the slope for $b$ is 0.8 + 0 = 0.8. So $w$ = 0.6 − 0.08 = 0.52 and $b$ = 0.2 − 0.08 = 0.12. The new errors are 0.64 and −0.32, so the training MSE is (0.4096 + 0.1024) / 2 = 0.256.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 3</summary>
 
 At $w = 0.01$ the errors are 0.01 and −1.97, so the loss is 1.9405. One-sided for $w$: (1.9405 − 2) / 0.01 = −5.95. At $w = -0.01$ the loss is 2.0605, so centered: (1.9405 − 2.0605) / 0.02 = −6.
@@ -371,24 +373,24 @@ The one-sided estimate is off by a small amount that shrinks with $h$. The cente
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 4</summary>
 
 $w$ = 0 − 0.2 × (−6) = 1.2 and $b$ = 0 − 0.2 × (−2) = 0.4. The errors are 1.6 and 2.0, so the training MSE is (2.56 + 4) / 2 = 3.28. It is larger than the starting value 2: the step went past the low point and too far up the other side.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 5</summary>
 
 $\bar{x}$ = 2 and $\bar{y}$ = 1. The top sum is (−1)(−1) + (1)(1) = 2 and the bottom sum is 1 + 1 = 2, so $w = 1$ and $b$ = 1 − 1 × 2 = −1. The MSE is the sum of squared errors divided by $n$. Dividing by the fixed number $n$ does not change which $w$ and $b$ give the smallest value.
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>Solution 6</summary>
 
-Add these lines to the end of `gradient_descent.py`. The function reuses `gradient` and `mean_squared_error`; `learning_rate` and `steps` keep their values, 0.1 and 500.
+Add these lines to the end of `gradient_descent.py`. The function reuses `gradient` and `mean_squared_error`; `learning_rate` and `steps` keep their values, 0.1 and 500. The new lines print their output after the earlier output.
 
 <!-- ci: continues -->
 ```python
@@ -417,8 +419,6 @@ print("held-out MSE of baseline", baseline_loss)
 assert line_loss < baseline_loss
 ```
 
-The new lines print the following after the earlier output.
-
 **Expected output**
 
 ```text
@@ -436,20 +436,16 @@ The fitted line is $\hat{y} = 1.6x + 1.1$. It predicts 3.5 and 5.1 for the held-
 
 - Goodfellow, I., Bengio, Y., and Courville, A. (2016). *Deep learning*. MIT Press. https://www.deeplearningbook.org/contents/numerical.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261123091413/https://www.deeplearningbook.org/contents/numerical.html)) · https://www.deeplearningbook.org/contents/guidelines.html (accessed 2026-12-22; [archived copy](https://web.archive.org/web/20261120134710/https://www.deeplearningbook.org/contents/guidelines.html))
   - Supports: gradient, gradient descent and the learning rate (Sec. 4.3, Eq. 4.5); a step that is too large can move uphill (Sec. 4.3.1, after Eq. 4.9); finite differences, the centered difference being more accurate, and the perturbation having to survive rounding (Sec. 11.5, Eqs. 11.5–11.7; the book's centered form uses $\pm h/2$).
-  - Verified: 2026-12-22, drafting AI agent, against the authors' web edition; the published-edition errata list showed no entry for these passages. The archived copies were not compared. A separate agent review (Sentinel) verified it.
 - James, G., Witten, D., Hastie, T., Tibshirani, R., and Taylor, J. (2023). *An introduction to statistical learning with applications in Python*. Springer. https://doi.org/10.1007/978-3-031-38747-0 · https://www.statlearning.com/
   - Supports: mean squared error and that the lowest training MSE does not guarantee the lowest test MSE (Sec. 2.2.1, Eqs. 2.5 and 2.6); least-squares line coefficients (Sec. 3.1.1, Eq. 3.4); the gradient descent update and that a small enough learning rate does not increase the objective (Sec. 10.7.1, Eqs. 10.26 and 10.27). Authors' free PDF, first printing, July 5, 2023.
-  - Verified: 2026-12-22, drafting AI agent, against the authors' PDF; Crossref showed no update notice for the DOI. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-a). *Python 3.14 documentation: Built-in functions*. https://docs.python.org/3.14/library/functions.html#round
   - Supports: `round` with a number of decimal places (entry `round`).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 - Python Software Foundation. (n.d.-b). *Python 3.14 documentation: The Python tutorial*. https://docs.python.org/3.14/tutorial/controlflow.html · https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: `range` (Sec. 4.3) and several values separated by commas forming a tuple that can be unpacked into names (Sec. 5.3).
-  - Verified: 2026-12-22, drafting AI agent, against the 3.14.11 documentation. A separate agent review (Sentinel) verified it.
 
 ## Related chapters
 
 - [00-02 How does a machine learn?](02-how-machines-learn.md)
 - 05-02 Linear regression (the full derivation of the update rule)
 
-[← 00-02](02-how-machines-learn.md) · [Part index](README.md) · 00-04 →
+[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · 00-04 The AI landscape →

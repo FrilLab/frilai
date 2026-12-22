@@ -4,44 +4,55 @@
 
 [← Project home](../README.md)
 
-> [!NOTE]
-> 00-01 and 00-02 are drafts; the code in 00-02 is verified on macOS only. Chapter titles below are listed without links until the chapter exists.
+## Parts and chapters
 
-## The pilot
+Every chapter, with its prerequisites and status, is listed in the [curriculum](../CURRICULUM.md).
 
-| ID | Chapter | What you will do | Status |
-|---|---|---|---|
-| 00-01 | [What is artificial intelligence?](00-orientation/01-what-is-ai.md) | Learn what AI, ML and DL mean, and what today's AI systems can and cannot do. | draft |
-| 00-02 | [How does a machine learn?](00-orientation/02-how-machines-learn.md) | Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data. | draft |
-| 00-03 | [A first learning algorithm](00-orientation/03-first-learning-algorithm.md) | Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs. | draft |
+### Part 00: Orientation
 
-The pilot uses only the Python standard library. After you install the interpreter, nothing else is downloaded: no packages and no data.
+[Part index](00-orientation/README.md)
 
-## Parts
+- [00-01 What is artificial intelligence?](00-orientation/01-what-is-ai.md): Learn what AI, ML and DL mean, and what today's AI systems can and cannot do.
+- [00-02 How does a machine learn?](00-orientation/02-how-machines-learn.md): Set up Python and the terminal, then choose a constant predictor by its training error and compare it with a baseline, declared in advance, on the same held-out data.
+- [00-03 A first learning algorithm](00-orientation/03-first-learning-algorithm.md): Fit a line by gradient descent in plain Python, then compare with that baseline on the same held-out inputs.
 
-Every chapter, with its prerequisites, is listed in the [curriculum](../CURRICULUM.md).
+Chapters 00-01 to 00-03 use only the Python standard library. After you install the interpreter, nothing else is downloaded: no packages and no data.
 
-| Part | Title |
-|---|---|
-| 00 | [Orientation](00-orientation/README.md) |
-| 01 | Computing and Hardware |
-| 02 | Programming Fundamentals |
-| 03 | Mathematics for AI |
-| 04 | Data and Datasets |
-| 05 | Classical Machine Learning |
-| 06 | Deep Learning Foundations |
-| 07 | Computer Vision |
-| 08 | Natural Language Processing |
-| 09 | Attention and Transformers |
-| 10 | Language Models |
-| 11 | Generative Models |
-| 12 | Model Training |
-| 13 | Reinforcement Learning |
-| 14 | Inference and AI Systems |
-| 15 | Applications and Deployment |
-| 16 | Evaluation, Safety and Responsible AI |
-| 17 | Research Methodology |
-| 18 | Capstone Projects |
+### Part 01: Computing and Hardware
+
+### Part 02: Programming Fundamentals
+
+### Part 03: Mathematics for AI
+
+### Part 04: Data and Datasets
+
+### Part 05: Classical Machine Learning
+
+### Part 06: Deep Learning Foundations
+
+### Part 07: Computer Vision
+
+### Part 08: Natural Language Processing
+
+### Part 09: Attention and Transformers
+
+### Part 10: Language Models
+
+### Part 11: Generative Models
+
+### Part 12: Model Training
+
+### Part 13: Reinforcement Learning
+
+### Part 14: Inference and AI Systems
+
+### Part 15: Applications and Deployment
+
+### Part 16: Evaluation, Safety and Responsible AI
+
+### Part 17: Research Methodology
+
+### Part 18: Capstone Projects
 
 Optional tracks `20`–`26` (C/C++, Rust, CUDA, WebGPU, edge AI, distributed systems, AI compilers) are reserved for after version 1.
 
