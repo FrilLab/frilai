@@ -2,7 +2,7 @@
 
 [한국어](../../ko/03-mathematics/02-vectors-and-matrices.md) · **English**
 
-[← 03-01 Notation and functions](01-notation-and-functions.md) · [Part 03](README.md) · 03-03 Matrix decompositions →
+[← 03-01 Notation and functions](01-notation-and-functions.md) · [Part 03](README.md) · [03-03 Matrix decompositions →](03-matrix-decompositions.md)
 
 ## Learning objectives
 
@@ -26,7 +26,7 @@ To run the code, use the setup in [00-02 How does a machine learn?](../00-orient
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 35 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed).
+The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -458,8 +458,8 @@ print(matvec(matmul(turn, mirror), a))
 
 - [03-01 Notation and functions](01-notation-and-functions.md)
 - 02-05 NumPy arrays
-- 03-03 Matrix decompositions
-- 03-04 Tensors
+- [03-03 Matrix decompositions](03-matrix-decompositions.md)
+- [03-04 Tensors](04-tensors.md)
 - 05-02 Linear regression
 
-[← 03-01 Notation and functions](01-notation-and-functions.md) · [Part 03](README.md) · 03-03 Matrix decompositions →
+[← 03-01 Notation and functions](01-notation-and-functions.md) · [Part 03](README.md) · [03-03 Matrix decompositions →](03-matrix-decompositions.md)

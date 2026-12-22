@@ -2,7 +2,7 @@
 
 **한국어** · [English](../../en/03-mathematics/02-vectors-and-matrices.md)
 
-[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · 03-03 행렬 분해 →
+[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · [03-03 행렬 분해 →](03-matrix-decompositions.md)
 
 ## 학습 목표
 
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | T0(Python 표준 라이브러리만 사용) | 아무 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽는 데 약 35분, 연습 문제는 별도. 프로그램은 거의 곧바로 끝남 | Python을 설치한 뒤에는 없음 |
 
-이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#준비-python-설치-필요한-경우만)를 따릅니다.
+이 프로그램에는 Python 3.12–3.14가 필요합니다. Python이 아직 없다면 [00-02의 설치 절차](../00-orientation/02-how-machines-learn.md#python-설치-필요한-경우만)를 따릅니다.
 
 ## 동기와 직관
 
@@ -458,8 +458,8 @@ print(matvec(matmul(turn, mirror), a))
 
 - [03-01 표기법과 함수](01-notation-and-functions.md)
 - 02-05 NumPy 배열
-- 03-03 행렬 분해
-- 03-04 텐서
+- [03-03 행렬 분해](03-matrix-decompositions.md)
+- [03-04 텐서](04-tensors.md)
 - 05-02 선형 회귀
 
-[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · 03-03 행렬 분해 →
+[← 03-01 표기법과 함수](01-notation-and-functions.md) · [03부](README.md) · [03-03 행렬 분해 →](03-matrix-decompositions.md)

@@ -26,7 +26,7 @@ To run the code, use the setup in [00-02 How does a machine learn?](../00-orient
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed).
+The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -243,9 +243,13 @@ def rounded(values):
     return [round(value, 4) + 0.0 for value in values]  # + 0.0 turns -0.0 into 0.0
 
 
+def fourth_power(x):
+    return (2 * x + 1) ** 4
+
+
 # rules for one variable, checked at x = 1
 checks = [
-    ("chain rule", lambda x: (2 * x + 1) ** 4, 216.0),
+    ("chain rule", fourth_power, 216.0),
     ("exp", math.exp, math.e),
     ("log", math.log, 1.0),
 ]
@@ -304,7 +308,38 @@ for step in range(2):
 **Expected output**
 
 ```text
+h 0.1 forward 12.61 central 12.01
+h 0.01 forward 12.0601 central 12.0001
+h 0.001 forward 12.006001 central 12.000001
+h 1e-15 forward 10.66
+chain rule 216.0 True
+exp 2.7183 True
+log 1.0 True
+gradient [2.0, 6.0] check True
+east 2.0
+north 6.0
+along gradient 6.3246
+against gradient -6.3246
+right angle 0.0
+theta [0.0, 0.0] loss 2.0 gradient [-6.0, -2.0] check True
+theta [0.6, 0.2] loss 0.32 gradient [0.8, 0.8] check True
 ```
+
+Some Python in this program may be new.
+
+| Code | Meaning |
+|---|---|
+| `forward(cube, 2.0, h)` | A function is passed to another function, which calls it as `f` |
+| `h=1e-5` | The value used when the caller gives no `h`; `1e-5` means $10^{-5}$ |
+| `list(point)` | A copy of the list |
+| `[... for value in values]` | A list built by a loop |
+| `zip(u, v)` | Walk two lists side by side |
+| `all(...)` | True if every item is true |
+| `sum(...)` | Add up all the items |
+| `directions.items()` | The pairs of name and value in the table `directions` |
+| `abs(x)` | The absolute value |
+
+The line with `h 1e-15` prints 10.66 where the true value is 12: rounding has taken over.
 
 A check at a few points can find a wrong formula. It cannot prove that a formula is right everywhere.
 
@@ -388,6 +423,9 @@ print(central(abs, 0.0, 0.001))
 **Expected output**
 
 ```text
+1.0
+-1.0
+0.0
 ```
 
 The slope is 1 from the right and −1 from the left. They differ, so no single derivative exists. The central difference averages them and reports 0, which hides the problem.
@@ -398,7 +436,7 @@ The slope is 1 from the right and −1 from the left. They differ, so no single 
 
 - Deisenroth, M. P., Faisal, A. A., and Ong, C. S. (2020). *Mathematics for machine learning*. Cambridge University Press. https://doi.org/10.1017/9781108679930 · https://mml-book.github.io/book/mml-book.pdf
   - Supports: the derivative as a limit and the sum, product and chain rules (Sec. 5.1); partial derivatives, gradients written as row vectors and the multivariate chain rule (Sec. 5.2); gradient descent in the direction of the negative gradient and the effect of the step size (Sec. 7.1). Free PDF, draft of 2024-01-15.
-- NIST. (2026). *Digital library of mathematical functions* (Release 1.2.9, Sec. 4.7). National Institute of Standards and Technology. https://dlmf.nist.gov/4.7
+- NIST. (2026). *Digital library of mathematical functions* (Release 1.2.9, Sec. 4.7). National Institute of Standards and Technology. https://dlmf.nist.gov/4.7 (accessed 2026-12-22; [archived copy of Release 1.2.8](https://web.archive.org/web/20261215152825/https://dlmf.nist.gov/4.7))
   - Supports: the derivatives of the natural logarithm and the exponential function (Eqs. 4.7.1 and 4.7.7).
 
 ## Related chapters

@@ -27,7 +27,7 @@ You need addition, subtraction, multiplication, division and powers such as $2^3
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 30 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed).
+The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 

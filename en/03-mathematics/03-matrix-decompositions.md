@@ -26,7 +26,7 @@ You need the formula for the roots of a quadratic equation, $\lambda^2 + p\lambd
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes almost at once | None after Python is installed |
 
-The program needs Python 3.12 to 3.14. If you still need Python, follow the [setup in 00-02](../00-orientation/02-how-machines-learn.md#set-up-install-python-only-if-needed).
+The program needs Python 3.12 to 3.14. If you still need Python, follow the [installation steps in 00-02](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
 
 ## Motivation and intuition
 
@@ -79,7 +79,7 @@ $\mathbf{D}$ has rank 1. Every output $\mathbf{D}\mathbf{x}$ is a multiple of $(
 
 ### Projection: the closest point
 
-Stand a stick in the sun at noon and look at its shadow on the ground. The shadow is the point of the ground that is closest to the tip of the stick, direction by direction. A projection does the same with vectors.
+Picture flat ground with the sun straight overhead. The shadow of the tip of a stick is the point of the ground closest to that tip. A projection does the same with vectors.
 
 Take a line through the origin in the direction of a vector $\mathbf{b}$ other than zero. The **orthogonal projection** of $\mathbf{x}$ onto this line is the point of the line closest to $\mathbf{x}$ (Deisenroth et al., 2020, Sec. 3.8.1):
 
@@ -166,7 +166,9 @@ $$
 \mathbf{A} = \sum_{i=1}^{r} \sigma_i \mathbf{u}_i \mathbf{v}_i^\top
 $$
 
-Each $\mathbf{u}_i \mathbf{v}_i^\top$ is a column times a row, a matrix of rank 1. Keeping only the first $k$ terms gives the closest matrix of rank at most $k$, in the sense of the next paragraph (the Eckart–Young theorem, Deisenroth et al., 2020, Sec. 4.6). The error, measured as the largest stretch of the difference, is $\sigma_{k+1}$. Small singular values therefore mark parts that can be dropped. This is the idea behind compressing data and behind low-rank methods for large models.
+Each $\mathbf{u}_i \mathbf{v}_i^\top$ is a column times a row, a matrix of rank 1. Keeping only the first $k$ terms gives the closest matrix of rank at most $k$, in the sense of the next paragraph (the Eckart–Young theorem, Deisenroth et al., 2020, Sec. 4.6).
+
+The error, measured as the largest stretch of the difference, is $\sigma_{k+1}$. Small singular values therefore mark parts that can be dropped. This is the idea behind compressing data and behind low-rank methods for large models.
 
 ## Step by step
 
@@ -259,8 +261,10 @@ def rank(matrix, tolerance=1e-10):
     for k in range(len(rows[0])):
         if found == len(rows):
             break
-        # the remaining row with the largest number in column k
-        best = max(range(found, len(rows)), key=lambda i: abs(rows[i][k]))
+        best = found  # the remaining row with the largest number in column k
+        for i in range(found + 1, len(rows)):
+            if abs(rows[i][k]) > abs(rows[best][k]):
+                best = i
         if abs(rows[best][k]) <= tolerance:
             continue  # nothing new in this column
         rows[found], rows[best] = rows[best], rows[found]
@@ -347,7 +351,33 @@ print("sum of pieces", [rounded(row) for row in total])
 **Expected output**
 
 ```text
+rank 1
+rank 2
+projection [2.0, 2.0] residual [1.0, -1.0]
+b dot residual 0.0
+weights [0.6667, 0.5]
+residual [-0.1667, 0.3333, -0.1667]
+X transposed times residual [0.0, 0.0]
+eigenvalues [3.0, 1.0]
+S v equals value times v: True
+S v equals value times v: True
+singular values [6.7082, 2.2361]
+first piece [[1.5, 1.5], [4.5, 4.5]]
+second piece [[1.5, -1.5], [-0.5, 0.5]]
+sum of pieces [[3.0, 0.0], [4.0, 5.0]]
 ```
+
+Some Python in this program is new since 03-02.
+
+| Code | Meaning |
+|---|---|
+| `[u_j * v_j for u_j, v_j in zip(u, v)]` | A list built by a loop: one item for each pair |
+| `sum(...)` | Add up all the items |
+| `zip(*matrix)` | `*` passes each row as a separate argument, so `zip` walks down the columns |
+| `row[:]` | A copy of the list `row` |
+| `continue`, `break` | Go to the next round of the loop; leave the loop |
+| `(a, b), (c, d) = matrix` | Name the four entries of a matrix with two rows |
+| `math.hypot(s, t)` | $\sqrt{s^2 + t^2}$ |
 
 The program prints each piece $\sigma_i \mathbf{u}_i \mathbf{v}_i^\top$, not $\mathbf{u}_i$ and $\mathbf{v}_i$ alone. Changing the sign of $\mathbf{v}_i$ also changes the sign of $\mathbf{u}_i$, and their product stays the same.
 
@@ -434,6 +464,8 @@ print(matmul(P, P))
 **Expected output**
 
 ```text
+[[0.5, 0.5], [0.5, 0.5]]
+[[0.5, 0.5], [0.5, 0.5]]
 ```
 
 </details>
