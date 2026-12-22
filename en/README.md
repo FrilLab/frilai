@@ -24,6 +24,11 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 ### Part 02: Programming Fundamentals
 
+[Part index](02-programming/README.md)
+
+- [02-01 Python basics](02-programming/01-python-basics.md): Run scripts and use values, variables, conditions, loops and functions.
+- [02-02 Python data structures](02-programming/02-python-data-structures.md): Keep many values in lists, tuples, dictionaries and sets, and see when two names share one object.
+
 ### Part 03: Mathematics for AI
 
 ### Part 04: Data and Datasets
