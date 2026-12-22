@@ -23,13 +23,15 @@
 
 | 등급 | 하드웨어 | 시간 | 내려받기 |
 |---|---|---|---|
-| T0(Python 표준 라이브러리만 사용) | Python 3.12–3.14를 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
+| T0(Python 표준 라이브러리만 사용) | Python 3.10 이상을 실행할 수 있는 컴퓨터, 중앙 처리 장치(central processing unit, CPU)만 사용 | 읽기와 연습 문제에 약 40분(추정) | Python 인터프리터만 |
 
-[00-02](../00-orientation/02-how-machines-learn.md#준비-터미널을-열고-python-확인하기)의 준비 과정에서 설정한 Python 3.14.11을 사용합니다. `mkdir frilai-02-02`와 `cd frilai-02-02`를 차례로 입력해 폴더를 만들고, 각 파일을 `python3 <파일 이름>`(Windows에서는 `py <파일 이름>`)으로 실행하십시오.
+## 시작하기 전에
+
+[00-02](../00-orientation/02-how-machines-learn.md#터미널을-열고-python-확인하기)의 Python 설정을 사용하십시오. `mkdir frilai-02-02`와 `cd frilai-02-02`를 차례로 입력해 폴더를 만들고, 각 파일을 `python3 <파일 이름>`(Windows에서는 `py <파일 이름>`)으로 실행하십시오.
 
 ## 동기와 직관
 
-변수 하나에는 값 하나가 담깁니다. 실제 작업에는 값이 아주 많습니다. 점수 수천 개, 단어 목록, 레이블별 개수 같은 것들입니다. **자료 구조(data structure)** 는 여러 값을 함께 보관하고 다시 꺼내 쓸 수 있게 하는 방법입니다.
+변수 하나에는 값 하나가 담깁니다. 실제 작업에는 값이 아주 많습니다. 점수 수천 개, 단어 목록, 레이블별 개수 같은 것들입니다. **자료 구조**(data structure)는 여러 값을 함께 보관하고 다시 꺼내 쓸 수 있게 하는 방법입니다.
 
 묻는 내용에 따라 알맞은 구조가 다릅니다.
 
@@ -80,6 +82,8 @@ print(colors)
 print(colors[1:3])  # 슬라이스: 인덱스 1부터 3 앞까지
 print(colors[:2])  # 처음부터
 print(colors[2:])  # 끝까지
+print(colors[::2])  # 하나 건너 하나씩
+print(colors[::-1])  # 간격 -1은 거꾸로 갑니다
 
 last = colors.pop()  # 마지막 항목을 꺼내서 돌려줍니다
 print(last, colors)
@@ -102,12 +106,16 @@ blue
 ['yellow', 'blue']
 ['red', 'yellow']
 ['blue', 'black']
+['red', 'blue']
+['black', 'blue', 'yellow', 'red']
 black ['red', 'yellow', 'blue']
 True
 [1, 2, 3]
 [3, 1, 2]
 [1, 2, 3]
 ```
+
+슬라이스는 `[start:stop:step]` 모양으로 씁니다. `start` 위치는 포함하고 `stop` 위치는 포함하지 않으며, `step`은 한 번에 몇 칸씩 옮길지를 정합니다(Python Software Foundation, n.d.-d). 셋 중 어느 것이든 생략할 수 있습니다. 따라서 `colors[::2]`는 하나 건너 하나씩 가져오고, `colors[::-1]`은 끝에서 처음으로 가면서 순서를 뒤집은 복사본을 만듭니다.
 
 슬라이스는 새 리스트를 만듭니다. `colors[10]`처럼 없는 인덱스를 사용하면 `IndexError`가 나며 프로그램이 멈춥니다.
 
@@ -136,6 +144,7 @@ for word, label in examples:  # 반복문에서 풀어 받기
 
 
 def smallest_and_largest(values):
+    # min과 max는 가장 작은 값과 가장 큰 값을 찾습니다
     return min(values), max(values)  # 튜플을 반환합니다
 
 
@@ -422,7 +431,7 @@ print(y)
 
 ## 기본 원리부터 구현하기
 
-텍스트를 다루는 프로그램은 흔히 **어휘 목록(vocabulary)** 을 만드는 것으로 시작합니다. 텍스트에 나오는 서로 다른 단어에 번호를 붙인 목록입니다. 다음 프로그램은 네 가지 구조를 모두 사용합니다. 문장은 지어낸 것입니다.
+텍스트를 다루는 프로그램은 흔히 **어휘 목록**(vocabulary)을 만드는 것으로 시작합니다. 텍스트에 나오는 서로 다른 단어에 번호를 붙인 목록입니다. 다음 프로그램은 네 가지 구조를 모두 사용합니다. 문장은 지어낸 것입니다.
 
 ```python
 sentences = [
@@ -600,7 +609,7 @@ print(add_fixed("pear"))
 - Python Software Foundation. (n.d.-c). *Python 3.14 documentation: Data structures*. https://docs.python.org/3.14/tutorial/datastructures.html
   - Supports: 리스트 메서드(5.1절), 튜플과 풀어 받기(5.3절), 집합(5.4절), 딕셔너리와 키로 쓸 수 있는 값(5.5절), `items`와 `enumerate`(5.6절), 순서 있는 모음의 항목별 비교(5.8절).
 - Python Software Foundation. (n.d.-d). *Python 3.14 documentation: Built-in types*. https://docs.python.org/3.14/builtins/stdtypes.html
-  - Supports: 딕셔너리가 삽입 순서를 유지한다는 점("Mapping Types — dict" 절).
+  - Supports: 간격을 지정하는 슬라이스("Common Sequence Operations" 절), 딕셔너리가 삽입 순서를 유지한다는 점("Mapping Types — dict" 절).
 - Python Software Foundation. (n.d.-e). *Python 3.14 documentation: Expressions*. https://docs.python.org/3.14/reference/expressions.html
   - Supports: 리스트, 집합, 딕셔너리 컴프리헨션("Displays for lists, sets and dictionaries" 절).
 - Python Software Foundation. (n.d.-f). *Python 3.14 documentation: copy — shallow and deep copy operations*. https://docs.python.org/3.14/library/copy.html

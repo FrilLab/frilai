@@ -4,8 +4,7 @@
 
 FrilAI는 AI 모델을 직접 이해하고, 구현하고, 학습시키고, 평가하고, 최적화하고, 배포하는 방법을 가르치는 무료 이중 언어(한국어/영어) 커뮤니티 교과서입니다.
 
-> [!NOTE]
-> **현재 상태: Phase 1(파일럿).** 커리큘럼과 집필 기준이 마련되어 있습니다. 00-01장과 00-02장은 초안이며, 00-02장의 코드는 macOS에서만 검증했습니다. 다른 장은 아직 작성되지 않았습니다.
+> **참고:** 이 책은 집필 중입니다. 장별 상태는 [커리큘럼](CURRICULUM.md)에서 볼 수 있습니다.
 
 ## 원칙
 
@@ -36,7 +35,7 @@ FrilAI는 AI 모델을 직접 이해하고, 구현하고, 학습시키고, 평�
 | [편집](standards/EDITORIAL.md) | 문체, 근거 라벨, 수식, 코드, 접근성 |
 | [용어](standards/TERMINOLOGY.md) | 이중 언어 용어집과 첫 사용 규칙 |
 | [참고 문헌](standards/REFERENCES.md) | 출처와 인용 확인 |
-| [재현성](standards/REPRODUCIBILITY.md) | 실행 환경, 검증 기록, 마일스톤 |
+| [재현성](standards/REPRODUCIBILITY.md) | 실행 환경, CI 코드 검사, 마일스톤 |
 | [리뷰](standards/REVIEW.md) | 승인 게이트와 심각도 |
 | [장 템플릿](standards/CHAPTER_TEMPLATE.md) | 두 언어의 장 구성 |
 
