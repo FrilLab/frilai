@@ -2,7 +2,7 @@
 
 [한국어](../../ko/00-orientation/03-first-learning-algorithm.md) · **English**
 
-[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · 00-04 The AI landscape →
+[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · [00-04 The AI landscape →](04-ai-landscape.md)
 
 ## Learning objectives
 
@@ -448,4 +448,4 @@ The fitted line is $\hat{y} = 1.6x + 1.1$. It predicts 3.5 and 5.1 for the held-
 - [00-02 How does a machine learn?](02-how-machines-learn.md)
 - 05-02 Linear regression (the full derivation of the update rule)
 
-[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · 00-04 The AI landscape →
+[← 00-02 How does a machine learn?](02-how-machines-learn.md) · [Part 00](README.md) · [00-04 The AI landscape →](04-ai-landscape.md)
