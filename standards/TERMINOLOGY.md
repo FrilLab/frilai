@@ -242,7 +242,22 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 
 ### Part 04: Data and Datasets
 
-No terms yet.
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| dataset | dataset | 데이터셋 | | 데이터 집합 | 04-01 |  |
+| population | population | 모집단 | |  | 04-01 | Statistics sense. |
+| sample | sample | 표본 | | 샘플 | 04-01 | Statistics sense: the part collected. For one data point the book says example, 예시. |
+| sampling-frame | sampling frame | 표집틀 | | 표본 추출틀 | 04-01 |  |
+| sampling-bias | sampling bias | 표집 편향 | |  | 04-01 |  |
+| simple-random-sample | simple random sample | 단순 무작위 표본 | |  | 04-01 |  |
+| stratified-sample | stratified sample | 층화 표본 | |  | 04-01 |  |
+| personal-data | personal data | 개인정보 | |  | 04-01 | Laws use their own definitions; PIPA's English term is personal information. |
+| consent | consent | 동의 | |  | 04-01 |  |
+| license | license | 라이선스 | | 이용허락 | 04-01 |  |
+| data-cleaning | data cleaning | 데이터 정제 | | 데이터 클리닝 | 04-02 |  |
+| missing-value | missing value | 결측값 | | 누락값 | 04-02 |  |
+| outlier | outlier | 이상값 | | 이상치, 특이값 | 04-02 |  |
+| duplicate-group | duplicate group | 중복 그룹 | |  | 04-02 |  |
 
 ### Part 05: Classical Machine Learning
 

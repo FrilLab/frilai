@@ -58,6 +58,11 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 ### Part 04: Data and Datasets
 
+[Part index](04-data/README.md)
+
+- [04-01 Data collection](04-data/01-data-collection.md): Choose a sample, keep to what people consented to, and record source and license while collecting.
+- [04-02 Data cleaning](04-data/02-data-cleaning.md): Check types and ranges, normalize text, group duplicates and report every change.
+
 ### Part 05: Classical Machine Learning
 
 ### Part 06: Deep Learning Foundations
