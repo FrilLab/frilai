@@ -18,7 +18,12 @@ async function render() {
     theme: isDark.value ? 'dark' : 'neutral',
     fontFamily: getComputedStyle(document.body).fontFamily
   })
-  svg.value = (await mermaid.render(id, text)).svg
+  // A wide diagram shrunk to a phone is unreadable: stop at 3/4 of its
+  // natural size and let the box scroll.
+  svg.value = (await mermaid.render(id, text)).svg.replace(
+    /max-width: ([\d.]+)px;/,
+    (style, width) => `${style} min-width: ${Math.round(width * 0.75)}px;`
+  )
 }
 
 onMounted(render)
