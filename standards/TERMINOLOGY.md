@@ -17,11 +17,13 @@ No authoritative Korean terminology source has been checked yet, so none is cite
 | Korean | 한국어 용어(English term, ABBR) | 합성곱 신경망(convolutional neural network, CNN) |
 | English | English term (ABBR) | convolutional neural network (CNN) |
 
-After first use, the abbreviation or short form is fine. Expand every abbreviation at first use, including AI and GPU. Add a new term to the glossary in the pull request that introduces it. IDs are kebab-case English.
+After first use, the abbreviation or short form is fine. Expand every abbreviation at first use, including AI and GPU. Add a new term to the glossary in the pull request that introduces it, in the section of the part whose chapter first introduces it. IDs are kebab-case English.
 
 ## Glossary
 
-Listed alternatives are recorded as alternatives, not as the preferred term. "Defined in" is a chapter ID in [CURRICULUM.md](../CURRICULUM.md).
+Listed alternatives are recorded as alternatives, not as the preferred term. "Defined in" is a chapter ID in [CURRICULUM.md](../CURRICULUM.md). There is one section per part, so that chapters drafted in parallel change different sections. IDs are unique across all sections. To add the first term of a part, replace "No terms yet." with a table that has the same columns as Part 00.
+
+### Part 00: Orientation
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
@@ -35,22 +37,9 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | hallucination | hallucination | 환각 | | | 00-01 | |
 | benchmark | benchmark | 벤치마크 | | | 00-01 | |
 | knowledge-base | knowledge base | 지식 베이스 | | | 00-01 | |
-| logistic-regression | logistic regression | 로지스틱 회귀 | | | 05-03 | |
-| perceptron | perceptron | 퍼셉트론 | | | 06-01 | |
-| backpropagation | back-propagation | 역전파 | | | 06-02 | |
-| transformer | Transformer | 트랜스포머 | | 변환기 (not used) | 09-04 | |
-| neural-network | neural network | 신경망 | NN (neural network) | 뉴럴 네트워크 | 06-01 | |
 | loss-function | loss function | 손실 함수 | | 비용 함수 (only when the source says "cost") | 00-02 | |
-| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
 | gradient-descent | gradient descent | 경사 하강법 | GD (gradient descent) | | 00-03 | |
-| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
 | learning-rate | learning rate | 학습률 | | 러닝 레이트 | 00-03 | |
-| parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
-| weight | weight | 가중치 | | | 00-03 | |
-| bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
-| update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
-| finite-difference | finite difference | 유한 차분 | | | 00-03 | |
-| overfitting | overfitting | 과적합 | | 오버피팅 | 05-05 | |
 | generalization | generalization | 일반화 | | | 00-02 | |
 | example | example | 예시 | | 샘플, 예제 (예제 also means an exercise) | 00-02 | |
 | label | label | 레이블 | | 라벨, 정답 | 00-02 | Also "response" in statistics. 라벨 is used for evidence labels. |
@@ -65,6 +54,27 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
 | function | function | 함수 | | | 00-02 | Programming sense. |
+| inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
+| parameter | parameter | 매개변수 | | 파라미터 | 00-03 | A number that training adjusts. |
+| weight | weight | 가중치 | | | 00-03 | |
+| bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
+| update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
+| finite-difference | finite difference | 유한 차분 | | | 00-03 | |
+
+### Part 01: Computing and Hardware
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+
+### Part 02: Programming Fundamentals
+
+No terms yet.
+
+### Part 03: Mathematics for AI
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | set | set | 집합 | | | 03-01 | |
 | element | element | 원소 | | | 03-01 | Member of a set. |
 | domain | domain | 정의역 | | | 03-01 | |
@@ -77,15 +87,107 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
 | norm | norm | 노름 | | 놈 | 03-02 | |
 | matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
+| gradient | gradient | 기울기 | | 그래디언트, 경사 | 03-05 | |
+| stochastic-gradient-descent | stochastic gradient descent | 확률적 경사 하강법 | SGD (stochastic gradient descent) | | 03-11 | |
+| linear-combination | linear combination | 선형 결합 | | 일차 결합 | 03-03 | |
+| linear-independence | linear independence | 선형 독립 | | 일차 독립 | 03-03 | |
+| matrix-rank | rank | 랭크 | | 계수 (also means coefficient) | 03-03 | Matrix sense. Not the order of a tensor. |
+| projection | projection | 사영 | | 투영 | 03-03 | Orthogonal projection is 직교 사영. |
+| residual | residual | 잔차 | | | 03-03 | |
+| least-squares | least squares | 최소제곱법 | | 최소자승법 | 03-03 | |
+| eigenvalue | eigenvalue | 고윳값 | | 고유치 | 03-03 | |
+| eigenvector | eigenvector | 고유벡터 | | | 03-03 | |
+| orthogonal-matrix | orthogonal matrix | 직교행렬 | | | 03-03 | |
+| singular-value-decomposition | singular value decomposition | 특잇값 분해 | SVD (singular value decomposition) | | 03-03 | |
+| singular-value | singular value | 특잇값 | | 특이값 | 03-03 | |
 | tensor | tensor | 텐서 | | | 03-04 | |
+| tensor-order | order (of a tensor) | 차수 | | 랭크 (not used for this) | 03-04 | The number of axes. |
+| axis | axis | 축 | | | 03-04 | |
+| contraction | contraction | 축약 | | | 03-04 | |
+| einstein-summation | Einstein summation notation | 아인슈타인 합 표기 | einsum (Einstein summation) | | 03-04 | |
+| derivative | derivative | 도함수 | | 미분 (differentiation) | 03-05 | |
+| partial-derivative | partial derivative | 편도함수 | | 편미분 (partial differentiation) | 03-05 | |
+| chain-rule | chain rule | 연쇄 법칙 | | | 03-05 | |
+
+### Part 04: Data and Datasets
+
+No terms yet.
+
+### Part 05: Classical Machine Learning
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| logistic-regression | logistic regression | 로지스틱 회귀 | | | 05-03 | |
+| overfitting | overfitting | 과적합 | | 오버피팅 | 05-05 | |
+
+### Part 06: Deep Learning Foundations
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| perceptron | perceptron | 퍼셉트론 | | | 06-01 | |
+| backpropagation | back-propagation | 역전파 | | | 06-02 | |
+| neural-network | neural network | 신경망 | NN (neural network) | 뉴럴 네트워크 | 06-01 | |
+
+### Part 07: Computer Vision
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | convolutional-neural-network | convolutional neural network | 합성곱 신경망 | CNN (convolutional neural network) | 컨볼루션 신경망 | 07-02 | |
-| attention | attention | 어텐션 | | 주의 집중 (not used) | 09-01 | |
+
+### Part 08: Natural Language Processing
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | tokenization | tokenization | 토큰화 | | 토크나이징 | 08-02 | |
 | byte-pair-encoding | byte pair encoding | 바이트 쌍 인코딩 | BPE (byte pair encoding) | | 08-02 | |
 | morpheme | morpheme | 형태소 | | | 08-03 | |
+
+### Part 09: Attention and Transformers
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
+| transformer | Transformer | 트랜스포머 | | 변환기 (not used) | 09-04 | |
+| attention | attention | 어텐션 | | 주의 집중 (not used) | 09-01 | |
+
+### Part 10: Language Models
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | large-language-model | large language model | 대규모 언어 모델 | LLM (large language model) | 거대 언어 모델 | 10-07 | |
+
+### Part 11: Generative Models
+
+No terms yet.
+
+### Part 12: Model Training
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 12-04 | |
 | low-rank-adaptation | low-rank adaptation | 저랭크 적응 | LoRA (low-rank adaptation) | | 12-06 | |
+
+### Part 13: Reinforcement Learning
+
+No terms yet.
+
+### Part 14: Inference and AI Systems
+
+No terms yet.
+
+### Part 15: Applications and Deployment
+
+| ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
+|---|---|---|---|---|---|---|
 | retrieval-augmented-generation | retrieval-augmented generation | 검색 증강 생성 | RAG (retrieval-augmented generation) | | 15-03 | |
-| inference | inference | 추론 | | | 00-04 | Also means statistical inference; disambiguate in 03-08. |
-| graphics-processing-unit | graphics processing unit | 그래픽 처리 장치 | GPU (graphics processing unit) | | 01-03 | |
+
+### Part 16: Evaluation, Safety and Responsible AI
+
+No terms yet.
+
+### Part 17: Research Methodology
+
+No terms yet.
+
+### Part 18: Capstone Projects
+
+No terms yet.
