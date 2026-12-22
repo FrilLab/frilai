@@ -24,6 +24,11 @@
 
 ### 02부: 프로그래밍 기초
 
+[02부 목차](02-programming/README.md)
+
+- [02-01 파이썬 기초](02-programming/01-python-basics.md): 스크립트를 실행하고 값, 변수, 조건, 반복문, 함수를 사용합니다.
+- [02-02 파이썬 자료 구조](02-programming/02-python-data-structures.md): 리스트, 튜플, 딕셔너리, 집합에 여러 값을 담고, 두 이름이 객체 하나를 공유하는 경우를 알아봅니다.
+
 ### 03부: AI를 위한 수학
 
 [03부 목차](03-mathematics/README.md)
