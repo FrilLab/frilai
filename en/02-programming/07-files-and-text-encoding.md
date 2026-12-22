@@ -10,7 +10,7 @@ After this chapter you will be able to:
 
 - write and read a text file with an explicit encoding and line ending
 - tell characters, code points and bytes apart, and encode and decode UTF-8
-- save and load records as CSV and JSON
+- save and load records as comma-separated values (CSV) and JavaScript Object Notation (JSON)
 - write and read a binary file
 - explain why two Hangul strings that look the same can differ, and normalize them
 
@@ -78,7 +78,7 @@ cherry
 
 `rstrip("\n")` removes the newline at the end of a line. The mode `"w"` creates the file, or **erases** it if it exists. `"a"` appends and `"r"` reads.
 
-The function `enumerate`, from 02-02, can also start counting at another number: `enumerate(items, start=1)`.
+The function `enumerate`, from [02-02](02-python-data-structures.md), can also start counting at another number: `enumerate(items, start=1)`.
 
 Two arguments deserve a habit:
 
@@ -108,7 +108,7 @@ windows.txt b'a\r\nb\r\n'
 > **Definition: code point**
 > A code point is a number that the Unicode standard uses for a character or other unit of text. Code points run from 0 to 10FFFF in base 16, and are written like `U+D55C` (Unicode Consortium, 2024).
 
-A Python string is a sequence of code points (Python Software Foundation, n.d.-c). `ord` gives the code point of a character and `chr` does the reverse. Save this as `code_points.py`. The first line makes printing Korean work the same way on every system (Python Software Foundation, n.d.-d).
+A Python string is a sequence of code points (Python Software Foundation, n.d.-c). `ord` gives the code point of a character and `chr` does the reverse. Save this as `code_points.py`. The `import` and `reconfigure` lines at the top make printing Korean work the same way on every system (Python Software Foundation, n.d.-d).
 
 ```python
 import sys
@@ -132,12 +132,14 @@ A 65 U+0041
 한 A
 ```
 
+Inside a string, `\u` followed by four base-16 digits, or `\U` followed by eight, stands for the character with that code point: `"\uac00"` is `가`.
+
 `f"{number:04X}"` writes a number in base 16 with at least four digits.
 
 ### UTF-8
 
 > **Definition: character encoding and UTF-8**
-> A character encoding is a rule for turning code points into bytes and back. UTF-8 is an encoding that uses 1 to 4 bytes for each code point, and encodes the code points 0 to 127 as the same single bytes as ASCII (American Standard Code for Information Interchange) (Yergeau, 2003).
+> A character encoding is a rule for turning code points into bytes and back. UTF-8 (UTF stands for Unicode Transformation Format) is an encoding that uses 1 to 4 bytes for each code point, and encodes the code points 0 to 127 as the same single bytes as ASCII (American Standard Code for Information Interchange) (Yergeau, 2003).
 
 | Code points | Bytes | Examples |
 |---|---|---|
@@ -407,7 +409,7 @@ print(len({unicodedata.normalize("NFC", w) for w in words}))
 1
 ```
 
-A letter written on its own, such as `ㄱ` (U+3131), is a third kind, called a compatibility jamo. NFC and NFD leave it as it is. The forms NFKC and NFKD also replace compatibility characters (Unicode Consortium, 2026), which changes more than you may want, so use them only on purpose.
+A letter written on its own, such as `ㄱ` (U+3131), is a third kind, called a compatibility jamo. NFC and NFD leave it as it is. The forms NFKC and NFKD (Normalization Forms KC and KD, where K marks compatibility) also replace compatibility characters (Unicode Consortium, 2026), which changes more than you may want, so use them only on purpose.
 
 ## Mathematical foundations
 
