@@ -5,19 +5,28 @@ export function queryTokens(text) {
   return text.normalize('NFC').split(/[\n\r\p{Z}\p{P}]+/u).filter(Boolean)
 }
 
-// Korean compounds are often written without spaces (경사하강법), so every
-// Hangul word is also indexed from each later syllable; prefix search then
-// finds 하강 inside it.
+// Korean compounds are written with or without spaces (경사 하강법, 경사하강법).
+// Neighbouring Hangul words are also indexed joined, in twos and threes, so an
+// unspaced query finds spaced text. Every Hangul word is indexed from each
+// later syllable too, so prefix search finds 하강 inside 경사하강법.
 export function indexTokens(text) {
-  return text
-    .normalize('NFC')
-    .split(/[\n\r\p{Z}\p{P}]+/u)
-    .filter(Boolean)
-    .flatMap((word) => {
-      const tokens = [word]
-      for (let i = 1; i < word.length - 1; i++) {
-        if (/\p{Script=Hangul}/u.test(word[i])) tokens.push(word.slice(i))
+  const hangul = /\p{Script=Hangul}/u
+  const tokens = []
+  // Words are never joined across punctuation or a line break.
+  for (const phrase of text.normalize('NFC').split(/[\n\r\p{P}]+/u)) {
+    const words = phrase.split(/\p{Z}+/u).filter(Boolean)
+    words.forEach((word, i) => {
+      tokens.push(word)
+      for (let j = 1; j < word.length - 1; j++) {
+        if (hangul.test(word[j])) tokens.push(word.slice(j))
       }
-      return tokens
+      let joined = word
+      for (const next of words.slice(i + 1, i + 3)) {
+        if (!hangul.test(joined) || !hangul.test(next)) break
+        joined += next
+        tokens.push(joined)
+      }
     })
+  }
+  return tokens
 }
