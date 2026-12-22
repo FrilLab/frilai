@@ -103,7 +103,7 @@
 |---|---|---|
 | 1950 | Alan Turing이 "기계는 생각할 수 있는가?"라는 질문을 "모방 게임"에 바탕을 둔 시험으로 바꿉니다. 질문자가 글로 된 답만으로 기계와 사람을 구별할 수 있는지 묻는 것입니다. | Turing (1950) |
 | 1955 | 다트머스 제안서가 "artificial intelligence"라는 이름을 쓰고 1956년 여름의 연구를 계획합니다. | McCarthy et al. (2006) |
-| 1958 | 인공 뉴런 하나를 학습시키는 초기 모델인 Rosenblatt의 퍼셉트론 | Goodfellow et al. (2016) |
+| 1958 | Rosenblatt의 퍼셉트론은 인공 뉴런 하나를 학습시키는 초기 모델입니다. | Goodfellow et al. (2016) |
 | 1986 | Rumelhart와 동료들의 연구가 학습에 쓰는 방법인 역전파(back-propagation)를 신경망에 적용합니다. | Goodfellow et al. (2016) |
 | 1990년대 중반 | 비현실적인 약속이 있었고 다른 ML 방법이 발전하면서 신경망에 대한 관심이 줄어듭니다. | Goodfellow et al. (2016) |
 | 1997 | Deep Blue가 체스 세계 챔피언을 이깁니다. | Goodfellow et al. (2016) |
@@ -195,28 +195,28 @@
 
 - Bengio, Y. (Chair), et al. (2026). *International AI Safety Report 2026*. Research series number DSIT 2026/001. https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261214225445/https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf))
   - Supports: 범용 AI의 능력과 한계, "jagged" 능력과 "evaluation gap"에 대한 보고 내용(§1.2, Key information, p. 26, Table 1.4, p. 27), 환각(p. 29), 언어에 따른 성능 차이(§1.2, p. 30).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 보고서 PDF와 대조.
+  - Verified: 2026-12-22, drafting AI agent, against the report PDF.
 - Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep Learning*. MIT Press. https://www.deeplearningbook.org/contents/intro.html (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261219123925/https://www.deeplearningbook.org/contents/intro.html))
   - Supports: 형식 규칙으로 다루는 과제, Deep Blue, 직접 입력한 지식 베이스(Ch. 1, p. 2), 머신러닝과 AI 안에서의 딥러닝의 포함 관계(p. 8, Figure 1.4, p. 9), 머신러닝의 예인 로지스틱 회귀와 스팸 필터(p. 3), 가장자리에서 물체의 부분으로 이어지는 계층적 특징(pp. 5–6, Figure 1.2), 신경망 연구의 물결, 퍼셉트론, 생물학적 영감(§1.2.1, p. 13, Figure 1.7), 역전파, 1990년대 중반의 쇠퇴, 2006년부터의 물결(§1.2.1, pp. 17–18).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 저자들의 온라인판과 대조.
+  - Verified: 2026-12-22, drafting AI agent, against the authors' online edition.
 - Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems 25*. https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
   - Supports: GPU를 사용한 심층 신경망 학습과 저자가 보고한 ILSVRC-2012 top-5 오류율(Abstract, p. 1, Table 2).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 학회 논문집 PDF와 대조.
-- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. *AI Magazine, 27*(4), 12–14. https://doi.org/10.1609/aimag.v27i4.1904
+  - Verified: 2026-12-22, drafting AI agent, against the proceedings PDF.
+- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (2006). A proposal for the Dartmouth summer research project on artificial intelligence, August 31, 1955. *AI Magazine, 27*(4), 12–14. https://doi.org/10.1609/aimag.v27i4.1904 · https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904
   - Supports: 명칭, 1956년 여름 연구 계획, 추측(p. 12).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 출판사 PDF와 대조.
-- Mitchell, T. M. (1997). *Machine Learning*. McGraw-Hill. http://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261206080547/https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf))
+  - Verified: 2026-12-22, drafting AI agent, against the publisher PDF, retrieved from the open-access article page.
+- Mitchell, T. M. (1997). *Machine Learning*. McGraw-Hill. https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf (accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261206080547/https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf))
   - Supports: 경험으로부터의 학습 정의(§1.1, p. 2).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 저자 사이트의 사본과 대조.
+  - Verified: 2026-12-22, drafting AI agent, against the copy on the author's site.
 - Tabassi, E. (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
   - Supports: AI 시스템의 정의(p. 1).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, NIST PDF 및 DOI 기록과 대조.
-- Turing, A. M. (1950). Computing machinery and intelligence. *Mind, LIX*(236), 433–460. https://doi.org/10.1093/mind/LIX.236.433 (text read in this [course-hosted copy](https://courses.cs.umbc.edu/471/papers/turing.pdf), accessed 2026-12-22; [archived snapshot](https://web.archive.org/web/20261218172659/https://courses.cs.umbc.edu/471/papers/turing.pdf))
-  - Supports: "Can machines think?"라는 질문을 모방 게임으로 바꾼 것(§1).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, 강의 사이트에 올라온 전사본과 대조, 서지 정보는 DOI 기록과 대조. 출판사 본문은 가져오지 않았습니다.
-- Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. *Advances in Neural Information Processing Systems 30*. arXiv:1706.03762v7. https://arxiv.org/abs/1706.03762v7
+  - Verified: 2026-12-22, drafting AI agent, against the NIST PDF and DOI record.
+- Turing, A. M. (1950). Computing machinery and intelligence. *Mind, LIX*(236), 433–460. https://doi.org/10.1093/mind/LIX.236.433 · [Internet Archive scan of the October 1950 issue](https://archive.org/details/sim_mind_1950-10_59_236) (accessed 2026-12-22)
+  - Supports: "Can machines think?"라는 질문을 모방 게임으로 바꾼 것(§1, pp. 433–434).
+  - Verified: 2026-12-22, drafting AI agent, against the Internet Archive scan of *Mind* Vol. 59, No. 236 (pp. 433–434); metadata against the DOI record.
+- Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention is all you need. *Advances in Neural Information Processing Systems 30*. arXiv:1706.03762v7. https://proceedings.neurips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html · https://arxiv.org/abs/1706.03762v7
   - Supports: 어텐션에 바탕을 두고 기계 번역으로 평가한 트랜스포머(Abstract).
-  - Verified: 2026-12-22, 초안 작성 AI 에이전트, arXiv v7과 대조.
+  - Verified: 2026-12-22, drafting AI agent, against arXiv v7 and the NeurIPS proceedings PDF.
 
 ## 관련 장
 
