@@ -26,7 +26,7 @@ Every chapter, with its prerequisites, is listed in the [curriculum](../CURRICUL
 | 00 | [Orientation](00-orientation/README.md) |
 | 01 | Computing and Hardware |
 | 02 | Programming Fundamentals |
-| 03 | Mathematics for AI |
+| 03 | [Mathematics for AI](03-mathematics/README.md) |
 | 04 | Data and Datasets |
 | 05 | Classical Machine Learning |
 | 06 | Deep Learning Foundations |

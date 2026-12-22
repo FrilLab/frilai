@@ -60,6 +60,18 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | script | script | 스크립트 | | | 00-02 | |
 | loop | loop | 반복문 | | 루프 | 00-02 | |
 | function | function | 함수 | | | 00-02 | Programming sense. |
+| set | set | 집합 | | | 03-01 | |
+| element | element | 원소 | | | 03-01 | Member of a set. |
+| domain | domain | 정의역 | | | 03-01 | |
+| codomain | codomain | 공역 | | | 03-01 | The range (치역) is the set of outputs that occur. |
+| logarithm | logarithm | 로그 | | 대수 | 03-01 | |
+| scalar | scalar | 스칼라 | | | 03-02 | |
+| vector | vector | 벡터 | | | 03-02 | |
+| matrix | matrix | 행렬 | | 매트릭스 | 03-02 | |
+| transpose | transpose | 전치 | | | 03-02 | |
+| dot-product | dot product | 내적 | | 점곱, 스칼라곱 (스칼라 곱 here means multiplying by a scalar) | 03-02 | 내적 also renders the more general "inner product". |
+| norm | norm | 노름 | | 놈 | 03-02 | |
+| matrix-multiplication | matrix multiplication | 행렬 곱셈 | | | 03-02 | Not the elementwise product (원소별 곱). |
 | tensor | tensor | 텐서 | | | 03-04 | |
 | convolutional-neural-network | convolutional neural network | 합성곱 신경망 | CNN (convolutional neural network) | 컨볼루션 신경망 | 07-02 | |
 | attention | attention | 어텐션 | | 주의 집중 (not used) | 09-01 | |

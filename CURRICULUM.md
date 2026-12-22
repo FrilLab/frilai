@@ -156,8 +156,8 @@ The shortest route to the core graduation project. It needs no chapter from part
 
 | ID | Slug | Title | 제목 | Scope | Prerequisites | Status | Parity | Reviewed |
 |---|---|---|---|---|---|---|---|---|
-| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01 | planned | — | — |
-| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 03-01 | planned | — | — |
+| 03-01 | notation-and-functions | Notation and functions | 표기법과 함수 | Sets, functions, summation, indexing, logarithms; the book's notation table. | 00-01 | draft | — | — |
+| 03-02 | vectors-and-matrices | Vectors and matrices | 벡터와 행렬 | Vectors, matrices, products, norms, geometric meaning. | 03-01 | draft | — | — |
 | 03-03 | matrix-decompositions | Matrix decompositions | 행렬 분해 | Rank, eigendecomposition, SVD, projections, least squares. | 03-02 | planned | — | — |
 | 03-04 | tensors | Tensors | 텐서 | N-dimensional arrays, shapes, contractions, einsum notation. | 03-02 | planned | — | — |
 | 03-05 | derivatives-and-gradients | Derivatives and gradients | 도함수와 기울기 | Derivatives, partial derivatives, gradients, chain rule. | 03-02 | planned | — | — |
