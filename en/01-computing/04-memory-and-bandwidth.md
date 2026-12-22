@@ -173,7 +173,7 @@ A dot product multiplies two vectors element by element and adds up the results.
 
 ### The roofline as a program
 
-This program applies the model to the four calculations above.
+This program applies the model to the four calculations above. Save it as `roofline.py`.
 
 ```python
 def attainable(flops, bytes_moved, peak_flops, bandwidth):
@@ -217,7 +217,7 @@ A language model produces text one **token** at a time. A token is a small piece
 
 > **Simplification:** We count only the weights and only 2 FLOP per weight. We ignore the other data a model stores while it generates, and we assume that the weights are read once for all requests handled together (the *batch*). Chapters in Parts 09 and 14 look at this in detail.
 
-The example model has 1 billion weights of 2 bytes each ([fp16](02-number-representation.md)).
+The example model has 1 billion weights of 2 bytes each ([fp16](02-number-representation.md)). Save this program as `token_time.py`.
 
 ```python
 def step_time(parameters, bytes_each, batch, peak_flops, bandwidth):
@@ -260,7 +260,7 @@ Gholami et al. (2024) report that, over the 20 years they studied, peak arithmet
 
 A [cache](01-how-computers-work.md) copies data from memory in blocks called **cache lines**. A program that uses all the numbers in a line before moving on gets the most from each transfer (Matthews et al., 2020).
 
-The program below does not measure time. It counts how often a small imaginary cache has to fetch a line, when visiting a 64 × 64 table of numbers in two orders.
+The program below does not measure time. It counts how often a small imaginary cache has to fetch a line, when visiting a 64 × 64 table of numbers in two orders. Save it as `cache_sim.py`.
 
 ```python
 from collections import OrderedDict

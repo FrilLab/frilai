@@ -173,7 +173,7 @@ $n = 1000$ 이고 모든 수는 4바이트입니다.
 
 ### 루프라인을 프로그램으로
 
-이 프로그램은 위의 네 계산에 모델을 적용합니다.
+이 프로그램은 위의 네 계산에 모델을 적용합니다. `roofline.py`로 저장합니다.
 
 ```python
 def attainable(flops, bytes_moved, peak_flops, bandwidth):
@@ -217,7 +217,7 @@ matrix-matrix   166.667 FLOP/byte  1000.0 GFLOP/s compute
 
 > **단순화 (Simplification):** 가중치만 세고, 가중치당 2 FLOP만 셉니다. 생성하는 동안 모델이 저장하는 다른 데이터는 무시하며, 함께 처리하는 요청 묶음(*배치*, batch) 전체가 가중치를 한 번만 읽는다고 가정합니다. 09부와 14부의 장에서 자세히 다룹니다.
 
-예시 모델은 2바이트([fp16](02-number-representation.md)) 가중치 10억 개를 가집니다.
+예시 모델은 2바이트([fp16](02-number-representation.md)) 가중치 10억 개를 가집니다. 이 프로그램을 `token_time.py`로 저장합니다.
 
 ```python
 def step_time(parameters, bytes_each, batch, peak_flops, bandwidth):
@@ -260,7 +260,7 @@ Gholami et al.(2024)은 조사한 20년 동안 서버 하드웨어의 최대 연
 
 [캐시](01-how-computers-work.md)는 메모리에서 **캐시 라인**(cache line)이라는 묶음 단위로 데이터를 복사합니다. 한 라인의 수를 모두 쓴 뒤에 다음으로 넘어가는 프로그램이 전송 한 번의 효과를 가장 크게 얻습니다(Matthews et al., 2020).
 
-아래 프로그램은 시간을 재지 않습니다. 64 × 64 수 표를 두 가지 순서로 방문할 때 작은 가상의 캐시가 라인을 몇 번 가져와야 하는지 셉니다.
+아래 프로그램은 시간을 재지 않습니다. 64 × 64 수 표를 두 가지 순서로 방문할 때 작은 가상의 캐시가 라인을 몇 번 가져와야 하는지 셉니다. `cache_sim.py`로 저장합니다.
 
 ```python
 from collections import OrderedDict
