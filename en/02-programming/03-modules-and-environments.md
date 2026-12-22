@@ -397,6 +397,6 @@ True
 - [02-02 Python data structures](02-python-data-structures.md)
 - [02-04 Algorithms and complexity](04-algorithms-and-complexity.md)
 - [02-05 NumPy arrays](05-numpy-arrays.md)
-- 02-06 Debugging and testing
+- [02-06 Debugging and testing](06-debugging-and-testing.md)
 
 [← 02-02 Python data structures](02-python-data-structures.md) · [Part 02](README.md) · [02-04 Algorithms and complexity →](04-algorithms-and-complexity.md)

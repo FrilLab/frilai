@@ -701,7 +701,7 @@ print(result.testsRun, result.wasSuccessful())
 ## 관련 장
 
 - [02-01 파이썬 기초](01-python-basics.md)
-- 02-03 모듈과 실행 환경
+- [02-03 모듈과 실행 환경](03-modules-and-environments.md)
 - [02-07 파일과 문자 인코딩](07-files-and-text-encoding.md)
 
 ← 02-05 NumPy 배열 · [02부](README.md) · [02-07 파일과 문자 인코딩 →](07-files-and-text-encoding.md)

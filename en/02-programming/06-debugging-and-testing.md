@@ -701,7 +701,7 @@ print(result.testsRun, result.wasSuccessful())
 ## Related chapters
 
 - [02-01 Python basics](01-python-basics.md)
-- 02-03 Modules and environments
+- [02-03 Modules and environments](03-modules-and-environments.md)
 - [02-07 Files and text encoding](07-files-and-text-encoding.md)
 
 ← 02-05 NumPy arrays · [Part 02](README.md) · [02-07 Files and text encoding →](07-files-and-text-encoding.md)

@@ -2,7 +2,7 @@
 
 [한국어](../../ko/02-programming/05-numpy-arrays.md) · **English**
 
-[← 02-04 Algorithms and complexity](04-algorithms-and-complexity.md) · [Part 02](README.md) · 02-06 Debugging and testing →
+[← 02-04 Algorithms and complexity](04-algorithms-and-complexity.md) · [Part 02](README.md) · [02-06 Debugging and testing →](06-debugging-and-testing.md)
 
 ## Learning objectives
 
@@ -612,4 +612,4 @@ print(np.abs(points.reshape(3, 1) - points))
 - [02-08 Performance basics](08-performance-basics.md)
 - 03-02 Vectors and matrices
 
-[← 02-04 Algorithms and complexity](04-algorithms-and-complexity.md) · [Part 02](README.md) · 02-06 Debugging and testing →
+[← 02-04 Algorithms and complexity](04-algorithms-and-complexity.md) · [Part 02](README.md) · [02-06 Debugging and testing →](06-debugging-and-testing.md)
