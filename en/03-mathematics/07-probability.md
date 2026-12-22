@@ -25,6 +25,8 @@ After this chapter you will be able to:
 |---|---|---|---|
 | T0 (Python standard library only) | Any computer, CPU (central processing unit) only | About 40 minutes of reading, plus exercises; the program finishes within a few seconds | None after Python is installed |
 
+The program needs Python 3.10 or later.
+
 ## Before you start
 
 To run the code, use the setup in [00-02 How does a machine learn?](../00-orientation/02-how-machines-learn.md#open-a-terminal-and-check-python). If you still need Python, follow [its installation steps](../00-orientation/02-how-machines-learn.md#install-python-only-if-needed).
