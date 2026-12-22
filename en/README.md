@@ -22,6 +22,12 @@ Chapters 00-01 to 00-03 use only the Python standard library. After you install 
 
 ### Part 01: Computing and Hardware
 
+[Part index](01-computing/README.md)
+
+- [01-01 How computers work](01-computing/01-how-computers-work.md): See how the CPU, memory, storage and the operating system run a program.
+- [01-02 Number representation](01-computing/02-number-representation.md): See how integers and floating-point numbers are stored as bits, and preview fp16, bf16 and int8.
+- [01-03 Parallelism and accelerators](01-computing/03-parallelism-and-accelerators.md): Learn when SIMD, several cores, GPUs and NPUs help, and when they do not.
+
 ### Part 02: Programming Fundamentals
 
 [Part index](02-programming/README.md)
