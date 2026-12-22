@@ -165,11 +165,9 @@ Larger topics, such as running a language model on a laptop, may need more. Trea
 
 So a valid order is 00-01 → 00-02 → 00-03 → 02-01 → 02-02 → 03-01 → 03-07 → 03-09.
 
-A chapter can have two direct prerequisites, and then the chain splits. 02-05 (NumPy arrays) needs 02-02 and 02-03. Both lead back to 02-01, which needs 00-03, then 00-02, then 00-01. A valid order is:
+A chapter can have two direct prerequisites, and then the chain splits. Here 03-07 needs both 02-02 and 03-01, and neither needs the other. So 03-01 can also come right after 00-02, which gives a second valid order:
 
-00-01 → 00-02 → 00-03 → 02-01 → 02-02 → 02-03 → 02-05
-
-02-02 and 02-03 could be swapped, because neither needs the other.
+00-01 → 00-02 → 03-01 → 00-03 → 02-01 → 02-02 → 03-07 → 03-09
 
 ## Common mistakes
 
@@ -208,7 +206,7 @@ A chapter can have two direct prerequisites, and then the chain splits. 02-05 (N
 <details markdown="1">
 <summary>Solution 2</summary>
 
-04-03 needs 02-05, 04-01 and 04-02. 02-05 needs 02-02 and 02-03. 04-01 needs 02-02. 04-02 needs 02-07 and 04-01. 02-07 needs 02-02. 02-02 and 02-03 need 02-01, which leads back to part 00. One valid order:
+04-03 needs 02-05, 04-01 and 04-02. 02-05 needs 02-02 and 02-03. 04-01 needs 02-02. 04-02 needs 02-07 and 04-01. 02-07 needs 02-02. 02-03 needs 02-02, and 02-02 needs 02-01, which leads back to part 00. One valid order:
 
 00-01 → 00-02 → 00-03 → 02-01 → 02-02 → 02-03 → 02-05 → 02-07 → 04-01 → 04-02 → 04-03
 
