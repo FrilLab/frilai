@@ -60,6 +60,11 @@ Listed alternatives are recorded as alternatives, not as the preferred term. "De
 | bias | bias | 편향 | | 절편 (intercept, for a line) | 00-03 | The added parameter $b$. 편향 also renders social or statistical bias; say which is meant. |
 | update-rule | update rule | 갱신 규칙 | | 업데이트 규칙 | 00-03 | |
 | finite-difference | finite difference | 유한 차분 | | | 00-03 | |
+| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 00-04 | |
+| training-from-scratch | training from scratch | 처음부터 학습 | | | 00-04 | |
+| pretraining | pretraining | 사전 학습 | | | 00-04 | A model that results is a pretrained model (사전 학습 모델). |
+| prerequisite | prerequisite | 선수 지식 | | | 00-05 | |
+| evidence-label | evidence label | 근거 라벨 | | | 00-05 | |
 
 ### Part 01: Computing and Hardware
 
@@ -145,7 +150,6 @@ No terms yet.
 
 | ID | English | 한국어 | Abbr. (expansion) | Avoid / alternatives | Defined in | Notes |
 |---|---|---|---|---|---|---|
-| fine-tuning | fine-tuning | 미세 조정 | | 파인튜닝 (accepted alternative) | 12-04 | |
 | low-rank-adaptation | low-rank adaptation | 저랭크 적응 | LoRA (low-rank adaptation) | | 12-06 | |
 
 ### Part 13: Reinforcement Learning
