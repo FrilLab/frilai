@@ -44,7 +44,7 @@ FrilAI는 AI 모델을 직접 이해하고, 구현하고, 학습시키고, 평�
 
 | 대상 | 라이선스 |
 |---|---|
-| 코드(Markdown 펜스 코드 블록 안의 코드 포함) | MIT([LICENSE](LICENSE)) |
+| 코드(Markdown 펜스 코드 블록 안의 코드 포함, Mermaid 다이어그램 제외) | MIT([LICENSE](LICENSE)) |
 | 본문, 그림, 다이어그램(Mermaid 다이어그램 포함) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 제3자 자료에는 해당 자료에 명시된 라이선스가 적용됩니다. CC BY 4.0 콘텐츠의 권장 저작자 표시 문구는 다음과 같습니다.

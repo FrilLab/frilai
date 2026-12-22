@@ -44,7 +44,7 @@ FrilAI is a free, bilingual (Korean/English), community-driven textbook that tea
 
 | Content | License |
 |---|---|
-| Code, including code inside Markdown fenced code blocks | MIT ([LICENSE](LICENSE)) |
+| Code, including code inside Markdown fenced code blocks (except Mermaid diagrams) | MIT ([LICENSE](LICENSE)) |
 | Prose, figures and diagrams (including Mermaid diagrams) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Third-party material keeps the license stated with it. Suggested attribution for CC BY 4.0 content:

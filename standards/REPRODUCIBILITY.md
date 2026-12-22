@@ -116,11 +116,17 @@ print("smoke test passed")
 ```
 
 > **Verification Record** · `status: verified` · `2026-12-22` (run in Forge's review; macOS only)
-> - **Env**: Python `3.14.5` and `3.15.0` (separate venvs), NumPy `2.5.5`, PyTorch `2.16.0` · **OS**: `macOS 27.2.1 (arm64)`
-> - **Hardware**: `Apple M2, 8 GB RAM` · **Seed and determinism**: `Seed: none (deterministic)`
+> - **Env**: Python `3.14.5`, NumPy `2.5.5`, PyTorch `2.16.0` · **OS**: `macOS 27.2.1 (arm64)`
+> - **Hardware**: `Apple M2, 8 GB RAM, CPU only` · **Seed and determinism**: `Seed: none (deterministic)`
 > - **Command**: `python smoke_test.py`
-> - **Observed**: `smoke test passed` (both versions)
-> - **Acceptable variation**: version lines differ; the assertions and the last line do not
+> - **Observed**:
+>   ```text
+>   python 3.14.5
+>   numpy 2.5.5
+>   torch 2.16.0
+>   smoke test passed
+>   ```
+> - **Acceptable variation**: version lines differ with other versions; the assertions and the last line do not
 
 ## Hardware budget
 

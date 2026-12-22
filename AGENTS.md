@@ -15,7 +15,7 @@ These rules apply to any AI agent, and to people using AI tools on this reposito
 - Do the assigned task only. No mass chapter generation and no placeholder files.
 - Do not add build systems, package manifests, CI or applications unless the maintainer asks.
 - Do not change `LICENSE`.
-- Do not decide open questions (the responsible human, contested † terms). Keep them visibly open.
+- Do not decide open questions; keep them visibly open. Do not change decided ones (license, Korean register, glossary terms) without the maintainer.
 
 ## Bilingual equivalence
 
@@ -25,7 +25,7 @@ These rules apply to any AI agent, and to people using AI tools on this reposito
 
 ## Rights
 
-- Code, including code inside Markdown fenced code blocks, is MIT ([LICENSE](LICENSE)). Prose, figures and diagrams (including Mermaid diagrams) are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contributions are accepted under both.
+- Code, including code inside Markdown fenced code blocks (except Mermaid diagrams), is MIT ([LICENSE](LICENSE)). Prose, figures and diagrams (including Mermaid diagrams) are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contributions are accepted under both.
 - Prefer original prose and diagrams.
 - For third-party material record creator, source, license or permission, changes and attribution. A citation is not permission to reuse.
 - Review code, weights, tokenizer and data separately, each at a specific revision: terms for access, training, modification, redistribution and use. Check research-only, noncommercial and gated terms against the actual exercise.
@@ -55,5 +55,5 @@ These rules apply to any AI agent, and to people using AI tools on this reposito
 ## Disclosure and responsibility
 
 - State material AI assistance in every pull request.
-- A named human takes responsibility for originality, evidence, both languages and reproducibility. For the foundation draft that person is **to be named** ([Roadmap](ROADMAP.md#open-decisions)).
+- A named human takes responsibility for originality, evidence, both languages and reproducibility. For the Phase 0 foundation that person is @mors119 ([Roadmap](ROADMAP.md#decided-2026-12-22)).
 - No agent approves material it authored or materially changed.

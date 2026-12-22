@@ -40,10 +40,7 @@ Exit criteria:
 
 ## Open decisions
 
-| Decision | Current state |
-|---|---|
-| Responsible human for originality, evidence, both languages and reproducibility | **To be named** by the maintainer, before merge. |
-| Glossary terms marked † in [Terminology](standards/TERMINOLOGY.md) | Contested; awaiting maintainer confirmation. |
+None at present.
 
 ## Decided (2026-12-22)
 
@@ -52,3 +49,5 @@ Exit criteria:
 | License | Code MIT ([LICENSE](LICENSE)); prose, figures and diagrams [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Korean register | 합니다체 for body text ([Editorial](standards/EDITORIAL.md#voice)) |
 | Human bilingual check | The maintainer's merge approval counts as that check ([Review](standards/REVIEW.md#who-reviews)) |
+| Responsible human (Phase 0 foundation) | @mors119, for originality, evidence, both languages and reproducibility |
+| Glossary terms | 머신러닝, 딥러닝, 기울기, 어텐션, 대규모 언어 모델, 미세 조정 accepted ([Terminology](standards/TERMINOLOGY.md#glossary)) |

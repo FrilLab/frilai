@@ -32,7 +32,7 @@ If you can write only one language, open a draft and ask for a partner. It is no
 - Code verification: which platforms you ran, and which you did not.
 - Third-party material: creator, source, license or permission, changes, and what the license requires when redistributed.
 - **AI assistance:** what AI helped with (prose, translation, code, figures, analysis), or "none".
-- The person responsible for originality, evidence, both languages and reproducibility (or "to be named"; required before merge).
+- The person responsible for originality, evidence, both languages and reproducibility. Every pull request names a responsible human before merge (Phase 0 foundation: @mors119).
 
 ## Proposing a chapter or a change to the curriculum
 
@@ -45,7 +45,7 @@ Open an issue with the scope, prerequisites, why it does not fit an existing cha
 
 | Content | License |
 |---|---|
-| Code, including code inside Markdown fenced code blocks | MIT ([LICENSE](LICENSE)) |
+| Code, including code inside Markdown fenced code blocks (except Mermaid diagrams) | MIT ([LICENSE](LICENSE)) |
 | Everything else: prose, figures and diagrams (including Mermaid diagrams) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 - By submitting a contribution you agree to license it this way. Submit only material you have the right to license; mark third-party material with its own license.
